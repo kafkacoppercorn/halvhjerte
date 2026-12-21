@@ -26,7 +26,7 @@ Use the arrows to walk in eight directions at one pixel per frame. Water blocks 
 
 A small brown dog with a wagging tail runs to the sailor on landing and sets down a red ball. Walk up to take it or hold X within seven pixels. While holding X, aim in eight directions with the arrows without moving. Release to throw. The sailor raises the ball for up to 36 frames (1.2 seconds). Longer holds increase both height and range, from about 19 to 76 pixels at 3.15 pixels per frame. A full throw can travel beyond the screen. Draw the ball above a moving ground shadow on a parabolic arc.
 
-On release the dog barks once, layering a quick rising and falling tone with a short burst of noise (SFX 0 and 1). After four frames he chases the ball, swims if needed and brings it back, even if the sailor moves away. He also retrieves a dropped ball left behind. There is no score or end to fetch. The sailor can always leave by returning to the boat.
+On release the dog barks once, layering a low, snappy tilted sawtooth that rises and falls over six notes (SFX 0) with a quiet two-note puff of noise at the start (SFX 1). After four frames he chases the ball, swims if needed and brings it back, even if the sailor moves away. He also retrieves a dropped ball left behind. There is no score or end to fetch. The sailor can always leave by returning to the boat.
 
 ## Where we went
 
