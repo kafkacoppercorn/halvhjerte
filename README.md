@@ -1,8 +1,6 @@
 <!-- pico-8-agent-template: starter -->
 # PICO-8 Agent Template
 
-Start with a rough idea. Play the smallest version of it. Decide what to change next.
-
 This template pairs you with a coding agent to make a small [PICO-8](https://www.lexaloffle.com/pico-8.php) game, one playable change at a time. You direct the game by playing it. The agent handles implementation and keeps each numbered prototype in Git.
 
 The finished game comes with a playable history. [Explore all 60 prototypes of Forsaken](https://kafkacoppercorn.github.io/forsaken/) to see how a maze became a cathedral.
