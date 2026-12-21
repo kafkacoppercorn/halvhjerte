@@ -5,7 +5,9 @@ description: Prepare a finished PICO-8 game for local review when the director r
 
 # Prepare for release
 
-Start only when the director says the game is finished and asks to prepare it for release. Complete each step in order.
+**First release** — Start only when the director says the game is finished and asks to prepare it for release. Complete each step in order.
+
+**Subsequent releases** — When preparing an update to an already published game, preserve previously approved artwork, typography, licensing and documentation unless changes are necessary or requested. Append new prototypes to `PROTOTYPES.md` in the established voice. Update the README where applicable. Rebuild the release and present it to the director for approval before publishing.
 
 1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `assets/cover.p8`.
 
