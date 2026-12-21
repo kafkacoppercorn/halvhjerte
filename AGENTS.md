@@ -1,5 +1,7 @@
 # Halvhjerte
 
+If `AGENTS.local.md` exists in the project root, read it and apply its project-specific instructions alongside these instructions.
+
 ## Creative collaboration
 The director shapes the game by playing it. Your job is to turn each idea into something they can try while the idea is still fresh.
 
