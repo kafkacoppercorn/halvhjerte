@@ -29,7 +29,7 @@ The [collaboration guide](AGENTS.md) stays in the project. Each skill lives in t
 | When you say… | What happens |
 | --- | --- |
 | “Let's make a game.” | [Setup](.agents/skills/pico-8-setup/SKILL.md) begins the conversation and waits for your go-ahead to build. |
-| “The game is finished. Prepare it for release.” | [Release](.agents/skills/pico-8-release/SKILL.md) guides the cover, title font, prototype retrospective and README, then builds an offline archive for review. |
+| “The game is finished. Prepare it for release.” | [Release](.agents/skills/pico-8-release/SKILL.md) guides the cover, title font, prototype retrospective, licensing and README, then builds an offline archive for review. |
 | “Publish this release.” | [Publish](.agents/skills/pico-8-publish/SKILL.md) sends the reviewed files to `gh-pages` and verifies the live site. |
 
 ## What you'll need
@@ -39,3 +39,7 @@ The [collaboration guide](AGENTS.md) stays in the project. Each skill lives in t
 - **Optional publishing** — A public GitHub repository with push access to `origin`. After the first publication, select **Settings → Pages → Deploy from a branch → gh-pages → / (root)** and save. Publishing leaves your development branch alone.
 
 You can keep the entire project local. GitHub is only needed for the hosted workflow.
+
+## License
+
+This template is released under the [MIT License](LICENSE). You are free to use it to create personal, open-source or commercial games. Your original game code and assets can be licensed independently.

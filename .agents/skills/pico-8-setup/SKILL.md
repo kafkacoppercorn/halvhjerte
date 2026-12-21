@@ -13,6 +13,7 @@ When starting a new game, complete these steps in order.
 2. Create `GAME.md` using **Documentation** in `AGENTS.md`. Distill the director’s initial brainstorm into a concise description of the agreed creative vision in **Where we started**. Preserve the director’s intent, references and distinctive language. Use a working title if the game has no name yet. Leave **Where we went** empty until asked.
    Remove the starter `README.md` only if its first line is `<!-- pico-8-agent-template: starter -->` and it still contains only the template introduction. Preserve any project-specific writing. The game README and `PROTOTYPES.md` come at release time.
 3. Initialize a local Git repository if necessary.
+   Rename the template’s original MIT `LICENSE` (Copyright (c) 2026 Kafka Coppercorn) to `LICENSE.template` without changing its contents. Preserve existing project licenses and never overwrite a conflicting file. Leave the game’s licensing decision to the director at release time.
 4. Ensure `.gitignore` excludes `/build/` and `.DS_Store`.
 5. Create a `references/` directory to collect material that inspires the game throughout development. Preserve relevant images, sketches, writing, articles and other creative references as they emerge. Record sources in `references/SOURCES.md` where applicable.
 6. Create the `src/` directory with a `main.lua` entry point. Create a PICO-8 cartridge named after the game in lowercase (e.g. `lantern.p8`) and have it load `src/main.lua`. Use hyphens between words in multiword titles (e.g. `paper-moon.p8`).

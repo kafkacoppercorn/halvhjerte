@@ -109,6 +109,10 @@ def copy_font(release):
 def build(name, entries, player, label, stage):
   release = stage / 'release'
   release.mkdir()
+  # Keep the template notice with the HTML archive, alongside any game license.
+  shutil.copyfile(ROOT / 'LICENSE.template', release / 'LICENSE.template')
+  if (ROOT / 'LICENSE').is_file():
+    shutil.copyfile(ROOT / 'LICENSE', release / 'LICENSE')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
   template = (TEMPLATES / 'archive.html').read_text(encoding='utf-8')
   template = template.replace('@FONT_URL@', copy_font(release))
