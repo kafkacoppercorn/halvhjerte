@@ -1,0 +1,31 @@
+---
+name: pico8-release
+description: Prepare a finished PICO-8 game for local review when the director requests release preparation. Covers artwork, fonts, retrospective, README and offline HTML exports.
+---
+
+# Prepare for release
+
+Start only when the director says the game is finished and asks to prepare it for release. Complete each step in order.
+
+1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `assets/cover.p8`.
+
+2. **Title font** — Ask the director whether they want to choose a font from [Google Fonts](https://fonts.google.com/) or provide their own font file. Wait for their choice before continuing.
+   - If they choose Google Fonts, download the selected font and its license from the [official Google Fonts repository](https://github.com/google/fonts).
+   - If they provide their own font, use the supplied file and preserve any accompanying license.
+   - Save the font and license in `assets/fonts/`. Replace the previous pair when changing fonts. Keep redistributable font files and their licenses in Git so a fresh clone can rebuild offline. Use a single font file in `.woff2`, `.woff`, `.ttf` or `.otf` format.
+
+3. **Prototype retrospective** — Generate `PROTOTYPES.md` from the complete Git history. Review each numbered prototype commit, its message and the actual changes it introduced. Write the document as a cohesive retrospective with a consistent voice throughout.
+   - Begin with `# Game title prototypes`.
+   - Give each prototype a heading in the format `## Prototype NN — Short title`, matching its Git commit subject.
+   - Follow each heading with a blank line and one short, thoughtfully written paragraph describing what changed.
+   - Keep the prose concise, evocative and accessible. Focus on the experience of playing the game. Leave the reasoning behind decisions in Git.
+   - Include every numbered prototype in chronological order, including rejected experiments.
+   - Present the document to the director for review. If they are dissatisfied, ask what they would like changed about the writing and revise accordingly. Continue until the director explicitly approves the document.
+
+4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Present the README to the director and iterate based on their feedback until explicitly approved.
+
+5. **Build release** — Commit the approved source assets and documents locally without a prototype number. From the project root run `.agents/skills/pico8-release/scripts/finalize`. The script reads the numbered history on HEAD, exports into temporary directories and preserves any previous release under `build/previous-*/`. If needed, set `PICO8` to the executable path.
+
+6. **Present release** — Share `build/release/index.html` with the director. Iterate based on their feedback and rebuild the release as necessary until the director explicitly approves publication.
+
+Stop at local review. Once publication is explicitly authorized, hand the approved build to `pico8-publish`. Never push during release preparation.
