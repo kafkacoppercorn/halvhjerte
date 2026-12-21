@@ -39,7 +39,7 @@ function walk()
   end
 end
 
--- vertical spans shared by drawing, navigation and the pocket map
+-- vertical spans shared by drawing and collision
 function init_shore()
   coast={}
   for x=-152,152 do
@@ -100,20 +100,6 @@ function terrain(x,c)
       end
     end
   end
-end
-
-function pocket_map()
-  rectfill(2,2,30,26,1)
-  rect(2,2,30,26,4)
-  for i=-12,12 do
-    local c=coast[i*12]
-    local x=16+i
-    line(x,14+c.n/12,x,14+c.s/12,10)
-    if c.g<c.t then line(x,14+c.g/12,x,14+c.t/12,2) end
-    if c.a then line(x,14+c.a/12,x,14+c.b/12,1) end
-  end
-  pset(16,14+flr(coast[0].s/12),7)
-  pset(16+px/12,14+py/12,tick%24<16 and 8 or 0)
 end
 
 function draw_shore()
@@ -177,11 +163,9 @@ function draw_shore()
   line(0,m-5,0,m+3,4)
   pennant(0,m-6,0.25,4,1)
 
-  line(cx-1,cy,cx+2,cy,1)
-  pset(cx+(steps<6 and -1 or 1),cy+1,1)
-  rectfill(cx-1,cy-3,cx+1,cy-1,8)
-  line(cx-1,cy-4,cx+1,cy-4,1)
-  pset(cx+1,cy-3,15)
+  pset(cx,cy-3,1)
+  line(cx,cy-2,cx,cy-1,8)
+  pset(cx+1,cy-1,8)
+  pset(cx+(steps<6 and 0 or 1),cy,1)
   camera()
-  pocket_map()
 end
