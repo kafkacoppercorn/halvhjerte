@@ -18,9 +18,11 @@ The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel
 
 The sea wraps every 1,152 units on each axis. The first island lies 160 units north of the boat. Project eight rocky outcrops and two palms in depth order. Two steep peaks dominate the skyline. Each outcrop has an irregular octagonal base, a narrower offset rim and a grassy crown. Fill the visible triangles in horizontal bands with sunlit and shaded facets, trailing greenery and dark footings. Intersect the sea rows with concentric rings of shallows, moving white surf, sand and grass.
 
-Within 48 units of the centre, stop and cut to a single overhead view of the beach and clearing. The cliffs are scenery in the sailing view only. Draw the moored sailboat and shore with primitives using no extra sprite or map space.
+Within 48 units of the centre, stop and switch to a scrolling north-up view inspired by the sparse overhead landscapes of Liquiddream’s Low Mem Sky. Keep a six-pixel sailor in red at the centre, with alternating feet. He starts on the southern beach near the moored sailboat. The top-left pocket map shows the island, a blinking position dot and the white mooring mark.
 
-The sailor starts near the southern edge of a circular beach around a grassy clearing. Use the arrows to walk in eight directions at one pixel per frame, staying within 45 pixels of the centre. Walk down to the moored boat at the bottom of the beach to return to the sea view. The boat starts at rest just off the coast facing away from the island, regardless of the approach angle.
+Build a 305-pixel-wide island from vertical strips shared by drawing, collision and the map. Vary an elliptical coastline with overlapping sine waves. Edge the yellow sand with white surf and light blue shallows. Dot the green interior with tiny tufts, palms and rocks. Short white glints shimmer on the water. A lake feeds a winding eastbound river. Walk around the lake or cross the river on the narrow plank bridge east of centre. The cliffs are scenery in the sailing view only.
+
+Use the arrows to walk in eight directions at one pixel per frame. Water blocks movement. Walk down to the moored boat to return to the sea view. The boat starts at rest just off the coast facing away from the island, regardless of the approach angle.
 
 ## Where we went
 

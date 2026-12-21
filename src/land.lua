@@ -106,6 +106,24 @@ function beach(side,z)
   end
 end
 
+function palm(x,y,s)
+  local a,b=x+3*s,y-15*s
+  line(x,y,a,b,4)
+  line(x+s,y,a+s,b,9)
+  for i=-1,1,2 do
+    for j=-1,1 do
+      local h=b+j*4*s
+      local t=a+i*(9-abs(j)*3)*s
+      line(a,b,t,h,14)
+      line(a,b-s,t,h-s,2)
+      line(a,b-s*2,t,h-s,11)
+      line(t,h-s,t+i*2*s,h+2*s,11)
+      line(t,h,t+i*s,h+3*s,14)
+    end
+  end
+  circfill(a,b,s,4)
+end
+
 function draw_land()
   local u,v=cos(heading),sin(heading)
   local i,j=(576-bx)%1152-576,(416-by)%1152-576

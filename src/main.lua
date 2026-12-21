@@ -7,6 +7,7 @@ function _init()
   init_sea()
   init_boat()
   init_land()
+  init_shore()
   ashore=false
 end
 
