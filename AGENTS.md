@@ -51,9 +51,9 @@ Start with the game title as a level-one heading, followed by exactly three leve
 ## Skills
 Use the repository skills in `.agents/skills/`. If automatic discovery is unavailable, read the corresponding `SKILL.md` directly.
 
-- Use `pico8-setup` when starting a new game. An invitation to brainstorm is enough to begin the conversation.
-- Use `pico8-release` when the director declares the game finished and asks to prepare it for release.
-- Use `pico8-publish` only when the director explicitly approves publishing the reviewed release.
+- Use `pico-8-setup` when starting a new game. An invitation to brainstorm is enough to begin the conversation.
+- Use `pico-8-release` when the director declares the game finished and asks to prepare it for release.
+- Use `pico-8-publish` only when the director explicitly approves publishing the reviewed release.
 
 ## PICO-8
 - Read only the files needed for the change. Use two-space indentation.

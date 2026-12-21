@@ -1,5 +1,5 @@
 ---
-name: pico8-setup
+name: pico-8-setup
 description: Start a new PICO-8 game from a rough idea and build Prototype 01 after the director gives the go-ahead.
 ---
 

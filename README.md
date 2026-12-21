@@ -30,9 +30,9 @@ The [collaboration guide](AGENTS.md) stays in the project. Each skill lives in t
 
 | When you say… | What happens |
 | --- | --- |
-| “Let's make a game.” | [Setup](.agents/skills/pico8-setup/SKILL.md) begins the conversation and waits for your go-ahead to build. |
-| “The game is finished. Prepare it for release.” | [Release](.agents/skills/pico8-release/SKILL.md) guides the cover, title font, prototype retrospective and README, then builds an offline archive for review. |
-| “Publish this release.” | [Publish](.agents/skills/pico8-publish/SKILL.md) sends the reviewed files to `gh-pages` and verifies the live site. |
+| “Let's make a game.” | [Setup](.agents/skills/pico-8-setup/SKILL.md) begins the conversation and waits for your go-ahead to build. |
+| “The game is finished. Prepare it for release.” | [Release](.agents/skills/pico-8-release/SKILL.md) guides the cover, title font, prototype retrospective and README, then builds an offline archive for review. |
+| “Publish this release.” | [Publish](.agents/skills/pico-8-publish/SKILL.md) sends the reviewed files to `gh-pages` and verifies the live site. |
 
 ## What you'll need
 
