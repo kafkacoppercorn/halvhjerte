@@ -71,3 +71,4 @@ Use the repository skills in `.agents/skills/`. If automatic discovery is unavai
 - `src/sea.lua` — Water and animated ripples.
 - `src/island.lua` — Landing, overhead beach, walking and boarding.
 - `src/land.lua` — Projected coastline and shaded 3D cliffs.
+- `src/compass.lua` — Compass dial, north needle and heading display.

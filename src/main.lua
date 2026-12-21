@@ -28,4 +28,5 @@ function _draw()
     draw_land()
     draw_boat()
   end
+  draw_compass()
 end

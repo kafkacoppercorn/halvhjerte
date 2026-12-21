@@ -3,6 +3,7 @@ function check_landing()
   local x,y=(bx+576)%1152-576,(by+736)%1152-576
   if abs(x)<48 and abs(y)<48 and x*x+y*y<=48*48 then
     ashore=true
+    foot_heading=0.25
     px,py=64,94
     heading=atan2(x,y)
     speed,turn_rate=0,0
@@ -25,6 +26,7 @@ function walk()
     ashore=false
   elseif (x-64)^2+(y-54)^2<=45*45 then
     px,py=x,y
+    if dx!=0 or dy!=0 then foot_heading=atan2(dx,dy) end
   end
 end
 
