@@ -37,30 +37,41 @@ function move_boat()
 end
 
 function draw_boat()
-  for p in all(wake) do
-    pset(p.x,p.y,p.life>15 and 7 or p.life>8 and 6 or 12)
-  end
   local u,v=cos(heading),sin(heading)
-  local bob=flr(0.5+sin(tick/96)*0.7)
-  local function plank(d,r,c,offset)
-    local x=64+u*d+0.5
-    local y=64+v*d+0.5+offset
-    line(x-v*r,y+u*r,x+v*r,y-u*r,c)
+  for p in all(wake) do
+    local x,y=p.x-64,p.y-64
+    local scale=90/(54+x*u+y*v)
+    local sx=64+(y*u-x*v)*scale
+    local sy=34+36*scale
+    line(sx,sy,sx+scale,sy,p.life>15 and 7 or p.life>8 and 6 or 12)
+  end
+
+  -- project each cross section from keel to gunwale
+  local bob=sin(tick/96)*0.7
+  for i,r in ipairs(widths) do
+    local scale=90/(65-i)
+    local water=34+36*scale
+    local rim=34+(32+bob)*scale
+    local w=r*scale
+    rectfill(64-w,rim,64+w,water,1)
+    rectfill(64-w+1,rim,64+w-1,water-2,4)
   end
   for i,r in ipairs(widths) do
-    plank(11-i,r+1,1,2)
-  end
-  for i,r in ipairs(widths) do
-    plank(11-i,r+0.5,4,bob)
-    plank(11-i,r,9,bob-1)
+    local scale=90/(65-i)
+    local y=34+(32+bob)*scale
+    local w=r*scale
+    rectfill(64-w,y,64+w,y+1,9)
     if r>=2 and i<#widths then
-      plank(11-i,r-1,i==7 and 15 or 4,bob-1)
+      rectfill(66-w,y,62+w,y+1,i==7 and 15 or 4)
     end
   end
-  local y=64+bob
-  circfill(64,y,3,1)
-  circfill(64,y,2,8)
-  circfill(64,y-2,2,15)
-  circfill(64,y-3,2,1)
-  line(63,y-4,64,y-4,5)
+
+  -- sailor seen from astern
+  local y=flr(34+(32+bob)*90/54)
+  circfill(64,y,4,1)
+  circfill(64,y,3,8)
+  line(61,y+1,67,y+1,8)
+  circfill(64,y-5,3,15)
+  circfill(64,y-6,3,1)
+  line(62,y-7,64,y-8,5)
 end
