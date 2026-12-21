@@ -1,0 +1,4 @@
+interface:
+  display_name: "PICO-8 Budget"
+  short_description: "Check PICO-8 cartridge capacity and runtime costs"
+  default_prompt: "Use $pico-8-budget to check this cartridge for resource concerns."

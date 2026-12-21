@@ -1,0 +1,182 @@
+#!/usr/bin/env python3
+"""Measure a local PICO-8 cartridge without editing it."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+REPORT = Path('build/budget.json')
+
+
+def player():
+  for path in (os.getenv('PICO8'), shutil.which('pico8'),
+               '~/Software/pico-8/PICO-8.app', '/Applications/PICO-8.app'):
+    if path:
+      exe = Path(path).expanduser()
+      if exe.is_dir():
+        exe /= 'Contents/MacOS/pico8'
+      if exe.is_file():
+        return exe.resolve()
+  raise ValueError('Set PICO8 to the PICO-8 executable.')
+
+
+def run(folder, text):
+  cart = folder / 'measure.p8'
+  cart.write_text(text)
+  result = subprocess.run([player(), '-home', folder, '-x', cart],
+                          cwd=folder, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, timeout=15)
+  output = result.stdout.decode(errors='replace')
+  rows = [line[7:] for line in output.splitlines() if line.startswith('budget ')]
+  if result.returncode or not rows:
+    raise ValueError('PICO-8 diagnostics failed: ' + output[-350:])
+  return rows
+
+
+def info(folder, text):
+  rows = run(folder, text + (HERE / 'info.lua').read_text())
+  pairs = [re.fullmatch(r'info (\d+) +(\d+)', row.strip()) for row in rows]
+  if len(pairs) != 3 or not all(pairs):
+    raise ValueError(f'Unrecognized INFO output: {rows[:3]}')
+  return [tuple(map(int, pair.groups())) for pair in pairs]
+
+
+def assets(data, shared_map):
+  # A tile spans eight four-byte rows, 64 bytes apart.
+  tiles = set()
+  for i in range(128 if shared_map else 256):
+    a = (i // 16)*512 + (i % 16)*4
+    if any(any(data[j:j+4]) for j in range(a, a+512, 64)):
+      tiles.add(i)
+  cells = {i for i in range(0x1000 if shared_map else 0x2000, 0x3000) if data[i]}
+  flags = {i for i in range(256) if data[0x3000+i]}
+  tiles |= flags
+  sounds, songs = set(), set()
+  for i in range(64):
+    a = 0x3200 + 68*i
+    fx = data[a:a+68]
+    if any(fx[:65]+fx[66:]) or fx[65] not in (0, 1, 16):
+      sounds.add(i)
+    a = 0x3100 + 4*i
+    pattern = data[a:a+4]
+    if pattern != bytes([65,66,67,68]):
+      songs.add(i)
+      sounds.update(n & 63 for n in pattern if not n & 64)
+  return tiles, cells, sounds, songs
+
+
+def measure(cart, shared_map):
+  text = cart.read_text()
+  header, marker, body = text.partition('__lua__\n')
+  if not marker:
+    raise ValueError('Missing __lua__ section')
+  header += marker
+  section = re.search(r'^__[a-z]+__\s*$', body, re.M)
+  end = section.start() if section else len(body)
+  code = body[:end]
+  tail = body[end:]
+  stats = {}
+  notes = []
+  def record(name, used, limit):
+    stats[name] = dict(used=used, capacity=limit, free=round(limit-used, 3))
+
+  with tempfile.TemporaryDirectory() as tmp:
+    folder = Path(tmp)
+    # Let PICO-8 resolve includes using the original relative layout.
+    if Path('src').is_dir():
+      shutil.copytree('src', folder/'src')
+    baseline = info(folder, header)
+    full = info(folder, header+code+'\n')
+    for i, key in enumerate(('tokens', 'characters', 'compressed bytes')):
+      used, cap = full[i]
+      record(key, used - (baseline[i][0] if i<2 else 0), cap)
+    probe = '\n'.join((HERE / file).read_text() for file in ('scenes.lua','profile.lua'))
+    rows = run(folder, header+code+'\n'+probe+'\n'+tail)
+
+  memory = {}
+  expected = ['saved']
+  reserved_tiles = set()
+  reserved_cells = set()
+  for row in rows:
+    parts = row.split()
+    if parts[0] == 'expect':
+      expected.extend(parts[1:])
+    elif parts[0] == 'reserve':
+      count, width, height = map(int, parts[1:])
+      reserved_tiles.update(range(count))
+      reserved_cells.update(0x2000+128*y+x for x in range(width) for y in range(height))
+    elif parts[0] == 'ram':
+      memory.setdefault(parts[1], bytearray()).extend(bytes.fromhex(parts[2]))
+    elif parts[0] == 'frame':
+      record(parts[1]+' CPU %', round(float(parts[2])*100, 2), 100)
+      record(parts[1]+' Lua KiB', round(float(parts[3]), 2), 2048)
+  for scene in expected:
+    if scene not in memory or len(memory[scene]) != 0x4300:
+      notes.append(scene+' unmeasured')
+      memory.pop(scene, None)
+  if memory:
+    names = ['sprites','map cells','SFX','music']
+    union = [set() for _ in names]
+    for scene, data in memory.items():
+      groups = assets(data, shared_map)
+      if scene=='saved':
+        if groups[0] & reserved_tiles or groups[1] & reserved_cells:
+          notes.append('! saved assets overlap runtime reservations')
+      else:
+        groups[0].update(reserved_tiles)
+        groups[1].update(reserved_cells)
+      for total, group in zip(union, groups):
+        total.update(group)
+      if scene=='saved':
+        notes.append('saved '+', '.join(f'{n} {len(g)}' for n,g in zip(names,groups)))
+    for n,g,limit in zip(names, union, [128 if shared_map else 256,
+                                       8192 if shared_map else 4096,64,64]):
+      record(n,len(g),limit)
+  return stats, notes
+
+
+def main():
+  parser = argparse.ArgumentParser(description=__doc__)
+  parser.add_argument('--shared-map',action='store_true')
+  parser.add_argument('--full',action='store_true')
+  args = parser.parse_args()
+  carts = list(Path.cwd().glob('*.p8'))
+  if len(carts)!=1 or not Path('src/main.lua').is_file():
+    raise ValueError('Run at project root with one .p8 file')
+  stats, notes = measure(carts[0],args.shared_map)
+  previous = json.loads(REPORT.read_text()) if REPORT.exists() else {}
+  old = previous.get('stats',{})
+  # Ignore minor timing fluctuations when comparing repeated runs.
+  def unchanged(k):
+    if k.endswith(('CPU %', 'Lua KiB')):
+      return abs(old[k]['used'] - stats[k]['used']) < 2
+    return old[k] == stats[k]
+  if old.keys() == stats.keys() and all(map(unchanged, stats)):
+    old = previous.get('previous',{})
+  report = dict(stats=stats, previous=old, notes=notes,
+                estimates='INFO probe included in compression; sampled assets and headless frame peaks')
+  REPORT.parent.mkdir(exist_ok=True)
+  REPORT.write_text(json.dumps(report,indent=2)+'\n')
+  for note in notes:
+    if args.full or 'unmeasured' in note or note.startswith('!'):
+      print(note)
+  for name, row in stats.items():
+    used, cap = row['used'], row['capacity']
+    delta = round(used-old.get(name,row)['used'],2)
+    alert = used>=cap*.8 or (used>=cap*.6 and used+delta>=cap*.8)
+    if args.full or alert:
+      print('!' if alert else '-',name,f'{used}/{cap}',row['free'],'free',f'({delta:+})')
+  print('Budget estimates saved to',REPORT)
+  return int(any('unmeasured' in note for note in notes))
+
+
+if __name__ == '__main__':
+  try:
+    raise SystemExit(main())
+  except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+    raise SystemExit(f'Budget incomplete: {error}')
