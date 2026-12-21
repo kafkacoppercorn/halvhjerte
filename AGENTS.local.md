@@ -1,7 +1,7 @@
 # Halvhjerte
 
 ## Resource budget
-- Use the repository’s `pico-8-budget` skill after every numbered prototype. Follow `.agents/skills/pico-8-budget/SKILL.md` and run `.agents/skills/pico-8-budget/scripts/budget` from the project root.
+- Use the `pico-8-budget` skill after every numbered prototype.
 - Keep routine results out of playtest announcements. Only alert the director when usage or its trend poses a concern. Use 80% as an early warning threshold.
 - Keep alerts brief. Identify the affected resource, what is consuming it and why it matters. Discuss options with the director before changing the game to recover capacity.
 - Label estimates and mark unavailable readings as unmeasured.
