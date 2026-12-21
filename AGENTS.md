@@ -67,6 +67,7 @@ Use the repository skills in `.agents/skills/`. If automatic discovery is unavai
 - `halvhjerte.p8` — Playable cartridge.
 - `src/main.lua` — Startup and game loop.
 - `src/boat.lua` — Steering, boat drawing and wake.
+- `src/sailor.lua` — Seated sailor, steering pose and tiller.
 - `src/sea.lua` — Water and animated ripples.
 - `src/island.lua` — Landing, overhead beach, walking and boarding.
 - `src/land.lua` — Projected coastline and shaded 3D cliffs.

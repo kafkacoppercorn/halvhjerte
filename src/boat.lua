@@ -168,15 +168,5 @@ function draw_boat()
     end
   end
   rig(bob,heel)
-  local x,y=68+heel*9,99+bob*2
-  line(x-4,y,x-7,y+6,1)
-  line(x-5,y,x-8,y+5,9)
-  circfill(x,y,5,1)
-  circfill(x,y,4,8)
-  line(x-4,y,x+4,y,8)
-  line(x-3,y-2,x-6,y,15)
-  line(x+3,y-2,x+6,y-3,15)
-  circfill(x,y-5,3,15)
-  circfill(x,y-7,4,1)
-  line(x-2,y-9,x+1,y-10,13)
+  draw_sailor(bob,heel)
 end
