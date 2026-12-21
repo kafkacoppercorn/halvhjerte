@@ -19,3 +19,5 @@ The sea wraps every 1,152 units on each axis. The island begins 160 units north 
 The sailor starts near the southern edge of a circular beach around a grassy clearing. Use the arrows to walk in eight directions at one pixel per frame, staying within 45 pixels of the centre. Walk down to the moored boat at the bottom of the beach to return to the sea view. The boat starts at rest just off the coast facing away from the island, regardless of the approach angle.
 
 ## Where we went
+
+We left the ending open and set out with a young man searching for the other half of his heart. Over four prototypes, we made the boat bigger, gave the rudder some weight and settled on a Mode 7 view at sea. On our first island, the view switches to top-down so we can explore on foot and walk back to the boat.
