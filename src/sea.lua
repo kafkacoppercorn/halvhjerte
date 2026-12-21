@@ -1,4 +1,5 @@
 function init_sea()
+  wind_to=0.5 -- steady wind from east to west
   -- a loose net of broken wave crests, tiled at both edges
   cls(3)
   for i=1,24 do

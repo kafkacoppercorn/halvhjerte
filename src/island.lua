@@ -73,7 +73,7 @@ function draw_shore()
     line(63,b-8+i,63-i*0.8,b-8+i,7)
     line(65,b-6+i*0.65,65+i*0.45,b-6+i*0.65,6)
   end
-  line(63,b-10,59,b-11,8)
+  pennant(64,b-10,0.25,5,1)
 
   ovalfill(px-3,py-1,px+3,py+1,1)
   circfill(px,py-3,3,8)
