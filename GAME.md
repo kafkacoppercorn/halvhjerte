@@ -30,4 +30,4 @@ The dog barks once on each approach with the ball, including their first meeting
 
 ## Where we went
 
-We left the ending open and set out with a young man searching for the other half of his heart. Over four prototypes, we made the boat bigger, gave the rudder some weight and settled on a Mode 7 view at sea. On our first island, the view switches to top-down so we can explore on foot and walk back to the boat.
+We moved closer to the sailor at the helm, then shrank him to five pixels ashore and took away the mini-map. On the first island, a dog brings him a red ball and barks with the director’s own “wuf.” The dog will play fetch forever. Only the player decides when it’s time to sail on.
