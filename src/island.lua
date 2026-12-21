@@ -36,31 +36,14 @@ function palm(x,y,s)
     for j=-1,1 do
       local h=b+j*4*s
       local t=a+i*(9-abs(j)*3)*s
-      line(a,b,t,h,1)
-      line(a,b-s,t,h-s,11)
+      line(a,b,t,h,14)
+      line(a,b-s,t,h-s,2)
+      line(a,b-s*2,t,h-s,11)
       line(t,h-s,t+i*2*s,h+2*s,11)
+      line(t,h,t+i*s,h+3*s,14)
     end
   end
   circfill(a,b,s,4)
-end
-
-function draw_land()
-  local u,v=cos(heading),sin(heading)
-  local i,j=(576-bx)%1152-576,(416-by)%1152-576
-  local z=54+i*u+j*v
-  local side=j*u-i*v
-  if z>54 and z<550 and abs(side)<z*0.72+48 then
-    local s=90/z
-    local cx=64+side*s
-    local cy=34+36*s
-    local r=38*s
-    local h=r*36/z
-    ovalfill(cx-r-2,cy-h,cx+r+2,cy+h+1,7)
-    ovalfill(cx-r,cy-h-1,cx+r,cy+h,15)
-    ovalfill(cx-r*0.8,cy-h-2*s,cx+r*0.8,cy+h*0.5,11)
-    palm(cx-r*0.38,cy,s*1.35)
-    palm(cx+r*0.3,cy,s)
-  end
 end
 
 function draw_shore()
@@ -75,7 +58,7 @@ function draw_shore()
   circfill(64,51,37,11)
   for i=1,40 do
     local x,y=64+cos(i/23)*(i%34),51+sin(i/23)*(i%34)
-    line(x,y,x+1,y-1, i%3==0 and 10 or 3)
+    line(x,y,x+1,y-1, i%3==0 and 10 or 2)
   end
   palm(44,49,1.5)
   palm(81,57,1.2)
@@ -85,6 +68,12 @@ function draw_shore()
   ovalfill(59,b-10,69,b+9,9)
   ovalfill(60,b-8,68,b+7,4)
   line(60,b+2,68,b+2,15)
+  line(64,b+2,64,b-9,1)
+  for i=0,9 do
+    line(63,b-8+i,63-i*0.8,b-8+i,7)
+    line(65,b-6+i*0.65,65+i*0.45,b-6+i*0.65,6)
+  end
+  line(63,b-10,59,b-11,8)
 
   ovalfill(px-3,py-1,px+3,py+1,1)
   circfill(px,py-3,3,8)
