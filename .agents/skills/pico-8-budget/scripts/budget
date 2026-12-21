@@ -10,7 +10,16 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-REPORT = Path('reports/budget.json')
+REPORTS = Path('reports')
+
+
+def prototype_history():
+  log = subprocess.check_output(['git', 'log', '--format=%H %s'], text=True)
+  for line in log.splitlines():
+    match = re.match(r'^([0-9a-f]+) Prototype (\d+):', line)
+    if match:
+      commit, number = match.groups()
+      yield commit, REPORTS / f'prototype-{int(number):02d}.json'
 
 
 def player():
@@ -148,20 +157,31 @@ def main():
   carts = list(Path.cwd().glob('*.p8'))
   if len(carts)!=1 or not Path('src/main.lua').is_file():
     raise ValueError('Run at project root with one .p8 file')
-  stats, notes = measure(carts[0],args.shared_map)
-  previous = json.loads(REPORT.read_text()) if REPORT.exists() else {}
-  old = previous.get('stats',{})
-  # Ignore minor timing fluctuations when comparing repeated runs.
-  def unchanged(k):
-    if k.endswith(('CPU %', 'Lua KiB')):
-      return abs(old[k]['used'] - stats[k]['used']) < 2
-    return old[k] == stats[k]
-  if old.keys() == stats.keys() and all(map(unchanged, stats)):
-    old = previous.get('previous',{})
-  report = dict(stats=stats, previous=old, notes=notes,
-                estimates='INFO probe included in compression; sampled assets and headless frame peaks')
-  REPORT.parent.mkdir(exist_ok=True)
-  REPORT.write_text(json.dumps(report,indent=2)+'\n')
+  history = prototype_history()
+  commit, path = next(history, (None, None))
+  if not commit:
+    raise ValueError('No numbered prototype in Git history')
+  dirty = subprocess.check_output(
+    ['git', 'status', '--porcelain', '--untracked-files=all', '--', 'src', '*.p8'])
+  old = {}
+  baseline = None
+  for earlier, candidate in history:
+    if candidate == path or not candidate.exists():
+      continue
+    snapshot = json.loads(candidate.read_text())
+    if snapshot.get('commit') == earlier:
+      old = snapshot['stats']
+      baseline = candidate.name
+      break
+  stats, notes = measure(carts[0], args.shared_map)
+  if dirty:
+    print('Uncommitted game changes. Preview only, history unchanged.')
+    args.full = True
+  else:
+    report = dict(commit=commit, stats=stats, compared_to=baseline, notes=notes,
+                  estimates='INFO probe included in compression; sampled assets and headless frame peaks')
+    REPORTS.mkdir(exist_ok=True)
+    path.write_text(json.dumps(report, indent=2)+'\n')
   for note in notes:
     if args.full or 'unmeasured' in note or note.startswith('!'):
       print(note)
@@ -171,12 +191,13 @@ def main():
     alert = used>=cap*.8 or (used>=cap*.6 and used+delta>=cap*.8)
     if args.full or alert:
       print('!' if alert else '-',name,f'{used}/{cap}',row['free'],'free',f'({delta:+})')
-  print('Budget estimates saved to',REPORT)
+  if not dirty:
+    print('Budget estimates saved to', path)
   return int(any('unmeasured' in note for note in notes))
 
 
 if __name__ == '__main__':
   try:
     raise SystemExit(main())
-  except (ValueError, OSError, subprocess.TimeoutExpired) as error:
+  except (ValueError, OSError, subprocess.SubprocessError) as error:
     raise SystemExit(f'Budget incomplete: {error}')
