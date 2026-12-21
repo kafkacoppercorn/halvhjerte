@@ -12,3 +12,9 @@ After every numbered prototype, include a compact resource report in the playtes
 Flag resources approaching or exceeding 80% usage. Briefly explain what is consuming the space and discuss options with the director before changing the game to recover capacity.
 
 Label estimates and mark unavailable readings as unmeasured. Keep diagnostics out of the playable cartridge.
+
+## Automatic commits
+
+Whenever a director request results in changes to project files, commit those changes to local Git as part of completing the request. This includes documentation, instructions and other small edits. Do not wait for a separate commit request. Leave unrelated changes untouched.
+
+Follow the prototype numbering and launch rules in AGENTS.md. Changes that leave the game unchanged get an unnumbered commit and no launch.
