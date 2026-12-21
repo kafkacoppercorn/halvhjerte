@@ -1,18 +1,19 @@
 function init_boat()
   bx,by,heading,speed=0,0,0.25,0
+  turn_rate=0
   wake={}
-  widths={0,1,2,3,3,4,4,4,4,4,4,3,3,3,2}
+  widths={0,1,2,2,3,4,4,5,5,5,5,5,5,5,5,4,4,4,3,3,3}
 end
 
 function move_boat()
-  local x,y=0,0
-  if btn(0) then x-=1 end
-  if btn(1) then x+=1 end
-  if btn(2) then y-=1 end
-  if btn(3) then y+=1 end
-  if x!=0 or y!=0 then
-    local turn=(atan2(x,y)-heading+0.5)%1-0.5
-    heading=(heading+mid(-0.04,turn,0.04))%1
+  local rudder=0
+  if btn(0) then rudder+=1 end
+  if btn(1) then rudder-=1 end
+  -- build up to a quarter turn per second
+  local target=rudder/120
+  turn_rate+=mid(-0.001,target-turn_rate,0.001)
+  heading=(heading+turn_rate)%1
+  if btn(2) then
     speed=min(1,speed+0.05)
   else
     speed=max(0,speed-0.035)
@@ -28,8 +29,8 @@ function move_boat()
   end
   if speed>0.15 then
     for side=-1,1,2 do
-      local k=side*(4+rnd(1.5))
-      add(wake,{x=64-u*3-v*k,y=64-v*3+u*k,
+      local k=side*(5+rnd(1.5))
+      add(wake,{x=64-u*5-v*k,y=64-v*5+u*k,
         dx=-v*k*0.04,dy=u*k*0.04,life=16+rnd(12)})
     end
   end
@@ -47,13 +48,13 @@ function draw_boat()
     line(x-v*r,y+u*r,x+v*r,y-u*r,c)
   end
   for i,r in ipairs(widths) do
-    plank(8-i,r+1,1,2)
+    plank(11-i,r+1,1,2)
   end
   for i,r in ipairs(widths) do
-    plank(8-i,r+0.5,4,bob)
-    plank(8-i,r,9,bob-1)
-    if r>=2 and i<15 then
-      plank(8-i,r-1,i==6 and 15 or 4,bob-1)
+    plank(11-i,r+0.5,4,bob)
+    plank(11-i,r,9,bob-1)
+    if r>=2 and i<#widths then
+      plank(11-i,r-1,i==7 and 15 or 4,bob-1)
     end
   end
   local y=64+bob
