@@ -1,7 +1,7 @@
 function meet_dog()
   dogx,dogy=-36,70
   facing=1
-  flight,height=0,0
+  flight,height,bark_time=0,0,0
   fetch="return"
   charge=0
 end
@@ -47,7 +47,11 @@ function play_fetch()
       local f=flight/duration
       height=f*(release_h+(1-f)*duration*3)
     end
-    if chase(ballx,bally,2) and flight==0 then fetch="return" end
+    if bark_time>0 then
+      bark_time-=1
+    elseif chase(ballx,bally,2) and flight==0 then
+      fetch="return"
+    end
   end
 
   if fetch=="held" then
@@ -59,7 +63,10 @@ function play_fetch()
       height=release_h
       duration=6+flr(charge/2)
       flight=duration
-      vx,vy=cos(foot_heading)*2.1,sin(foot_heading)*2.1
+      sfx(0)
+      sfx(1)
+      bark_time=4
+      vx,vy=cos(foot_heading)*3.15,sin(foot_heading)*3.15
       charge=0
       fetch="chase"
     end
