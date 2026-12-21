@@ -68,3 +68,4 @@ Use the repository skills in `.agents/skills/`. If automatic discovery is unavai
 - `src/main.lua` — Startup and game loop.
 - `src/boat.lua` — Steering, boat drawing and wake.
 - `src/sea.lua` — Water and animated ripples.
+- `src/island.lua` — Island projection, landing, walking and boarding.

@@ -1,23 +1,23 @@
 function init_sea()
   -- build a repeating sheet of water in sprite memory
   cls(3)
-  for i=1,130 do
-    local x,y=flr(rnd(128)),flr(rnd(128))
+  for i=1,65 do
+    local x,y=flr(rnd(128)),flr(rnd(64))
     local r=flr(1+rnd(5))
     line(x,y,x+r,y,12)
-    if i<=38 then
+    if i<=19 then
       line(x+r,y,x+r+2,y-1,12)
       line(x+1,y-1,x+r,y-1,5+i%3)
       pset(x-2,y,6)
     end
   end
-  memcpy(0,0x6000,8192)
-  for y=0,15 do
+  memcpy(0,0x6000,4096)
+  for y=0,7 do
     for x=0,15 do
       mset(x,y,max(1,x+y*16))
     end
   end
-  poke(0x5f38,16,16)
+  poke(0x5f38,16,8)
   clouds={}
   for i=1,12 do
     add(clouds,{x=i*80+rnd(32),y=14+rnd(17),r=2+rnd(5)})

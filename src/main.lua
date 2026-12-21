@@ -4,14 +4,25 @@ function _init()
   tick=0
   init_sea()
   init_boat()
+  ashore=false
 end
 
 function _update()
   tick=(tick+1)%768
-  move_boat()
+  if ashore then
+    walk()
+  else
+    move_boat()
+    check_landing()
+  end
 end
 
 function _draw()
-  draw_sea()
-  draw_boat()
+  if ashore then
+    draw_shore()
+  else
+    draw_sea()
+    draw_land()
+    draw_boat()
+  end
 end

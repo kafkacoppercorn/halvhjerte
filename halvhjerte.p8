@@ -3,4 +3,5 @@ version 42
 __lua__
 #include src/sea.lua
 #include src/boat.lua
+#include src/island.lua
 #include src/main.lua
