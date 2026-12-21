@@ -3,6 +3,7 @@ function meet_dog()
   facing=1
   flight,height=0,0
   fetch="return"
+  barked=false
   charge=0
 end
 
@@ -10,6 +11,12 @@ end
 function chase(x,y,stop)
   local dx,dy=x-dogx,y-dogy
   local d=max(abs(dx),abs(dy))
+  -- allow 15 frames of travel before the drop at 30 fps
+  if fetch=="return" and not barked and d<=stop+15*1.6 then
+    barked=true
+    sfx(0)
+    sfx(1)
+  end
   if d<=stop then return true end
   if abs(dx)>1 then facing=sgn(dx) end
   local k=1.6/d
@@ -28,8 +35,7 @@ function play_fetch()
       if not walkable(ballx,bally) then ballx,bally=px,py end
       fetch="drop"
       wait_ball=8
-      sfx(0)
-      sfx(1)
+      barked=false
     end
   elseif fetch=="drop" then
     wait_ball=max(0,wait_ball-1)
