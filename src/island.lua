@@ -7,6 +7,7 @@ function check_landing()
     px,py=0,coast[0].s-9
     steps=0
     pal(10,135,1)
+    meet_dog()
     heading=atan2(x,y)
     speed,turn_rate=0,0
     wake={}
@@ -19,6 +20,11 @@ function walk()
   if btn(1) then dx+=1 end
   if btn(2) then dy-=1 end
   if btn(3) then dy+=1 end
+  if fetch=="held" and (btn(5) or charge>0) then
+    if dx!=0 or dy!=0 then foot_heading=atan2(dx,dy) end
+    steps=0
+    return
+  end
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and y>=coast[0].s-1 and dy>0 then
@@ -167,5 +173,6 @@ function draw_shore()
   line(cx,cy-2,cx,cy-1,8)
   pset(cx+1,cy-1,8)
   pset(cx+(steps<6 and 0 or 1),cy,1)
+  draw_fetch()
   camera()
 end

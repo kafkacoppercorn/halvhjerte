@@ -24,6 +24,10 @@ Build a 305-pixel-wide island from vertical strips shared by drawing and collisi
 
 Use the arrows to walk in eight directions at one pixel per frame. Water blocks movement. Walk down to the moored boat to return to the sea view. The boat starts at rest just off the coast facing away from the island, regardless of the approach angle.
 
+A small brown dog with a wagging tail runs to the sailor on landing and sets down a red ball. Walk up to take it or hold X within seven pixels. While holding X, aim in eight directions with the arrows without moving. Release to throw. The sailor raises the ball for up to 36 frames (1.2 seconds). Longer holds increase both height and range, from about 13 to 50 pixels. Draw the ball above a moving ground shadow on a parabolic arc.
+
+The dog chases the ball, swims if needed and brings it back, even if the sailor moves away. He also retrieves a dropped ball left behind. There is no score or end to fetch. The sailor can always leave by returning to the boat.
+
 ## Where we went
 
 We left the ending open and set out with a young man searching for the other half of his heart. Over four prototypes, we made the boat bigger, gave the rudder some weight and settled on a Mode 7 view at sea. On our first island, the view switches to top-down so we can explore on foot and walk back to the boat.

@@ -1,0 +1,97 @@
+function meet_dog()
+  dogx,dogy=-36,70
+  facing=1
+  flight,height=0,0
+  fetch="return"
+  charge=0
+end
+
+-- the dog can swim, so even a throw off the beach comes back
+function chase(x,y,stop)
+  local dx,dy=x-dogx,y-dogy
+  local d=max(abs(dx),abs(dy))
+  if d<=stop then return true end
+  if abs(dx)>1 then facing=sgn(dx) end
+  local k=1.6/d
+  dogx+=dx*k
+  dogy+=dy*k
+  running=true
+end
+
+function play_fetch()
+  running=false
+  if fetch=="return" then
+    if chase(px,py,9) then
+      -- set it down between the two, within reach of the sailor
+      ballx=px+(dogx-px)*0.55
+      bally=py+(dogy-py)*0.55
+      if not walkable(ballx,bally) then ballx,bally=px,py end
+      fetch="drop"
+      wait_ball=8
+    end
+  elseif fetch=="drop" then
+    wait_ball=max(0,wait_ball-1)
+    local d=max(abs(px-ballx),abs(py-bally))
+    if d>28 then
+      fetch="chase"
+    elseif (d<=7 and btn(5)) or (d<=3 and wait_ball==0) then
+      fetch="held"
+    end
+  elseif fetch=="held" then
+    chase(px,py,11)
+  else
+    if flight>0 then
+      flight-=1
+      ballx+=vx
+      bally+=vy
+      local f=flight/duration
+      height=f*(release_h+(1-f)*duration*3)
+    end
+    if chase(ballx,bally,2) and flight==0 then fetch="return" end
+  end
+
+  if fetch=="held" then
+    ballx,bally=px+3,py
+    if btn(5) then
+      charge=min(36,charge+1)
+    elseif charge>0 then
+      release_h=2+charge/9
+      height=release_h
+      duration=6+flr(charge/2)
+      flight=duration
+      vx,vy=cos(foot_heading)*2.1,sin(foot_heading)*2.1
+      charge=0
+      fetch="chase"
+    end
+  end
+end
+
+function draw_fetch()
+  local x,y,s=flr(dogx),flr(dogy),facing
+  local stride=running and tick%8<4 and 1 or 0
+  if walkable(x,y) then
+    line(x-2-stride,y,x-2,y-2,1)
+    line(x+1+stride,y,x+1,y-2,1)
+  else
+    line(x-4,y,x+4,y,7)
+  end
+  y-=stride
+  line(x-2*s,y-2,x-4*s,y-4+flr(tick%8/4),4)
+  rectfill(x-2,y-3,x+2,y-1,4)
+  line(x-1,y-1,x+2,y-1,7)
+  rectfill(x+s,y-5,x+3*s,y-3,9)
+  line(x+s,y-5,x+s,y-3,1)
+  pset(x+4*s,y-4,0)
+  local a,b=ballx,bally
+  if fetch=="return" then
+    a,b=x+4*s,y-2
+  elseif fetch=="held" then
+    b-=2+charge/9
+    line(px+1,py-2,a,b,4)
+  elseif fetch=="chase" then
+    line(a-1,b,a+1,b,1)
+    b-=height
+  end
+  circfill(a,b,1,8)
+  pset(a,b-1,15)
+end

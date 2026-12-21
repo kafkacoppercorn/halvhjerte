@@ -15,6 +15,7 @@ function _update()
   tick=(tick+1)%768
   if ashore then
     walk()
+    play_fetch()
   else
     move_boat()
     check_landing()
