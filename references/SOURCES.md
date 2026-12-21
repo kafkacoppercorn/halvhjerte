@@ -1,5 +1,7 @@
 # References
 
-- The Legend of Zelda: Phantom Hourglass (Nintendo DS). The director supplied `zelda-1.jpeg` and `zelda-2.png.webp` as references for steep island silhouettes, bright water and foam. The director remembers the vastness of the blue sea and its white ripples from childhood.
-- `sailboat-1.jpg.webp` — Photograph supplied by the director for the shape of the sails, rigging and view over the stern. Original photographer unknown.
-- [Low Mem Sky](lowmemsky-1.gif) by Liquiddream — PICO-8 gameplay GIF supplied by the director. Reference for the tiny traveller, scrolling overhead landscape, sparse textures and locator map. No licence was provided. The GIF is reference material only and is not included in the game.
+- `zelda-1.jpeg` — Screenshot from *The Legend of Zelda: Phantom Hourglass* (Nintendo DS). The steep cliffs rise above the vast blue sea and white ripples the director remembers from childhood.
+- `zelda-2.png.webp` — Screenshot from *The Legend of Zelda: Phantom Hourglass* (Nintendo DS). The view from behind the boat inspired the foamy wake and the approach to a grassy, rocky shore.
+- `sailboat-1.jpg.webp` — Photograph supplied by the director showing the curve of the sails, the rigging and the view over the stern. Original photographer unknown.
+- `lowmemsky-1.gif` — Gameplay from *Low Mem Sky* by Liquiddream (PICO-8). The tiny traveller, sparse textures and scrolling landscape inspired the island view. No licence was provided. The GIF is for reference only and is outside the cartridge.
+- `wuf.m4a` — The director’s recording of himself imitating a dog’s bark. It guided the pitch, timing and breathy ending of the synthesized “wuf” in the game.
