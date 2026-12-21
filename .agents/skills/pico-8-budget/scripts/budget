@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-REPORT = Path('build/budget.json')
+REPORT = Path('reports/budget.json')
 
 
 def player():
