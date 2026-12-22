@@ -80,21 +80,21 @@ function draw_fetch()
   local x,y,s=flr(dogx),flr(dogy),facing
   local stride=running and tick%8<4 and 1 or 0
   if walkable(x,y) then
-    line(x-2-stride,y,x-2,y-2,1)
+    line(x-1-stride,y,x-1,y-2,1)
     line(x+1+stride,y,x+1,y-2,1)
   else
-    line(x-4,y,x+4,y,7)
+    line(x-3,y,x+3,y,7)
   end
   y-=stride
-  line(x-2*s,y-2,x-4*s,y-4+flr(tick%8/4),4)
-  rectfill(x-2,y-3,x+2,y-1,4)
-  line(x-1,y-1,x+2,y-1,7)
-  rectfill(x+s,y-5,x+3*s,y-3,9)
-  line(x+s,y-5,x+s,y-3,1)
-  pset(x+4*s,y-4,0)
+  line(x-s,y-2,x-3*s,y-3+flr(tick%8/4),4)
+  rectfill(x-2*s,y-2,x+s,y-1,4)
+  line(x,y-1,x+s,y-1,7)
+  rectfill(x,y-4,x+2*s,y-2,9)
+  line(x,y-4,x,y-3,1)
+  pset(x+3*s,y-3,0)
   local a,b=ballx,bally
   if fetch=="return" then
-    a,b=x+4*s,y-2
+    a,b=x+3*s,y-1
   elseif fetch=="held" then
     b-=2+charge/9
     line(px+1,py-2,a,b,4)
