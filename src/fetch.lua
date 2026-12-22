@@ -1,5 +1,6 @@
 function meet_dog()
-  dogx,dogy=-36,70
+  local u,v=cos(foot_heading),sin(foot_heading)
+  dogx,dogy=px+42*u+36*v,py+42*v-36*u
   facing=1
   flight,height=0,0
   fetch="return"
@@ -79,7 +80,8 @@ end
 function draw_fetch()
   local x,y,s=flr(dogx),flr(dogy),facing
   local stride=running and tick%8<4 and 1 or 0
-  if walkable(x,y) then
+  local k=ground(x,y)
+  if k!=0 and k!=3 and k!=12 then
     line(x-1-stride,y,x-1,y-2,1)
     line(x+1+stride,y,x+1,y-2,1)
   else
