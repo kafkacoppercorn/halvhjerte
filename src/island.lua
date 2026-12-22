@@ -1,20 +1,47 @@
+-- Trace the arrival bearing from open water onto the overhead beach.
+function find_beach(a)
+  local u,v=cos(a),sin(a)
+  for r=170,85,-1 do
+    local x,y=flr(r*u+0.5),flr(r*v+0.5)
+    local c=coast[x]
+    if c and y>=c.n and y<=c.s then
+      -- Reject a river mouth or a strip too narrow to walk back.
+      for i=3,9 do
+        if not walkable(x-i*u+0.5,y-i*v+0.5) then return false end
+      end
+      shore_x,shore_y=x,y
+      px,py=flr(x-9*u+0.5),flr(y-9*v+0.5)
+      moor_x,moor_y=x+6*u,y+6*v
+      foot_heading=(a+0.5)%1
+      return true
+    end
+  end
+end
+
 -- island centre is 160 units north of the starting boat
 function check_landing()
   local x,y=(bx+576)%1152-576,(by+736)%1152-576
   if abs(x)<48 and abs(y)<48 and x*x+y*y<=48*48 then
     ashore=true
-    foot_heading=0.25
-    px,py=0,coast[0].s-9
+    landing_input=btn()&15
+    heading=atan2(x,y)
+    local offset=0
+    while not find_beach(heading+offset) do
+      offset=offset>0 and -offset or 1/128-offset
+    end
     steps=0
     pal(10,135,1)
     meet_dog()
-    heading=atan2(x,y)
     speed,turn_rate=0,0
     wake={}
   end
 end
 
 function walk()
+  if landing_input!=0 then
+    if (btn()&15)==landing_input then return end
+    landing_input=0
+  end
   local dx,dy=0,0
   if btn(0) then dx-=1 end
   if btn(1) then dx+=1 end
@@ -27,7 +54,9 @@ function walk()
   end
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
-  if abs(x)<=5 and y>=coast[0].s-1 and dy>0 then
+  local u,v=x-shore_x,y-shore_y
+  if abs(u)<=5 and abs(v)<=5 and u*u+v*v<=25 and
+    dx*(moor_x-px)+dy*(moor_y-py)>0 and not walkable(x,y) then
     pal(10,10,1)
     -- push off beyond the landing radius, facing out
     bx=(bx+5*cos(heading))%1152
@@ -162,12 +191,14 @@ function draw_shore()
   end
 
   -- mooring and traveller
-  local m=coast[0].s+6+sin(tick/96)
+  camera(cx-64-flr(moor_x),cy-64)
+  local m=moor_y+sin(tick/96)
   ovalfill(-4,m-6,4,m+6,1)
   ovalfill(-3,m-5,3,m+5,9)
   for i=0,6 do line(0,m-5+i,-i,m-5+i,7) end
   line(0,m-5,0,m+3,4)
   pennant(0,m-6,0.25,4,1)
+  camera(cx-64,cy-64)
 
   pset(cx,cy-3,1)
   line(cx,cy-2,cx,cy-1,8)
