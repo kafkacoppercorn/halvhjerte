@@ -50,7 +50,7 @@ Start with the game title as a level-one heading, followed by exactly three leve
 - Every commit that changes the game in any way creates a new prototype, even for a small fix. Determine the next sequential number from Git history and use `Prototype NN: Short title` as the Git commit subject. Documentation-only commits do not get a prototype number.
 
 ### Git commit bodies
-Let the subject name the change. Use the body to tell the story of how the director came to it. Read back through the conversation between prototypes, including feedback on the previous playtest and the thoughts that led up to the request.
+Use the commit body to tell the story of how the director came to a decision.
 
 - Preserve what the director hoped the player would feel, what they noticed while playing and why it mattered. When they say something didn’t work, include the reason they gave.
 - Give space to the personal side of making the game. Keep the doubts, attachments and competing wishes the director shares, especially when they fear drifting from the original vision or losing something they love. Connect those feelings to the decision or experiment.
