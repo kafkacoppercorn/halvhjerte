@@ -8,47 +8,77 @@ Once in a while he goes ashore hoping to find a kindred spirit, a brother, a sis
 
 ## Where we are
 
+The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
+
+### Boat and sailor
+
 The game opens close behind a small wooden sailboat. A young man sits just right of centre, always seen from behind. His 24-pixel seated figure has tousled dark hair, a shaded red shirt with rolled cuffs and dark trousers. His left hand moves the tiller and his right braces against the rail. Offset the hand-drawn rows progressively from seat to shoulders and head so he leans into turns as the boat rolls. Keep the simpler overhead figure ashore. A curved white mainsail opens to port, a smaller jib to starboard, and a red pennant flutters to screen left on both the sailing and moored boat. Draw the hull from 23 cross sections, with a white stripe, gold rails, a coil of rope and a dark broken reflection. Draw the sails in horizontal strips with shaded folds and curved seams. They fill with speed. The hull bobs every 64 frames and heels with the rudder and a gentler 96-frame roll. The only sound is the dog barking ashore.
 
-A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 20 pixels apart scroll along a ticked line beneath a fixed red pointer. North is red. At sea the scale follows the bow even when turning in place. The compass disappears on landing and returns when the sailor boards the boat. Each first landing adds a marker below the scale for the rest of the run. A dog face points back to the first island, a white ghost to the second, a fishing rod with a red and white float to the third and a temporary flower to the fourth. All four follow the shortest bearing across the wrapping sea. A marker beyond the scale stays at the nearer end with an arrow showing which way to turn. Stack markers less than 12 pixels apart in rows 10 pixels high, keeping each aligned to its bearing.
+### Sailing controls, steering and debug mode
 
 Hold Up to sail in the direction the bow points. The boat accelerates to one pixel per frame at 30 fps and coasts to rest on release. Debug mode starts off each run. Press Enter or P and select Debug Mode with X to toggle it. The pause menu stays open and shows the new setting. With debug mode on, hold X at sea to multiply travel by ten while sailing or coasting. Release X to resume normal speed. Remove the debug toggle and boost before release. Left and Right steer even at rest. Turning builds to 90 degrees per second over about a quarter second and eases back to zero on release. Reversing the rudder takes time to overcome the existing turn. The camera turns with the boat. Foam drifts outward in world space and projects into two trails that curve as the boat turns.
 
-Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Split the sailor and compass artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
+### Compass and island markers
+
+A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 20 pixels apart scroll along a ticked line beneath a fixed red pointer. North is red. At sea the scale follows the bow even when turning in place. The compass disappears on landing and returns when the sailor boards the boat. Each first landing adds a marker below the scale for the rest of the run. A dog face points back to the first island, a white ghost to the second, a fishing rod with a red and white float to the third and a temporary flower to the fourth. All four follow the shortest bearing across the wrapping sea. A marker beyond the scale stays at the nearer end with an arrow showing which way to turn. Stack markers less than 12 pixels apart in rows 10 pixels high, keeping each aligned to its bearing.
+
+### Camera, clouds, sea and daylight
 
 The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel focal length and the horizon at row 44. Large puffy clouds scroll across the dithered blue sky as the boat turns. Space 24 low clouds at fixed bearings around the horizon. Project their directions with the same 96-pixel focal length as the islands. Turning left carries them right across the screen. Sailing straight leaves them at the same bearings. At startup draw broken loops of pale blue crests and short streaks over deep blue, then copy the 128×64 texture into the first 128 sprite slots. A repeating 16×8 tile map supplies a textured line for each row from 48 down. Sample depth is 2400 divided by the row’s distance below the horizon. Offset each row with a gentle swell, cycle three groups of crests toward white and add glints and splashing foam. The first row of the shared graphics and map region holds the garden sprites at slots 128–143.
 
 The whole journey takes place in daylight. Use a fixed display palette at sea and switch to pale yellow sand and pink petals ashore.
 
-The sea wraps every 4,194,304 sailing units on each axis, about 39 hours of straight sailing at normal full speed. Store boat and island coordinates at 64 sailing units per map unit so PICO-8’s fixed-point arithmetic wraps them naturally. Read compass bearings from the full relative coordinates. Clamp each axis to 16 map units before converting to local sailing units for projection and landing. Repeat the water texture every two map units. The first island lies 160 units north of the boat. Project eight rocky outcrops and two palms in depth order. Two steep peaks dominate the skyline. Each outcrop has an irregular octagonal base, a narrower offset rim and a grassy crown. Fill the visible triangles in horizontal bands with sunlit and shaded facets, trailing greenery and dark footings. Intersect the sea rows with concentric rings of shallows, moving white surf, sand and grass.
+### World coordinates and sea wrapping
+
+The sea wraps every 4,194,304 sailing units on each axis, about 39 hours of straight sailing at normal full speed. Store boat and island coordinates at 64 sailing units per map unit so PICO-8’s fixed-point arithmetic wraps them naturally. Read compass bearings from the full relative coordinates. Clamp each axis to 16 map units before converting to local sailing units for projection and landing. Repeat the water texture every two map units.
+
+### Island discovery and placement
 
 After leaving the dog’s island, silently accumulate the distance sailed each frame. Turns and coasting count, but walking, turning in place and pushing off do not. Revisiting the dog preserves progress. At 1,500 units (about 50 seconds at full speed or 5 seconds at full boost), reveal the second island. After the first landing on the second island, sail another 2,000 units (about 67 seconds or 6.7 at full boost) to reveal the third. After leaving the third island, sail 2,500 units (about 83 seconds or 8.3 at full boost) to reveal the fourth. Each crossing counts only distance sailed after visiting the preceding island. Revisits preserve progress. Place each new island 530 units ahead, considering bearings 0.07 and 0.035 turns to either side if a previous island blocks the course. Keep all positions fixed for the rest of the run and draw the islands from farthest to nearest.
 
+### Coastlines, cliffs and island layouts
+
+The first island lies 160 units north of the boat. Project eight rocky outcrops and two palms in depth order. Two steep peaks dominate the skyline. Each outcrop has an irregular octagonal base, a narrower offset rim and a grassy crown. Fill the visible triangles in horizontal bands with sunlit and shaded facets, trailing greenery and dark footings. Intersect the sea rows with concentric rings of shallows, moving white surf, sand and grass.
+
 Reveal the second island’s single high peak over the horizon before its lower rocks and palm as the boat closes the first 100 units. Its 241-pixel-wide shore has a belt of flowers around a grassy centre. The third island has two tall peaks and a palm. It shares the second island’s coastline, with grass surrounding a small central lake. The fourth island has a tall peak flanked by two lower ones and five empty flower beds arranged like petals around a grassy clearing. The dog and fetch stay on the first island.
 
+### Landing, walking and boarding
+
 Within 48 units of any island centre, stop and switch to a scrolling north-up view inspired by the sparse overhead landscapes of Liquiddream’s Low Mem Sky. At the centre, just five pixels suggest the sailor, with a red shirt and a single dark pixel that shifts as he walks. Always land at the centre of the southern beach facing north, regardless of the approach. Place the sailor nine pixels inland and the boat six pixels offshore. Wait for the sailing input to change before walking so a held direction cannot take him straight back aboard. Explore by landmarks alone.
-
-The first island spans 609 pixels east to west and roughly 464 north to south in the overhead view. Keep the sailing view and landing radius unchanged. Build the island as vertical strips with a stack of coloured spans in each. Draw back to front and read the topmost span underfoot for movement and trails. Shape the elliptical coast with overlapping sine waves. Edge the yellow sand with white surf and light blue shallows. Scatter tufts, palms and rocks across green grass. Layer irregular elliptical patches clipped to the grass. Anchor the details to a staggered six-pixel grid with uneven spacing.
-
-From the southern beach, walk inland through pink and white flowers on lime green. Golden wheat lies to the west. More fields cover the western and northern slopes. Dense groups of dark, pointed pines stand in the northwest, southwest, centre and east. A deep blue lake west of centre feeds a winding light blue river to the east coast. Brown mud with scattered dark puddles borders the lake outlet and both banks downstream. Short glints shimmer on the water. Cross the narrow plank bridge east of centre or wade through the river. The cliffs are scenery in the sailing view only.
 
 Use the arrows to walk in eight directions at one pixel per frame. The sea, lake and pine woods block the sailor. River water, mud, flowers and wheat leave a short broken trail like the pink-water wake in Low Mem Sky. Emit two tiny flecks per moving frame at the previous foot position, one pale and one coloured for the surface. They drift apart and disappear independently after 10–23 frames. Sand, grass and the bridge leave no trail.
 
 Walk south into the water within five pixels either side of the moored boat to return to the sea view. The boat starts at rest facing outward, 53 units from the island centre so even a boosted arrival leaves five units of clearance on departure. Leave the ghost island from its east side facing east and the lake island from its south side facing south. At the dog and flower islands, depart on the side where the boat arrived.
 
+### First island terrain and landmarks
+
+The first island spans 609 pixels east to west and roughly 464 north to south in the overhead view. Keep the sailing view and landing radius unchanged. Build the island as vertical strips with a stack of coloured spans in each. Draw back to front and read the topmost span underfoot for movement and trails. Shape the elliptical coast with overlapping sine waves. Edge the yellow sand with white surf and light blue shallows. Scatter tufts, palms and rocks across green grass. Layer irregular elliptical patches clipped to the grass. Anchor the details to a staggered six-pixel grid with uneven spacing.
+
+From the southern beach, walk inland through pink and white flowers on lime green. Golden wheat lies to the west. More fields cover the western and northern slopes. Dense groups of dark, pointed pines stand in the northwest, southwest, centre and east. A deep blue lake west of centre feeds a winding light blue river to the east coast. Brown mud with scattered dark puddles borders the lake outlet and both banks downstream. Short glints shimmer on the water. Cross the narrow plank bridge east of centre or wade through the river. The cliffs are scenery in the sailing view only.
+
+### First island — Fetch and barking
+
 A brown dog measuring seven pixels from tail to nose and five pixels tall at rest starts 42 pixels inland and 36 pixels to the sailor’s left relative to his landing pose, runs to him and sets down a red ball. His tail wags and his body bobs by one pixel as he runs. Walk up to take it or hold X within seven pixels. While holding X, aim in eight directions with the arrows without moving. Release to throw. The sailor raises the ball for up to 36 frames (1.2 seconds). Longer holds increase both height and range, from about 19 to 76 pixels at 3.15 pixels per frame. A full throw can travel beyond the screen. Draw the ball above a moving ground shadow on a parabolic arc.
 
 The dog barks once on each approach with the ball, including their first meeting. Trigger the sound up to 15 frames (half a second) before the expected drop, based on the remaining distance to a stationary sailor. The bark follows the director’s recorded “wuf” over about 0.18 seconds. Two triangle waves build from a low onset to a brief rounded peak and fade into a soft noisy ending (SFX 0 and 1). He chases the ball as soon as it is thrown, swims if needed and brings it back, even if the sailor moves away. He also retrieves a dropped ball left behind. There is no score or end to fetch. The sailor can always leave by returning to the boat.
 
+### Second island — The ghost
+
 On each visit to the second island, a ghost stands still on the grass 18 pixels east and 12 north of the island centre. Give it the sailor’s five-pixel silhouette in white with a pale grey foot. When the sailor comes within 25 pixels, the ghost silently glides toward him at up to 1.15 pixels per frame, stopping 10 pixels away. If he steps closer, the ghost stays still and fades one pixel at a time, losing its foot first and its head last. It is invisible below six pixels. Reverse the fade as he moves away, restoring the full figure at 10 pixels. It keeps following until he leaves, even if he moves beyond the original radius.
 
+### Third island — Fishing
+
 Fish from any bank of the third island’s lake. When a point eight pixels toward the lake centre is water, hold X to draw the rod back. Release to cast a red and white float toward the centre. The cast grows from 14 to 38 pixels over one second. The sailor stands still until the line comes back. After a random wait of 15 to 30 seconds, the float shakes and the line trembles for one second. Press X again during the tremble to reel in a small wriggling silver fish. An early press reels in an empty line. If the bite passes, the fish escapes and the line winds in automatically. Cast again as often as desired. There is no score or inventory.
+
+### Fourth island — Planting flowers
 
 On the fourth island, the first bed is visible from the southern beach. Set five beds into the grass at (0,46), (−49,12), (49,12), (−27,−34) and (27,−34). Each is a patch of brown soil with clipped corners, three rows of five empty hollows and ten pixels between plants. Leave the soil clear of puddles. Ring an empty hollow in gold within five pixels on each axis of a point five pixels north of the sailor. Show an X button beside a daisy above the ring until the first planting. Tap X to sow or hold X while walking to tend a row. The sailor can always step away.
 
 Each seed chooses white, pink, peach or red petals. Draw the empty hollow with sprite 128. Sprites 129–135 show the seed, leaves and opening bud over 70 frames. Sway between sprites 136–138 until frame 510, then bow and shed petals with sprites 139–143 over three seconds. At 20 seconds the hollow is ready again. Flowers age even at sea. Leave at least ten frames between seeds, so at most 60 of the 75 hollows can be growing at once. There is no finished garden.
 
-The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
+### PICO-8 data storage
+
+Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Split the sailor and compass artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
 
 ## Where we went
 
