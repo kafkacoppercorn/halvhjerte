@@ -180,7 +180,7 @@ function draw_terrain(cx,cy)
 end
 
 -- A short spray of flecks stays behind in the surface just crossed.
-flecks={[12]=7,[4]=9,[11]=2,[9]=4}
+flecks={[3]=7,[12]=7,[4]=9,[11]=2,[9]=4}
 
 function stir(x,y)
   local col=flecks[ground(x,y)]

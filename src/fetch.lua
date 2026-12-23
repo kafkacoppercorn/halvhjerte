@@ -28,6 +28,7 @@ function chase(x,y,stop)
     local g=ground(dogx+u,dogy+v)
     if g==0 or g==14 then return end
     if abs(u)>0.5 then facing=sgn(u) end
+    stir(dogx,dogy)
     dogx+=u
     dogy+=v
     running=true
