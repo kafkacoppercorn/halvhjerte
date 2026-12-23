@@ -1,3 +1,18 @@
+-- centre, radii, ground colour
+local patches=number_rows([[-98,146,91,46,9
+86,146,86,54,11
+-16,173,46,35,11
+-206,46,47,83,11
+136,-97,98,57,9
+-80,-147,75,38,11
+7,83,47,38,4
+194,66,61,41,4
+-164,-55,74,60,14
+-92,-60,47,34,14
+74,-31,47,48,14
+216,-12,39,47,14
+-202,114,34,31,14]])
+
 -- Each column is a stack of coloured spans, back to front.
 -- Sand 10, grass 2, flowers 11, wheat 9, mud 4, pines 14,
 -- river 12, lake 3 and the plank crossing 6.
@@ -58,17 +73,6 @@ function init_shore(isle,radius)
     end
   end
 end
-
--- centre, radii, ground colour
-patches={
-  {-98,146,91,46,9},{86,146,86,54,11},
-  {-16,173,46,35,11},{-206,46,47,83,11},
-  {136,-97,98,57,9},{-80,-147,75,38,11},
-  {7,83,47,38,4},{194,66,61,41,4},
-  {-164,-55,74,60,14},{-92,-60,47,34,14},
-  {74,-31,47,48,14},{216,-12,39,47,14},
-  {-202,114,34,31,14}
-}
 
 function ground(x,y)
   local c=coast[flr(x)]

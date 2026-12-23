@@ -1,6 +1,7 @@
 pico-8 cartridge // http://www.pico-8.com
 version 42
 __lua__
+#include src/data.lua
 #include src/sea.lua
 #include src/sailor.lua
 #include src/boat.lua

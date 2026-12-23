@@ -4,40 +4,43 @@ function init_land()
   islands={home}
   local rocks={}
   home.rocks=rocks
-  local shades={1,14,5,13,6,13,5,14}
-  local function peak(x,y,r,h,lean)
-    local rim={}
-    for i=0,7 do
-      local a=i/8+0.021
-      local w=r*(0.99+0.1*sin(i*0.39+y*0.13))
-      local dx,dy=cos(a)*w,sin(a)*w
-      add(rim,{x=dx,y=dy,h=h*(0.91+0.09*cos(i*0.31+x*0.17)),
-        c=shades[i+1]})
+  local shades=split("1,14,5,13,6,13,5,14")
+  local function peaks(data)
+    for row in all(number_rows(data)) do
+      local x,y,r,h,lean=unpack(row)
+      local rim={}
+      for i=0,7 do
+        local a=i/8+0.021
+        local w=r*(0.99+0.1*sin(i*0.39+y*0.13))
+        local dx,dy=cos(a)*w,sin(a)*w
+        add(rim,{x=dx,y=dy,h=h*(0.91+0.09*cos(i*0.31+x*0.17)),
+          c=shades[i+1]})
+      end
+      add(rocks,{x=x,y=y,r=r,h=h,lean=lean,rim=rim})
     end
-    add(rocks,{x=x,y=y,r=r,h=h,lean=lean,rim=rim})
   end
-  peak(-12,-13,22,58,-5)
-  peak(12,-15,18,40,4)
-  peak(-24,0,12,24,-3)
-  peak(16,0,15,16,3)
-  peak(-4,1,13,12,0)
-  peak(32,-10,6,23,1)
-  peak(-33,8,5,7,0)
-  peak(29,13,6,6,1)
+  peaks([[-12,-13,22,58,-5
+12,-15,18,40,4
+-24,0,12,24,-3
+16,0,15,16,3
+-4,1,13,12,0
+32,-10,6,23,1
+-33,8,5,7,0
+29,13,6,6,1]])
   add(rocks,{x=-17,y=19,tree=1.1})
   add(rocks,{x=18,y=20,tree=0.88})
 
   rocks={}
   ghost_isle={rocks=rocks}
-  peak(0,-5,25,72,6)
-  peak(-22,4,12,17,-4)
-  peak(23,9,10,11,2)
+  peaks([[0,-5,25,72,6
+-22,4,12,17,-4
+23,9,10,11,2]])
   add(rocks,{x=-8,y=24,tree=1.2})
 
   rocks={}
   lake_isle={rocks=rocks}
-  peak(-17,-6,16,63,-5)
-  peak(17,-6,16,63,5)
+  peaks([[-17,-6,16,63,-5
+17,-6,16,63,5]])
   add(rocks,{x=0,y=19,tree=1})
   home.following,home.trip=ghost_isle,1500
   ghost_isle.following,ghost_isle.trip=lake_isle,2000
