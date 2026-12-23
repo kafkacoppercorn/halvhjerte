@@ -34,25 +34,110 @@ def player():
   raise ValueError('Set PICO8 to the PICO-8 executable.')
 
 
+class TokenLimit(ValueError):
+  def __init__(self, used, limit):
+    self.used, self.limit = used, limit
+    super().__init__(f'{used}/{limit} tokens')
+
+
+class CharacterLimit(ValueError):
+  pass
+
+
+def check_limit(output):
+  match = re.search(rb'program too large\s+(\d+)\s*/\s*(\d+) tokens', output)
+  if match:
+    raise TokenLimit(*map(int, match.groups()))
+  if b'program exceeds char limit' in output:
+    raise CharacterLimit('character limit exceeded')
+
+
 def run(folder, text):
   cart = folder / 'measure.p8'
   cart.write_text(text)
-  result = subprocess.run([player(), '-home', folder, '-x', cart],
-                          cwd=folder, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, timeout=15)
-  output = result.stdout.decode(errors='replace')
+  # Some builds print the native count and wait indefinitely on a size error.
+  with subprocess.Popen([player(), '-home', folder, '-x', cart], cwd=folder,
+                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as proc:
+    try:
+      for timeout in (0.5, 1, 15):
+        try:
+          raw, _ = proc.communicate(timeout=timeout)
+          break
+        except subprocess.TimeoutExpired as pending:
+          check_limit(pending.output or b'')
+          if timeout == 15:
+            raise
+    finally:
+      if proc.poll() is None:
+        proc.kill()
+        proc.communicate()
+  check_limit(raw)
+  output = raw.decode(errors='replace')
   rows = [line[7:] for line in output.splitlines() if line.startswith('budget ')]
-  if result.returncode or not rows:
+  if proc.returncode or not rows or 'runtime error line' in output:
     raise ValueError('PICO-8 diagnostics failed: ' + output[-350:])
   return rows
 
 
-def info(folder, text):
-  rows = run(folder, text + (HERE / 'info.lua').read_text())
+def info(folder, header, code=''):
+  # The same prefix runs before any cartridge initialization in both readings.
+  probe = (HERE / 'info.lua').read_text()
+  rows = run(folder, header+'do\n'+probe+'\nreturn\nend\n'+code)
   pairs = [re.fullmatch(r'info (\d+) +(\d+)', row.strip()) for row in rows]
   if len(pairs) != 3 or not all(pairs):
     raise ValueError(f'Unrecognized INFO output: {rows[:3]}')
   return [tuple(map(int, pair.groups())) for pair in pairs]
+
+
+def export_rom(folder, text):
+  # Export the complete uninstrumented source, including its saved assets.
+  cart = folder / 'measure.p8'
+  cart.write_text(text)
+  rom = folder / 'measure.p8.rom'
+  result = subprocess.run([player(), '-home', folder, '-x', cart.name,
+                           '-export', rom.name], cwd=folder, stdout=subprocess.PIPE,
+                          stderr=subprocess.STDOUT, timeout=15)
+  if b'could not compress code' in result.stdout:
+    return None
+  if result.returncode or not rom.is_file():
+    raise ValueError('PICO-8 ROM export failed: '+result.stdout.decode(errors='replace')[-350:])
+  raw = rom.read_bytes()
+  if len(raw) != 0x8000:
+    raise ValueError('Unexpected PICO-8 ROM size')
+  code = raw[0x4300:]
+  if code.startswith(b'\x00pxa'):
+    chars = int.from_bytes(code[4:6], 'big')
+    size = int.from_bytes(code[6:8], 'big')
+  elif code.startswith(b':c:\x00') or (code[0] == 0 and any(code)):
+    raise ValueError('Unsupported PICO-8 ROM compression format')
+  else:
+    # Tiny or incompressible programs can be stored verbatim.
+    chars = size = len(code.rstrip(b'\0'))
+  return chars, size, raw[:0x4300]
+
+
+def includes(code):
+  # PICO-8 expands one level of includes, including cart.p8:tab.
+  for name in re.findall(r'^[ \t]*#include[ \t]+([^\n]+)', code, re.M | re.I):
+    path = Path(re.sub(r':\d+$', '', name.strip()))
+    if path.is_absolute() or '..' in path.parts:
+      raise ValueError(f'Expected a project-relative include: {path}')
+    yield path
+
+
+def compact_literals(code):
+  # For the token-only copy near the character limit. Keep directives and
+  # token boundaries. Strings count as one token regardless of their length.
+  pattern = re.compile(
+    r'(?P<include>^[ \t]*#include[ \t]+[^\n]*)'
+    r'|(?P<comment>--\[(?P<eq>=*)\[.*?\](?P=eq)\]|(?:--|//)[^\n]*)'
+    r'''|(?P<string>\[(?P<sep>=*)\[.*?\](?P=sep)\]|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')'''
+    r'|[ \t]+', re.M | re.S | re.I)
+  def replace(match):
+    if match['include']:
+      return match[0]
+    return '""' if match['string'] else ' '
+  return pattern.sub(replace, code)
 
 
 def assets(data, shared_map):
@@ -79,7 +164,7 @@ def assets(data, shared_map):
   return tiles, cells, sounds, songs
 
 
-def measure(cart, shared_map):
+def measure(cart, shared_map, scenes_file=HERE/'scenes.lua'):
   text = cart.read_text()
   header, marker, body = text.partition('__lua__\n')
   if not marker:
@@ -96,30 +181,65 @@ def measure(cart, shared_map):
 
   with tempfile.TemporaryDirectory() as tmp:
     folder = Path(tmp)
-    # Let PICO-8 resolve includes using the original relative layout.
-    if Path('src').is_dir():
-      shutil.copytree('src', folder/'src')
+    paths = set(includes(code))
+    for path in paths:
+      dest = folder / path
+      dest.parent.mkdir(parents=True, exist_ok=True)
+      shutil.copyfile(cart.parent / path, dest)
+    rom = export_rom(folder, text)
     baseline = info(folder, header)
-    full = info(folder, header+code+'\n')
-    for i, key in enumerate(('tokens', 'characters', 'compressed bytes')):
-      used, cap = full[i]
-      record(key, used - (baseline[i][0] if i<2 else 0), cap)
-    # Keep INFO on the full game. Near the token ceiling, run separate
-    # frame probes that leave out only systems idle in those scenes.
+    token_code = code
+    compact = rom and rom[0]+baseline[1][0]+1 >= baseline[1][1]
+    if compact:
+      token_code = compact_literals(code)
+      for path in paths:
+        if path.suffix.lower() == '.lua':
+          (folder/path).write_text(compact_literals((cart.parent/path).read_text()))
+      notes.append('Token probe shortened literal and comment text near the character limit')
+    try:
+      full = info(folder, header, token_code)
+      total, cap = full[0]
+    except TokenLimit as over:
+      # The compiler counts the whole program even when INFO cannot execute.
+      full = None
+      total, cap = over.used, over.limit
+    finally:
+      if compact:
+        for path in paths:
+          shutil.copyfile(cart.parent / path, folder / path)
+    record('tokens', total-baseline[0][0], cap)
+    if rom is None:
+      # Recover the asset bank without the oversized code.
+      _, _, saved = export_rom(folder, header+tail)
+      notes.append('! Code does not fit in ROM. Compressed bytes unmeasured.')
+      if full:
+        record('characters', full[1][0]-baseline[1][0], baseline[1][1])
+      else:
+        notes.append('! Characters unmeasured.')
+    else:
+      chars, compressed, saved = rom
+      record('characters', chars, baseline[1][1])
+      record('compressed bytes', compressed, baseline[2][1])
+
+    # Game-specific scenarios and inactive modules belong to the scene file.
     rows = []
-    profile = (HERE / 'profile.lua').read_text()
-    batches = (HERE / 'scenes.lua').read_text().split('-- next probe')
+    batches = scenes_file.read_text().split('-- next probe') if scenes_file else []
+    profile = (HERE / 'profile.lua').read_text() if batches else ''
     for index, scenes in enumerate(batches, 1):
       sample = code
-      for module in re.findall(r'^-- omit (src/\w+\.lua)$', scenes, re.M):
-        sample = sample.replace('#include '+module+'\n', '')
+      for module in re.findall(r'^-- omit (.+)$', scenes, re.M):
+        pattern = r'^[ \t]*#include[ \t]+'+re.escape(module.strip())+r'[ \t]*$'
+        sample, count = re.subn(pattern, '', sample, flags=re.M | re.I)
+        if not count:
+          raise ValueError(f'No include for {module} in frame probe {index}')
         notes.append(f'Frame probe {index} excludes inactive {module} from Lua memory')
-      batch = run(folder, header+sample+'\n'+scenes+'\n'+profile+'\n'+tail)
-      if rows:
-        batch = [line for line in batch if not line.startswith('ram saved ')]
-      rows.extend(batch)
+      try:
+        rows.extend(run(folder, header+sample+'\n'+scenes+'\n'+profile+'\n'+tail))
+      except (TokenLimit, CharacterLimit) as over:
+        notes.append(f'! Frame probe {index} unmeasured ({over} with diagnostics). '
+                     'Split scenes or omit another inactive include.')
 
-  memory = {}
+  memory = {'saved': saved}
   expected = ['saved']
   reserved_tiles = set()
   reserved_cells = set()
@@ -165,47 +285,61 @@ def main():
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument('--shared-map',action='store_true')
   parser.add_argument('--full',action='store_true')
+  parser.add_argument('--preview', action='store_true', help='Print only, without Git or reports')
+  modes = parser.add_mutually_exclusive_group()
+  modes.add_argument('--static', action='store_true', help='Measure code and saved assets only')
+  modes.add_argument('--scenes', type=Path, default=HERE/'scenes.lua', help='Project runtime scenarios')
   args = parser.parse_args()
   carts = list(Path.cwd().glob('*.p8'))
-  if len(carts)!=1 or not Path('src/main.lua').is_file():
+  if len(carts)!=1:
     raise ValueError('Run at project root with one .p8 file')
-  history = prototype_history()
-  commit, path = next(history, (None, None))
-  if not commit:
-    raise ValueError('No numbered prototype in Git history')
-  dirty = subprocess.check_output(
-    ['git', 'status', '--porcelain', '--untracked-files=all', '--', 'src', '*.p8'])
+  cart = carts[0]
+  scenes_file = None if args.static else args.scenes
   old = {}
   baseline = None
-  for earlier, candidate in history:
-    if candidate == path or not candidate.exists():
-      continue
-    snapshot = json.loads(candidate.read_text())
-    if snapshot.get('commit') == earlier:
-      old = snapshot['stats']
-      baseline = candidate.name
-      break
-  stats, notes = measure(carts[0], args.shared_map)
-  if dirty:
-    print('Uncommitted game changes. Preview only, history unchanged.')
+  save = not (args.preview or args.static)
+  if save:
+    history = prototype_history()
+    commit, path = next(history, (None, None))
+    if not commit:
+      raise ValueError('No numbered prototype in Git history. Use --preview for a one-off reading.')
+    dirty = subprocess.check_output(
+      ['git', 'status', '--porcelain', '--untracked-files=all', '--', '*.p8',
+       *includes(cart.read_text())])
+    if dirty:
+      print('Uncommitted game changes. Preview only, history unchanged.')
+      save = False
+    for earlier, candidate in history:
+      if candidate == path or not candidate.exists():
+        continue
+      snapshot = json.loads(candidate.read_text())
+      if snapshot.get('commit') == earlier:
+        old = snapshot['stats']
+        baseline = candidate.name
+        break
+  stats, notes = measure(cart, args.shared_map, scenes_file)
+  incomplete = any('unmeasured' in note for note in notes)
+  if not save or incomplete:
     args.full = True
-  else:
-    report = dict(commit=commit, stats=stats, compared_to=baseline, notes=notes,
-                  estimates='INFO probe included in compression; sampled assets and headless frame peaks')
-    REPORTS.mkdir(exist_ok=True)
-    path.write_text(json.dumps(report, indent=2)+'\n')
   for note in notes:
     if args.full or 'unmeasured' in note or note.startswith('!'):
       print(note)
   for name, row in stats.items():
     used, cap = row['used'], row['capacity']
     delta = round(used-old.get(name,row)['used'],2)
+    change = f' ({delta:+})' if name in old else ''
     alert = used>=cap*.8 or (used>=cap*.6 and used+delta>=cap*.8)
     if args.full or alert:
-      print('!' if alert else '-',name,f'{used}/{cap}',row['free'],'free',f'({delta:+})')
-  if not dirty:
+      print('!' if alert else '-',name,f'{used}/{cap}',row['free'],'free'+change)
+  if incomplete or stats['tokens']['free'] < 0:
+    return 1
+  if save:
+    report = dict(commit=commit, stats=stats, compared_to=baseline, notes=notes,
+                  estimates='Native token count and ROM sizes; sampled assets and headless frame peaks')
+    REPORTS.mkdir(exist_ok=True)
+    path.write_text(json.dumps(report, indent=2)+'\n')
     print('Budget estimates saved to', path)
-  return int(any('unmeasured' in note for note in notes))
+  return 0
 
 
 if __name__ == '__main__':

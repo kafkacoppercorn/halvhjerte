@@ -23,7 +23,6 @@ function budget_sample(name)
   budget_dump(name)
 end
 
-budget_dump("saved")
 _init()
 budget_scenes()
 _init=nil

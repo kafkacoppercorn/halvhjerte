@@ -24,7 +24,3 @@ for y=6,18,6 do
   end
   printh("budget info "..t)
 end
-_init=nil
-_update=nil
-_update60=nil
-_draw=nil
