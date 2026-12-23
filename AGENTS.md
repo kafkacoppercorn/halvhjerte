@@ -48,7 +48,16 @@ Start with the game title as a level-one heading, followed by exactly three leve
 - Use local Git for the prototype history and rollback.
 - When the director asks to revert a game change, restore the requested behavior in the next numbered prototype. Preserve all earlier commits, including rejected experiments.
 - Every commit that changes the game in any way creates a new prototype, even for a small fix. Determine the next sequential number from Git history and use `Prototype NN: Short title` as the Git commit subject. Documentation-only commits do not get a prototype number.
-- Use the Git commit body to preserve the director’s creative reasoning, playtest observations and reasons for reverting changes when they emerge naturally in conversation. Never ask for justification or invent reasoning. Omit the body when there is nothing meaningful to add.
+
+### Git commit bodies
+Let the subject name the change. Use the body to tell the story of how the director came to it. Read back through the conversation between prototypes, including feedback on the previous playtest and the thoughts that led up to the request.
+
+- Preserve what the director hoped the player would feel, what they noticed while playing and why it mattered. When they say something didn’t work, include the reason they gave.
+- Give space to the personal side of making the game. Keep the doubts, attachments and competing wishes the director shares, especially when they fear drifting from the original vision or losing something they love. Connect those feelings to the decision or experiment.
+- Keep uncertainty intact. A choice can be provisional, and an experiment can leave a question open. Use the director’s own words when a short, exact quote captures something a paraphrase would lose.
+- Write only what the conversation supports. Never invent motives, infer feelings or ask for justification. Omit the body when there is nothing meaningful to add.
+
+Keep this creative history in Git. Keep **Where we are** in `GAME.md` focused on the game as it stands.
 
 ## Skills
 Use the repository skills in `.agents/skills/`. If automatic discovery is unavailable, read the corresponding `SKILL.md` directly.
