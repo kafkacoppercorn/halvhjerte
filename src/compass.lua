@@ -1,5 +1,34 @@
 local bearings={"e","ne","n","nw","w","sw","s","se"}
 
+local dog_icon={
+  "   11111   ",
+  " 114999411 ",
+  "14499999441",
+  "14409090441",
+  "14499799441",
+  " 147000741 ",
+  "  1770771  ",
+  "   11811   ",
+  "     1     "
+}
+
+local function mark_island()
+  local delta=(heading-atan2(island_offset())+0.5)%1-0.5
+  local x=64+mid(-43,flr(delta*160+0.5),43)
+  if abs(delta)*160>43 then
+    local s=sgn(delta)
+    for i=0,2 do
+      line(x+s*(7+i),17+i,x+s*(7+i),21-i,1)
+    end
+  end
+  for y=1,#dog_icon do
+    for i=1,11 do
+      local c=sub(dog_icon[y],i,i)
+      if c!=" " then pset(x+i-6,14+y,tonum(c)) end
+    end
+  end
+end
+
 function draw_compass()
   local pos=heading*160
   rectfill(18,2,110,14,1)
@@ -21,4 +50,5 @@ function draw_compass()
     line(62+i,i+1,66-i,i+1,8)
     line(62+i,13-i,66-i,13-i,8)
   end
+  if visited_dog then mark_island() end
 end

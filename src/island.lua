@@ -23,6 +23,7 @@ function check_landing()
   local x,y=(bx+576)%1152-576,(by+736)%1152-576
   if abs(x)<48 and abs(y)<48 and x*x+y*y<=48*48 then
     ashore=true
+    visited_dog=true
     landing_input=btn()&15
     heading=atan2(x,y)
     local offset=0

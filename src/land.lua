@@ -124,9 +124,13 @@ function palm(x,y,s)
   circfill(a,b,s,4)
 end
 
+function island_offset()
+  return (576-bx)%1152-576,(416-by)%1152-576
+end
+
 function draw_land()
   local u,v=cos(heading),sin(heading)
-  local i,j=(576-bx)%1152-576,(416-by)%1152-576
+  local i,j=island_offset()
   local z,side=44+i*u+j*v,j*u-i*v
   if z<1 or z>575 or abs(side)>z*0.67+58 then return end
   -- keep the beach clear of the stern as the camera passes over it
