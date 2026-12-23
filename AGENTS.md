@@ -58,8 +58,7 @@ Use the repository skills in `.agents/skills/`. If automatic discovery is unavai
 - Use `pico-8-publish` only when the director explicitly approves publishing the reviewed release.
 
 ## PICO-8
-- Reuse source already in context when it is still current. Locate relevant functions with targeted searches and read just the sections needed for the change. Review edits with focused diffs. Read a whole file when the change requires that broader context.
-- Use two-space indentation.
+- Read only the files needed for the change. Use two-space indentation.
 - Keep one playable `.p8` cartridge at the repository root in every numbered commit. Preserve its graphics, map, sound and music data when editing code.
 - Use the installed PICO-8 manual for local reference. Resolve the executable from `PICO8` or `pico8` on PATH. On macOS also check `$HOME/Software/pico-8/PICO-8.app` and `/Applications/PICO-8.app`.
 - Launch from the project root with `open -n "$HOME/Software/pico-8/PICO-8.app" --args -windowed 1 -run "$PWD/halvhjerte.p8"`.
