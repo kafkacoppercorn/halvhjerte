@@ -50,14 +50,9 @@ Start with the game title as a level-one heading, followed by exactly three leve
 - Every commit that changes the game in any way creates a new prototype, even for a small fix. Determine the next sequential number from Git history and use `Prototype NN: Short title` as the Git commit subject. Documentation-only commits do not get a prototype number.
 
 ### Git commit bodies
-Use the commit body to tell the story of how the director came to a decision. Connect that decision to what actually changed by describing what happened before and what the player will experience now.
+Tell the story of how the director came to a decision and what changed as a result. Draw only on what the director said about their experience, including any doubts they shared. Never invent motives, infer feelings or ask for justification.
 
-- Preserve what the director hoped the player would feel, what they noticed while playing and why it mattered. When they say something didn’t work, include the reason they gave.
-- Give space to the personal side of making the game. Keep the doubts, attachments and competing wishes the director shares, especially when they fear drifting from the original vision or losing something they love. Connect those feelings to the decision or experiment.
-- Keep uncertainty intact. A choice can be provisional, and an experiment can leave a question open. Use the director’s own words when a short, exact quote captures something a paraphrase would lose.
-- Ground the director’s perspective in the conversation and the description of the change in the work itself. Never invent motives, infer feelings or ask for justification. Omit the body when there is nothing meaningful to add.
-
-Keep this creative history in Git. Keep **Where we are** in `GAME.md` focused on the game as it stands.
+Omit the body when there is nothing meaningful to add.
 
 ## Skills
 Use the repository skills in `.agents/skills/`. If automatic discovery is unavailable, read the corresponding `SKILL.md` directly.
