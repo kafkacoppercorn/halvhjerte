@@ -19,7 +19,10 @@ function move_boat()
     speed=max(0,speed-0.035)
   end
   local u,v=cos(heading),sin(heading)
-  local dx,dy=u*speed,v*speed
+  local distance=speed
+  -- Playtesting only: remove this boost before release.
+  if btn(5) then distance*=5 end
+  local dx,dy=u*distance,v*distance
   bx,by=(bx+dx)%8192,(by+dy)%8192
   for p in all(wake) do
     p.x+=p.dx-dx
@@ -34,6 +37,7 @@ function move_boat()
         dx=-v*k*0.04,dy=u*k*0.04,life=16+rnd(12)})
     end
   end
+  return distance
 end
 
 function draw_wake()
