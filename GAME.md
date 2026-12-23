@@ -36,6 +36,10 @@ A brown dog measuring seven pixels from tail to nose and five pixels tall at res
 
 The dog barks once on each approach with the ball, including their first meeting. Trigger the sound up to 15 frames (half a second) before the expected drop, based on the remaining distance to a stationary sailor. The bark follows the director’s recorded “wuf” over about 0.18 seconds. Two triangle waves build from a low onset to a brief rounded peak and fade into a soft noisy ending (SFX 0 and 1). He chases the ball as soon as it is thrown, swims if needed and brings it back, even if the sailor moves away. He also retrieves a dropped ball left behind. There is no score or end to fetch. The sailor can always leave by returning to the boat.
 
+On each visit to the second island, a ghost stands still on the grass 18 pixels east and 12 north of the island centre. Give it the sailor’s five-pixel silhouette in white with a pale grey foot. When the sailor comes within 25 pixels, the ghost silently glides toward him at up to 1.15 pixels per frame, stopping seven pixels away. It keeps following until he leaves, even if he moves beyond the original radius.
+
+The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost or simply want to sail again.
+
 ## Where we went
 
 We moved closer to the sailor at the helm, then shrank him to five pixels ashore and took away the mini-map. On the first island, a dog brings him a red ball and barks with the director’s own “wuf.” The dog will play fetch forever. Only the player decides when it’s time to sail on.

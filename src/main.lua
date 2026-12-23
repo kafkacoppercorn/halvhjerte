@@ -25,6 +25,7 @@ function _update()
   if ashore then
     walk()
     if ashore==home then play_fetch() end
+    if ashore==ghost_isle then follow_ghost() end
   else
     explore(move_boat())
     for isle in all(islands) do check_landing(isle) end

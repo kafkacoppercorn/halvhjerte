@@ -6,6 +6,7 @@ __lua__
 #include src/boat.lua
 #include src/land.lua
 #include src/fetch.lua
+#include src/ghost.lua
 #include src/terrain.lua
 #include src/island.lua
 #include src/compass.lua
