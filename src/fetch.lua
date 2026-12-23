@@ -1,9 +1,10 @@
 function meet_dog()
   hearts=1
-  dogx,dogy=-36,py-42
-  facing=1
+  dogx,dogy=200,coast[200].n+11
+  facing=-1
+  running=false
   flight,height=0,0
-  fetch="return"
+  fetch="waiting"
   barked=false
   charge=0
 end
@@ -32,6 +33,11 @@ function play_fetch()
     if hearts==18 then hearts=nil end
   end
   running=false
+  -- Let the dog come into view before he bounds over.
+  if fetch=="waiting" then
+    if max(abs(px-dogx),abs(py-dogy))>42 then return end
+    fetch="return"
+  end
   if fetch=="return" then
     if chase(px,py,9) then
       -- set it down between the two, within reach of the sailor
@@ -103,8 +109,8 @@ function draw_fetch()
   line(x,y-4,x,y-3,1)
   pset(x+3*s,y-3,0)
   local a,b=ballx,bally
-  if fetch=="return" then
-    a,b=x+3*s,y-1
+  if fetch=="waiting" or fetch=="return" then
+    a,b=x+3*s-(s<0 and 1 or 0),y-1
   elseif fetch=="held" then
     b-=2+charge/9
     line(px+1,py-2,a,b,4)
@@ -112,8 +118,7 @@ function draw_fetch()
     line(a-1,b,a+1,b,1)
     b-=height
   end
-  circfill(a,b,1,8)
-  pset(a,b-1,15)
+  spr(147,a-1,b-1)
   if hearts then
     -- Mirror the bubble so both jigsaw tabs point inward.
     local function bubble(a,b,side)
