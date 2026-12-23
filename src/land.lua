@@ -1,6 +1,6 @@
 -- local coordinates in the island's east/south plane
 function init_land()
-  home={x=0,y=-160}
+  home={x=0,y=-160/sea_scale}
   islands={home}
   local rocks={}
   home.rocks=rocks
@@ -153,7 +153,8 @@ function palm(x,y,s)
 end
 
 function island_offset(isle)
-  return (isle.x-bx+4096)%8192-4096,(isle.y-by+4096)%8192-4096
+  -- Clamp beyond the horizon before scaling up for local geometry.
+  return mid(-16,isle.x-bx,16)*sea_scale,mid(-16,isle.y-by,16)*sea_scale
 end
 
 -- Count sailing, including coasting, but never the push off the beach.
@@ -183,8 +184,8 @@ function explore(distance)
     if gap>best then a,best=b,gap end
     if best>=160 then break end
   end
-  dest.x=(bx+530*cos(a))%8192
-  dest.y=(by+530*sin(a))%8192
+  dest.x=bx+530*cos(a)/sea_scale
+  dest.y=by+530*sin(a)/sea_scale
   add(islands,dest)
 end
 

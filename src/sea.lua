@@ -73,7 +73,7 @@ function draw_sea()
   rectfill(0,44,127,48,3)
   local u,v=cos(heading),sin(heading)
   -- camera 44 astern, 25 above water, 96 pixel focal length
-  local cx,cy=bx-44*u,by-44*v
+  local cx,cy=bx%2*sea_scale-44*u,by%2*sea_scale-44*v
   for i=5,7 do
     local h=sin(tick/96+i/3)
     pal(i,h>0.62 and 7 or h>0 and 6 or 12)

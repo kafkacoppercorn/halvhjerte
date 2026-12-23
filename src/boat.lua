@@ -1,4 +1,6 @@
 function init_boat()
+  -- One map unit spans 64 sailing units. Fixed-point overflow wraps the sea.
+  sea_scale=64
   bx,by,heading,speed=0,0,0.25,0
   turn_rate=0
   wake={}
@@ -23,7 +25,8 @@ function move_boat()
   -- Playtesting only: remove this boost before release.
   if debug_mode and btn(5) then distance*=10 end
   local dx,dy=u*distance,v*distance
-  bx,by=(bx+dx)%8192,(by+dy)%8192
+  bx+=dx/sea_scale
+  by+=dy/sea_scale
   for p in all(wake) do
     p.x+=p.dx-dx
     p.y+=p.dy-dy

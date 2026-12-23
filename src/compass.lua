@@ -40,7 +40,7 @@ local icons={
 }
 
 local function mark_island(isle,icon,rows)
-  local delta=(heading-atan2(island_offset(isle))+0.5)%1-0.5
+  local delta=(heading-atan2(isle.x-bx,isle.y-by)+0.5)%1-0.5
   local x=64+mid(-43,flr(delta*160+0.5),43)
   -- Stack close markers without shifting either bearing.
   local dy=0

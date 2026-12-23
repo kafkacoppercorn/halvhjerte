@@ -43,8 +43,8 @@ function walk()
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
     -- Start five units clear of the landing circle even after a boosted approach.
-    bx=(ashore.x+53*cos(heading))%8192
-    by=(ashore.y+53*sin(heading))%8192
+    bx=ashore.x+53*cos(heading)/sea_scale
+    by=ashore.y+53*sin(heading)/sea_scale
     if ashore==flower_isle then light=3 end
     ashore=false
     daylight(light)
