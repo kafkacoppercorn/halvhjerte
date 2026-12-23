@@ -20,7 +20,7 @@ function fish()
   elseif rod=="cast" then
     reach=min(length,reach+3)
     if reach==length then
-      rod,bite="wait",60+flr(rnd(91))
+      rod,bite="wait",480+flr(rnd(451))
     end
   elseif rod=="wait" then
     -- Judge the bite shown on the last frame, before advancing the clock.
