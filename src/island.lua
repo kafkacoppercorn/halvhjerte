@@ -1,7 +1,7 @@
 -- Trace the arrival bearing from open water onto the overhead beach.
 function find_beach(a)
   local u,v=cos(a),sin(a)
-  for r=330,175,-1 do
+  for r=ashore==home and 330 or 140,1,-1 do
     local x,y=flr(r*u+0.5),flr(r*v+0.5)
     local c=coast[x]
     if c and y>=c.n and y<=c.s then
@@ -18,14 +18,13 @@ function find_beach(a)
   end
 end
 
--- island centre is 160 units north of the starting boat
-function check_landing()
-  local x,y=(bx+576)%1152-576,(by+736)%1152-576
+function check_landing(isle)
+  local x,y=island_offset(isle)
   if abs(x)<48 and abs(y)<48 and x*x+y*y<=48*48 then
-    ashore=true
-    visited_dog=true
+    ashore=isle
+    coast=isle.coast
     landing_input=btn()&15
-    heading=atan2(x,y)
+    heading=atan2(-x,-y)
     local offset=0
     while not find_beach(heading+offset) do
       offset=offset>0 and -offset or 1/128-offset
@@ -34,7 +33,12 @@ function check_landing()
     trail={}
     pal(13,14,1)
     pal(10,135,1)
-    meet_dog()
+    if isle==home then
+      visited_dog=true
+      meet_dog()
+    else
+      fetch=nil
+    end
     speed,turn_rate=0,0
     wake={}
   end
@@ -64,8 +68,8 @@ function walk()
     pal(13,13,1)
     pal(10,10,1)
     -- push off beyond the landing radius, facing out
-    bx=(bx+5*cos(heading))%1152
-    by=(by+5*sin(heading))%1152
+    bx=(bx+5*cos(heading))%8192
+    by=(by+5*sin(heading))%8192
     ashore=false
   else
     local ox,oy=px,py
@@ -123,6 +127,6 @@ function draw_shore()
   line(cx,cy-2,cx,cy-1,8)
   pset(cx+1,cy-1,8)
   pset(cx+(steps<6 and 0 or 1),cy,1)
-  draw_fetch()
+  if ashore==home then draw_fetch() end
   camera()
 end

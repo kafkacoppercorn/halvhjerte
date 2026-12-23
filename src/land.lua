@@ -1,6 +1,9 @@
 -- local coordinates in the island's east/south plane
 function init_land()
-  rocks={}
+  home={x=0,y=-160}
+  islands={home}
+  local rocks={}
+  home.rocks=rocks
   local shades={1,14,5,13,6,13,5,14}
   local function peak(x,y,r,h,lean)
     local rim={}
@@ -23,6 +26,13 @@ function init_land()
   peak(29,13,6,6,1)
   add(rocks,{x=-17,y=19,tree=1.1})
   add(rocks,{x=18,y=20,tree=0.88})
+
+  rocks={}
+  next_isle={rocks=rocks}
+  peak(0,-5,25,72,6)
+  peak(-22,4,12,17,-4)
+  peak(23,9,10,11,2)
+  add(rocks,{x=-8,y=24,tree=1.2})
 end
 
 -- fill a projected triangle in two horizontal bands
@@ -124,21 +134,47 @@ function palm(x,y,s)
   circfill(a,b,s,4)
 end
 
-function island_offset()
-  return (576-bx)%1152-576,(416-by)%1152-576
+function island_offset(isle)
+  return (isle.x-bx+4096)%8192-4096,(isle.y-by+4096)%8192-4096
 end
 
-function draw_land()
-  local u,v=cos(heading),sin(heading)
-  local i,j=island_offset()
-  local z,side=44+i*u+j*v,j*u-i*v
+-- Count sailing, including coasting, but never the push off the beach.
+function explore()
+  if not visited_dog or next_isle.x then return end
+  sailed+=speed
+  if sailed<1500 then return end
+  local x,y=island_offset(home)
+  local a=heading
+  -- If the course loops back towards home, leave a channel between shores.
+  local ahead,side=x*cos(a)+y*sin(a),y*cos(a)-x*sin(a)
+  if ahead>0 and ahead<700 and abs(side)<160 then
+    a+=sgn(side)*0.07
+  end
+  next_isle.x=(bx+530*cos(a))%8192
+  next_isle.y=(by+530*sin(a))%8192
+  add(islands,next_isle)
+end
+
+local function draw_isle(isle,u,v)
+  local z,side=isle.z,isle.side
   if z<1 or z>575 or abs(side)>z*0.67+58 then return end
   -- keep the beach clear of the stern as the camera passes over it
   local back=sgn(side)*max(0,30-z)*2
   side+=back
+  -- Let the summit clear the horizon first, independent of the viewing angle.
+  local drop=0
+  if isle==next_isle then
+    local d=sqrt(((z-44)/8)^2+(side/8)^2)*8
+    if d>531 then return end
+    drop=max(0,flr((d-430)/10))
+    if drop>0 then
+      clip(0,0,128,49)
+      camera(0,-drop)
+    end
+  end
   beach(side,z)
   local order={}
-  for o in all(rocks) do
+  for o in all(isle.rocks) do
     o.z=z+o.x*u+o.y*v
     o.side=side+o.y*u-o.x*v
     if o.z>25 and abs(o.side)<o.z*0.67+(o.r or 12)*1.25 then
@@ -155,4 +191,20 @@ function draw_land()
       draw_rock(o,u,v)
     end
   end
+  if drop>0 then
+    camera()
+    clip()
+  end
+end
+
+function draw_land()
+  local u,v=cos(heading),sin(heading)
+  local far,near=home,islands[2]
+  for isle in all(islands) do
+    local i,j=island_offset(isle)
+    isle.z,isle.side=44+i*u+j*v,j*u-i*v
+  end
+  if near and near.z>far.z then far,near=near,far end
+  draw_isle(far,u,v)
+  if near then draw_isle(near,u,v) end
 end

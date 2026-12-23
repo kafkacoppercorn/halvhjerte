@@ -13,7 +13,7 @@ local dog_icon={
 }
 
 local function mark_island()
-  local delta=(heading-atan2(island_offset())+0.5)%1-0.5
+  local delta=(heading-atan2(island_offset(home))+0.5)%1-0.5
   local x=64+mid(-43,flr(delta*160+0.5),43)
   if abs(delta)*160>43 then
     local s=sgn(delta)

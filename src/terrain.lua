@@ -1,43 +1,54 @@
 -- Each column is a stack of coloured spans, back to front.
 -- Sand 10, grass 2, flowers 11, wheat 9, mud 4, pines 14,
 -- river 12, lake 3 and the plank crossing 6.
-function init_shore()
-  coast={}
-  for x=-304,304 do
+function init_shore(isle,radius)
+  isle.coast={}
+  for x=-radius,radius do
     local h=sqrt(1-(x/306)^2)*232
     local n=flr(-h+sin(x/162)*18+sin(x/68)*6+sin(x/26)*2)
     local s=flr(h+sin(x/216)*22+cos(x/104)*10+sin(x/18)*2)
+    if isle==next_isle then
+      h=sqrt(1-(x/121)^2)*105
+      n,s=flr(-h+sin(x/86)*9),flr(h+cos(x/63)*6)
+    end
     local c={n=n,s=s}
-    coast[x]=c
+    isle.coast[x]=c
     local function span(a,b,k)
       if a<=b then add(c,{flr(a),flr(b),k}) end
     end
     span(n,s,10)
     local inset=24+sin(x/124)*7
     local g,t=n+inset+6*cos(x/86),s-inset+6*sin(x/96)
-    if abs(x)<294 then span(g,t,2) end
-    -- irregular meadows, marsh and woodland
-    for p in all(patches) do
-      local f=(x-p[1])/p[3]
-      if abs(f)<1 then
-        local y=p[2]+5*sin(x/63)+2*cos(x/17)
-        local r=p[4]*sqrt(1-f*f)+4*sin(x/43)+sin(x/9)
-        span(max(g,y-r),min(t,y+r),p[5])
+    if isle==next_isle then
+      if abs(x)<108 then
+        span(g,t,11)
+        span(g+12,t-32,2)
       end
-    end
-    if x>=-48 and x<296 then
-      local y=50+sin(x/208)*24+cos(x/84)*6+max(0,x-272)*0.7
-      local r=12+sin(x/54)*4
-      local bend=mid(0,(abs(x-76)-4)/16,1)
-      y,r=32+(y-32)*bend,12+(r-12)*bend
-      span(y-r,min(s,x>=286 and s or y+r),12)
-      if abs(x-76)<=3 then span(19,45,6) end
-    end
-    local f=(x+52)/64
-    if abs(f)<1 then
-      local y=50+sin(x/102)*8
-      local r=52*sqrt(1-f*f)+sin(x/62)*4
-      span(y-r,y+r,3)
+    else
+      if abs(x)<294 then span(g,t,2) end
+      -- irregular meadows, marsh and woodland
+      for p in all(patches) do
+        local f=(x-p[1])/p[3]
+        if abs(f)<1 then
+          local y=p[2]+5*sin(x/63)+2*cos(x/17)
+          local r=p[4]*sqrt(1-f*f)+4*sin(x/43)+sin(x/9)
+          span(max(g,y-r),min(t,y+r),p[5])
+        end
+      end
+      if x>=-48 and x<296 then
+        local y=50+sin(x/208)*24+cos(x/84)*6+max(0,x-272)*0.7
+        local r=12+sin(x/54)*4
+        local bend=mid(0,(abs(x-76)-4)/16,1)
+        y,r=32+(y-32)*bend,12+(r-12)*bend
+        span(y-r,min(s,x>=286 and s or y+r),12)
+        if abs(x-76)<=3 then span(19,45,6) end
+      end
+      local f=(x+52)/64
+      if abs(f)<1 then
+        local y=50+sin(x/102)*8
+        local r=52*sqrt(1-f*f)+sin(x/62)*4
+        span(y-r,y+r,3)
+      end
     end
   end
 end
@@ -71,7 +82,8 @@ function walkable(x,y)
 end
 
 function draw_terrain(cx,cy)
-  for x=max(-304,cx-64),min(304,cx+63) do
+  local r=ashore==home and 304 or 120
+  for x=max(-r,cx-64),min(r,cx+63) do
     local c=coast[x]
     line(x,c.n-5,x,c.s+5,12)
     line(x,c.n-1,x,c.s+1,7)
@@ -79,7 +91,9 @@ function draw_terrain(cx,cy)
       line(x,p[1],x,p[2],p[3])
     end
   end
-  for y=19,45,3 do line(74,y,78,y,9) end
+  if ashore==home then
+    for y=19,45,3 do line(74,y,78,y,9) end
+  end
   -- stagger detail in world space so it stays still under the camera
   for j=flr((cy-68)/6)*6,cy+72,6 do
     for i=flr((cx-68)/6)*6,cx+68,6 do

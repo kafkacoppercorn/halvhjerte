@@ -7,7 +7,9 @@ function _init()
   init_sea()
   init_boat()
   init_land()
-  init_shore()
+  sailed=0
+  init_shore(home,304)
+  init_shore(next_isle,120)
   ashore=false
 end
 
@@ -15,10 +17,11 @@ function _update()
   tick=(tick+1)%768
   if ashore then
     walk()
-    play_fetch()
+    if ashore==home then play_fetch() end
   else
     move_boat()
-    check_landing()
+    explore()
+    for isle in all(islands) do check_landing(isle) end
   end
 end
 

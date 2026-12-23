@@ -20,7 +20,7 @@ function move_boat()
   end
   local u,v=cos(heading),sin(heading)
   local dx,dy=u*speed,v*speed
-  bx,by=(bx+dx)%1152,(by+dy)%1152
+  bx,by=(bx+dx)%8192,(by+dy)%8192
   for p in all(wake) do
     p.x+=p.dx-dx
     p.y+=p.dy-dy
