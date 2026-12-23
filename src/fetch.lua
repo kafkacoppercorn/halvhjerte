@@ -27,6 +27,10 @@ function chase(x,y,stop)
 end
 
 function play_fetch()
+  if hearts and hearts>2 then
+    hearts+=1
+    if hearts==18 then hearts=nil end
+  end
   running=false
   if fetch=="return" then
     if chase(px,py,9) then
@@ -34,7 +38,7 @@ function play_fetch()
       ballx=px+(dogx-px)*0.55
       bally=py+(dogy-py)*0.55
       if not walkable(ballx,bally) then ballx,bally=px,py end
-      if hearts then hearts=2 end
+      if hearts==1 then hearts=2 end
       fetch="drop"
       wait_ball=8
       barked=false
@@ -45,7 +49,7 @@ function play_fetch()
     if d>28 then
       fetch="chase"
     elseif (d<=7 and btn(5)) or (d<=3 and wait_ball==0) then
-      hearts=nil
+      if hearts==2 then hearts=3 end
       fetch="held"
     end
   elseif fetch=="held" then
@@ -78,6 +82,8 @@ function play_fetch()
     end
   end
 end
+
+local masks=split("-32768,-32736,-24544,-24416,-23392,-23391,-23135,-23131,-6747,-6731,-2635,-2571,-523,-521,-9")
 
 function draw_fetch()
   local x,y,s=flr(dogx),flr(dogy),facing
@@ -113,8 +119,14 @@ function draw_fetch()
     local function bubble(a,b,side)
       spr(144,a-12+10*side,b-37,3,4,side>0)
     end
+    -- Remove one more pixel per 4x4 block each frame after pickup.
+    if hearts>2 then
+      for i=1,8 do pal(i,i,2) end
+      fillp(masks[hearts-2]+0.75)
+    end
     local side=sgn(px-x)
     bubble(px,py,side)
-    if hearts==2 then bubble(x,y,-side) end
+    if hearts>=2 then bubble(x,y,-side) end
+    fillp()
   end
 end

@@ -58,7 +58,7 @@ From the southern beach, walk inland through pink and white flowers on lime gree
 
 ### First island — Fetch and barking
 
-On each landing here, a white speech bubble above the sailor shows a red half-heart. When the dog first sets down the ball, a bubble above him shows the mirrored half. Each red half is 19 pixels tall with a round jigsaw tab projecting from its straight edge. The tabs face each other and would collide if the halves came together. Both bubbles disappear for the rest of the visit when the sailor takes the ball.
+On each landing here, a white speech bubble above the sailor shows a red half-heart. When the dog first sets down the ball, a bubble above him shows the mirrored half. Each red half is 19 pixels tall with a round jigsaw tab projecting from its straight edge. The tabs face each other and would collide if the halves came together. Taking the ball starts a half-second fade on both bubbles. A 4×4 dither pattern makes one more pixel per block transparent each frame for 15 frames. The bubbles stay gone for the rest of the visit.
 
 A brown dog measuring seven pixels from tail to nose and five pixels tall at rest starts 42 pixels inland and 36 pixels to the sailor’s left relative to his landing pose, runs to him and sets down a red ball. His tail wags and his body bobs by one pixel as he runs. Walk up to take it or hold X within seven pixels. While holding X, aim in eight directions with the arrows without moving. Release to throw. The sailor raises the ball for up to 36 frames (1.2 seconds). Longer holds increase both height and range, from about 19 to 76 pixels at 3.15 pixels per frame. A full throw can travel beyond the screen. Draw the ball above a moving ground shadow on a parabolic arc.
 
