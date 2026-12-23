@@ -40,7 +40,7 @@ After leaving the dog’s island, silently accumulate the distance sailed each f
 
 The first island lies 160 units north of the boat. Project eight rocky outcrops and two palms in depth order. Two steep peaks dominate the skyline. Each outcrop has an irregular octagonal base, a narrower offset rim and a grassy crown. Fill the visible triangles in horizontal bands with sunlit and shaded facets, trailing greenery and dark footings. Intersect the sea rows with concentric rings of shallows, moving white surf, sand and grass.
 
-Reveal the second island’s single high peak over the horizon before its lower rocks and palm as the boat closes the first 100 units. Its 241-pixel-wide shore has a belt of flowers around a grassy centre. The third island has two tall peaks and a palm. It shares the second island’s coastline, with grass surrounding a small central lake. The fourth island has a tall peak flanked by two lower ones and a grassy interior with no activity. The dog and fetch stay on the first island.
+Reveal the second island’s single high peak over the horizon before its lower rocks and palm as the boat closes the first 100 units. The third island has two tall peaks and a palm. The fourth island has a tall peak flanked by two lower ones. All four share the first island’s large coastline ashore. The dog and fetch stay on the first island.
 
 ### Landing, walking and boarding
 
@@ -50,11 +50,17 @@ Use the arrows to walk in eight directions at one pixel per frame. The sea, lake
 
 Walk south into the water within five pixels either side of the moored boat to return to the sea view. The boat starts at rest facing outward, 53 units from the island centre so even a boosted arrival leaves five units of clearance on departure. Leave the ghost island from its east side facing east and the lake island from its south side facing south. At the first and fourth islands, depart on the side where the boat arrived.
 
-### First island terrain and landmarks
+### Terrain and landmarks
 
-The first island spans 609 pixels east to west and roughly 464 north to south in the overhead view. Keep the sailing view and landing radius unchanged. Build the island as vertical strips with a stack of coloured spans in each. Draw back to front and read the topmost span underfoot for movement and trails. Shape the elliptical coast with overlapping sine waves. Edge the yellow sand with white surf and light blue shallows. Scatter tufts, palms and rocks across green grass. Layer irregular elliptical patches clipped to the grass. Anchor the details to a staggered six-pixel grid with uneven spacing.
+Each island spans 609 pixels east to west and roughly 464 north to south in the overhead view. Keep the sailing view and landing radius unchanged. Build each island as vertical strips with a stack of coloured spans in each. Draw back to front and read the topmost span underfoot for movement and trails. Shape the elliptical coast with overlapping sine waves. Edge the yellow sand with white surf and light blue shallows. Scatter tufts, palms and rocks across green grass. Layer irregular elliptical patches clipped to the grass. Anchor the details to a staggered six-pixel grid with uneven spacing.
 
-From the southern beach, walk inland through pink and white flowers on lime green. Golden wheat lies to the west. More fields cover the western and northern slopes. Dense groups of dark, pointed pines stand in the northwest, southwest, centre and east. A deep blue lake west of centre feeds a winding light blue river to the east coast. Brown mud with scattered dark puddles borders the lake outlet and both banks downstream. Short glints shimmer on the water. Cross the narrow plank bridge east of centre or wade through the river. The cliffs are scenery in the sailing view only.
+On the first island, walk inland from the southern beach through pink and white flowers on lime green. Golden wheat lies to the west. More fields cover the western and northern slopes. Dense groups of dark, pointed pines stand in the northwest, southwest, centre and east. A deep blue lake west of centre feeds a winding light blue river to the east coast. Brown mud with scattered dark puddles borders the lake outlet and both banks downstream. Short glints shimmer on the water. Cross the narrow plank bridge east of centre or wade through the river. The cliffs are scenery in the sailing view only.
+
+On the second island, flower meadows lead around both sides of a pine grove blocking the direct route north from the beach. The ghost waits in a grassy clearing between the woods. More flowers lie beyond the northern trees.
+
+On the third island, wheat fields flank a stretch of mud and puddles leading to the central fishing lake. Keep the lake 108 pixels wide and 72 high with all banks accessible. Pines line the northern slopes and eastern shore.
+
+On the fourth island, broad wheat fields surround three small impassable ponds running diagonally from northwest to southeast. Break up the fields with flowers and two small pine groves. There is no activity here yet.
 
 ### First island — Fetch and barking
 
