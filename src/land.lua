@@ -28,11 +28,19 @@ function init_land()
   add(rocks,{x=18,y=20,tree=0.88})
 
   rocks={}
-  next_isle={rocks=rocks}
+  ghost_isle={rocks=rocks}
   peak(0,-5,25,72,6)
   peak(-22,4,12,17,-4)
   peak(23,9,10,11,2)
   add(rocks,{x=-8,y=24,tree=1.2})
+
+  rocks={}
+  lake_isle={rocks=rocks}
+  peak(-17,-6,16,63,-5)
+  peak(17,-6,16,63,5)
+  add(rocks,{x=0,y=19,tree=1})
+  home.following,home.trip=ghost_isle,1500
+  ghost_isle.following,ghost_isle.trip=lake_isle,2000
 end
 
 -- fill a projected triangle in two horizontal bands
@@ -140,19 +148,34 @@ end
 
 -- Count sailing, including coasting, but never the push off the beach.
 function explore(distance)
-  if not home.visited or next_isle.x then return end
+  local last=islands[#islands]
+  local dest=last.following
+  if not dest or not last.visited then return end
   sailed+=distance
-  if sailed<1500 then return end
-  local x,y=island_offset(home)
-  local a=heading
-  -- If the course loops back towards home, leave a channel between shores.
-  local ahead,side=x*cos(a)+y*sin(a),y*cos(a)-x*sin(a)
-  if ahead>0 and ahead<700 and abs(side)<160 then
-    a+=sgn(side)*0.07
+  if sailed<last.trip then return end
+  sailed=0
+
+  -- Prefer straight ahead. Check both sides if a previous island blocks it.
+  local a,best=heading,-1
+  for turn in all({0,0.07,-0.07}) do
+    local b=heading+turn
+    local u,v=cos(b),sin(b)
+    local gap=1000
+    for isle in all(islands) do
+      local x,y=island_offset(isle)
+      local z=x*u+y*v
+      if z>0 then
+        local clearance=max(abs(y*u-x*v),z-530)
+        if z<410 then clearance=max(120,clearance) end
+        gap=min(gap,clearance)
+      end
+    end
+    if gap>best then a,best=b,gap end
+    if best>=160 then break end
   end
-  next_isle.x=(bx+530*cos(a))%8192
-  next_isle.y=(by+530*sin(a))%8192
-  add(islands,next_isle)
+  dest.x=(bx+530*cos(a))%8192
+  dest.y=(by+530*sin(a))%8192
+  add(islands,dest)
 end
 
 local function draw_isle(isle,u,v)
@@ -163,7 +186,7 @@ local function draw_isle(isle,u,v)
   side+=back
   -- Let the summit clear the horizon first, independent of the viewing angle.
   local drop=0
-  if isle==next_isle then
+  if isle!=home then
     local d=sqrt(((z-44)/8)^2+(side/8)^2)*8
     if d>531 then return end
     drop=max(0,flr((d-430)/10))
@@ -199,12 +222,13 @@ end
 
 function draw_land()
   local u,v=cos(heading),sin(heading)
-  local far,near=home,islands[2]
+  local order={}
   for isle in all(islands) do
     local i,j=island_offset(isle)
     isle.z,isle.side=44+i*u+j*v,j*u-i*v
+    local k=1
+    while order[k] and order[k].z>isle.z do k+=1 end
+    add(order,isle,k)
   end
-  if near and near.z>far.z then far,near=near,far end
-  draw_isle(far,u,v)
-  if near then draw_isle(near,u,v) end
+  for isle in all(order) do draw_isle(isle,u,v) end
 end

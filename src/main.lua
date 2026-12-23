@@ -15,7 +15,8 @@ function _init()
   init_land()
   sailed=0
   init_shore(home,304)
-  init_shore(next_isle,120)
+  init_shore(ghost_isle,120)
+  init_shore(lake_isle,120)
   ashore=false
 end
 

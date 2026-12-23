@@ -7,7 +7,7 @@ function init_shore(isle,radius)
     local h=sqrt(1-(x/306)^2)*232
     local n=flr(-h+sin(x/162)*18+sin(x/68)*6+sin(x/26)*2)
     local s=flr(h+sin(x/216)*22+cos(x/104)*10+sin(x/18)*2)
-    if isle==next_isle then
+    if isle!=home then
       h=sqrt(1-(x/121)^2)*105
       n,s=flr(-h+sin(x/86)*9),flr(h+cos(x/63)*6)
     end
@@ -19,7 +19,13 @@ function init_shore(isle,radius)
     span(n,s,10)
     local inset=24+sin(x/124)*7
     local g,t=n+inset+6*cos(x/86),s-inset+6*sin(x/96)
-    if isle==next_isle then
+    if isle==lake_isle then
+      if abs(x)<108 then span(g,t,2) end
+      if abs(x)<54 then
+        local r=sqrt(1-(x/54)^2)*36
+        span(-r,r,3)
+      end
+    elseif isle==ghost_isle then
       if abs(x)<108 then
         span(g,t,11)
         span(g+12,t-32,2)

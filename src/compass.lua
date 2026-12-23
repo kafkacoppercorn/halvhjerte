@@ -1,6 +1,6 @@
 local bearings={"e","ne","n","nw","w","sw","s","se"}
 
-local dog_icon={
+local icons={{
   "   11111   ",
   " 114999411 ",
   "14499999441",
@@ -10,9 +10,7 @@ local dog_icon={
   "  1770771  ",
   "   11811   ",
   "     1     "
-}
-
-local ghost_icon={
+},{
   "    111    ",
   "   17771   ",
   "  1777771  ",
@@ -22,13 +20,25 @@ local ghost_icon={
   " 177777771 ",
   " 171171171 ",
   "  1  1  1  "
-}
+},{
+  "      1111 ",
+  "     19991 ",
+  "    191  7 ",
+  "   191   7 ",
+  "  191    7 ",
+  " 1911   181",
+  "14161   171",
+  "41 1     1 ",
+  "1          "
+}}
 
-local function mark_island(isle,icon,prev)
+local function mark_island(isle,icon,rows)
   local delta=(heading-atan2(island_offset(isle))+0.5)%1-0.5
   local x=64+mid(-43,flr(delta*160+0.5),43)
   -- Stack close markers without shifting either bearing.
-  local dy=prev and abs(x-prev)<12 and 10 or 0
+  local dy=0
+  while rows[x+dy*16] do dy+=10 end
+  for i=x-11,x+11 do rows[i+dy*16]=true end
   if abs(delta)*160>43 then
     local s=sgn(delta)
     for i=0,2 do
@@ -41,7 +51,6 @@ local function mark_island(isle,icon,prev)
       if c!=" " then pset(x+i-6,14+y+dy,tonum(c)) end
     end
   end
-  return x
 end
 
 function draw_compass()
@@ -65,8 +74,8 @@ function draw_compass()
     line(62+i,i+1,66-i,i+1,8)
     line(62+i,13-i,66-i,13-i,8)
   end
-  if home.visited then
-    local x=mark_island(home,dog_icon)
-    if next_isle.visited then mark_island(next_isle,ghost_icon,x) end
+  local rows={}
+  for i=1,#islands do
+    if islands[i].visited then mark_island(islands[i],icons[i],rows) end
   end
 end
