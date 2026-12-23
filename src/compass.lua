@@ -1,7 +1,7 @@
 local bearings={"e","ne","n","nw","w","sw","s","se"}
 
 function draw_compass()
-  local pos=(ashore and foot_heading or heading)*160
+  local pos=heading*160
   rectfill(18,2,110,14,1)
   rect(19,2,109,13,9)
   line(20,12,108,12,4)
