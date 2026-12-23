@@ -4,15 +4,21 @@ function follow_ghost()
   if not following and max(abs(x),abs(y))>25 then return end
   local d=sqrt(x*x+y*y)
   if d<=25 then following=true end
-  if not following then return end
-
-  -- Leave room for pixel rounding. Turn only when the sailor closes the gap.
-  if d<10.74 then
-    local a=atan2(x,y)+1/48
-    gx,gy=px+10.75*cos(a),py+10.75*sin(a)
-  elseif d>10.75 then
-    local k=min(1.15,d-10.75)/d
+  if following and d>10 then
+    local k=min(1.15,d-10)/d
     gx-=x*k
     gy-=y*k
   end
+  ghost_gap=d
+end
+
+function draw_ghost()
+  -- A steady five-step fade, with the head last to disappear.
+  local x,y=flr(gx),flr(gy)
+  local d=ghost_gap
+  if d>=6 then pset(x,y-3,7) end
+  if d>=7 then pset(x,y-1,7) end
+  if d>=8 then pset(x,y-2,7) end
+  if d>=9 then pset(x+1,y-1,7) end
+  if d>=10 then pset(x,y,6) end
 end

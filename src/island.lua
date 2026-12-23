@@ -16,7 +16,7 @@ function check_landing(isle)
       meet_dog()
     else
       fetch=nil
-      if isle==ghost_isle then gx,gy,following=18,-12,false end
+      if isle==ghost_isle then gx,gy,following,ghost_gap=18,-12,false,10 end
     end
     speed,turn_rate=0,0
     wake={}
@@ -62,13 +62,6 @@ function walk()
   end
 end
 
-local function figure(x,y,head,shirt,foot,step)
-  pset(x,y-3,head)
-  line(x,y-2,x,y-1,shirt)
-  pset(x+1,y-1,shirt)
-  pset(x+step,y,foot)
-end
-
 function draw_shore()
   cls(3)
   local cx,cy=flr(px),flr(py)
@@ -105,8 +98,11 @@ function draw_shore()
   pennant(0,m-6,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
-  if ashore==ghost_isle then figure(cx+flr(gx-px+0.5),cy+flr(gy-py+0.5),7,7,6,0) end
-  figure(cx,cy,1,8,1,steps<6 and 0 or 1)
+  if ashore==ghost_isle then draw_ghost() end
+  pset(cx,cy-3,1)
+  line(cx,cy-2,cx,cy-1,8)
+  pset(cx+1,cy-1,8)
+  pset(cx+(steps<6 and 0 or 1),cy,1)
   if ashore==home then draw_fetch() end
   camera()
 end
