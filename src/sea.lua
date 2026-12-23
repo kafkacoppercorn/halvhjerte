@@ -58,7 +58,7 @@ function draw_sky()
     end
   end
   for i=0,8 do
-    local x=(i*29+heading*256)%256-12
+    local x=(i*29+64)%256-12
     local h=3+sin(i*0.42)*2
     ovalfill(x-10,42-h*0.4,x+15,44,7)
     circfill(x,41,h,7)
