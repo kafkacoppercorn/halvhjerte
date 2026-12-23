@@ -9,8 +9,7 @@ function check_landing(isle)
     px,py=0,coast[0].s-9
     steps=0
     trail={}
-    pal(13,14,1)
-    pal(10,135,1)
+    daylight(light+1)
     isle.visited=true
     if isle==home then
       meet_dog()
@@ -43,12 +42,12 @@ function walk()
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
-    pal(13,13,1)
-    pal(10,10,1)
     -- push off beyond the landing radius, facing out
     bx=(bx+5*cos(heading))%8192
     by=(by+5*sin(heading))%8192
     ashore=false
+    light=min(9,light+2)
+    daylight(light)
   else
     local ox,oy=px,py
     if walkable(x,py) then px=x end
