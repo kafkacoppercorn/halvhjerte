@@ -104,8 +104,20 @@ def measure(cart, shared_map):
     for i, key in enumerate(('tokens', 'characters', 'compressed bytes')):
       used, cap = full[i]
       record(key, used - (baseline[i][0] if i<2 else 0), cap)
-    probe = '\n'.join((HERE / file).read_text() for file in ('scenes.lua','profile.lua'))
-    rows = run(folder, header+code+'\n'+probe+'\n'+tail)
+    # Keep INFO on the full game. Near the token ceiling, run separate
+    # frame probes that leave out only systems idle in those scenes.
+    rows = []
+    profile = (HERE / 'profile.lua').read_text()
+    batches = (HERE / 'scenes.lua').read_text().split('-- next probe')
+    for index, scenes in enumerate(batches, 1):
+      sample = code
+      for module in re.findall(r'^-- omit (src/\w+\.lua)$', scenes, re.M):
+        sample = sample.replace('#include '+module+'\n', '')
+        notes.append(f'Frame probe {index} excludes inactive {module} from Lua memory')
+      batch = run(folder, header+sample+'\n'+scenes+'\n'+profile+'\n'+tail)
+      if rows:
+        batch = [line for line in batch if not line.startswith('ram saved ')]
+      rows.extend(batch)
 
   memory = {}
   expected = ['saved']

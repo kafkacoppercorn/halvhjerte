@@ -34,16 +34,16 @@ function init_shore(isle,radius)
     span(n,s,10)
     local inset=24+sin(x/124)*7
     local g,t=n+inset+6*cos(x/86),s-inset+6*sin(x/96)
-    if isle==lake_isle then
+    if isle==lake_isle or isle==flower_isle then
       if abs(x)<108 then span(g,t,2) end
-      if abs(x)<54 then
+      if isle==lake_isle and abs(x)<54 then
         local r=sqrt(1-(x/54)^2)*36
         span(-r,r,3)
       end
     elseif isle!=home then
       if abs(x)<108 then
         span(g,t,11)
-        if isle==ghost_isle then span(g+12,t-32,2) end
+        span(g+12,t-32,2)
       end
     else
       if abs(x)<294 then span(g,t,2) end
@@ -132,7 +132,7 @@ function draw_terrain(cx,cy)
         line(x,y,x+1,y-3,10)
         pset(x-1,y-2,15)
         pset(x+2,y,4)
-      elseif k==4 then
+      elseif k==4 and ashore==home then
         line(x,y,x+a%3,y,5)
         pset(x+2,y-2,9)
       elseif k==2 then

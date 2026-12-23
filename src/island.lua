@@ -89,6 +89,8 @@ function draw_shore()
     end
   end
 
+  if ashore==flower_isle then draw_garden() end
+
   -- mooring and traveller
   local m=coast[0].s+6+sin(tick/96)
   ovalfill(-4,m-6,4,m+6,1)
