@@ -35,7 +35,7 @@ Start with the game title as a level-one heading, followed by exactly three leve
 - Build only the agreed change. Preserve everything else unless a related adjustment is necessary. Save additional creative ideas for discussion.
 - After launching a prototype, briefly describe what changed and leave the director to playtest. Wait for feedback before starting another prototype.
 - Keep replies brief and ask one creative question at a time.
-- Read **Where we are** and **Where we went** in `GAME.md` when resuming work.
+- At the start of a new conversation, read **Where we are** in `GAME.md`.
 - Update **Where we went** only when the director explicitly asks. When the director says “Write down where we went today,” summarize the current session in one short paragraph, focusing on the decisions the director made and what changed as a result.
 - When the director asks “Where did we go last time?”, read the **Where we went** section of `GAME.md` and quote it verbatim.
 - Skip automated tests.
