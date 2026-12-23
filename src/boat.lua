@@ -117,16 +117,10 @@ function canvas(x,y,heel,dir,h,w)
   end
 end
 
-function pennant(x,y,view,size,tilt)
-  -- project the wind across and along the camera's sight line
-  local side=sin(wind_to-view)
-  local ahead=cos(wind_to-view)
-  for i=0,size*2 do
-    local f=i/(size*2)
-    local wave=sin(f-tick/16)*f*size*0.14
-    local a=x+side*f*size+ahead*wave
-    local b=y-ahead*f*size*tilt-side*wave
-    line(a,b,a,b+(1-f)*size/3,8)
+function pennant(x,y,size)
+  for i=0,size do
+    local b=y+sin(i/size-tick/16)*i*0.14
+    line(x-i,b,x-i,b+(size-i)/3,8)
   end
 end
 
@@ -144,7 +138,7 @@ function rig(bob,heel)
   line(64-span,base-4,51,91+bob*2,1)
   line(x,y,64,base,4)
   line(x+1,y,65,base,9)
-  pennant(x+0.5,y,heading,12,0.25)
+  pennant(x+0.5,y,12)
 end
 
 function draw_boat()

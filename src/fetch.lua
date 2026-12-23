@@ -1,6 +1,5 @@
 function meet_dog()
-  local u,v=cos(foot_heading),sin(foot_heading)
-  dogx,dogy=px+42*u+36*v,py+42*v-36*u
+  dogx,dogy=-36,py-42
   facing=1
   flight,height=0,0
   fetch="return"

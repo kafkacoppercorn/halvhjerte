@@ -1,23 +1,3 @@
--- Trace the arrival bearing from open water onto the overhead beach.
-function find_beach(a)
-  local u,v=cos(a),sin(a)
-  for r=ashore==home and 330 or 140,1,-1 do
-    local x,y=flr(r*u+0.5),flr(r*v+0.5)
-    local c=coast[x]
-    if c and y>=c.n and y<=c.s then
-      -- Reject a river mouth or a strip too narrow to walk back.
-      for i=3,9 do
-        if ground(x-i*u+0.5,y-i*v+0.5)!=10 then return false end
-      end
-      shore_x,shore_y=x,y
-      px,py=flr(x-9*u+0.5),flr(y-9*v+0.5)
-      moor_x,moor_y=x+6*u,y+6*v
-      foot_heading=(a+0.5)%1
-      return true
-    end
-  end
-end
-
 function check_landing(isle)
   local x,y=island_offset(isle)
   if abs(x)<48 and abs(y)<48 and x*x+y*y<=48*48 then
@@ -25,10 +5,8 @@ function check_landing(isle)
     coast=isle.coast
     landing_input=btn()&15
     heading=atan2(-x,-y)
-    local offset=0
-    while not find_beach(heading+offset) do
-      offset=offset>0 and -offset or 1/128-offset
-    end
+    foot_heading=0.25
+    px,py=0,coast[0].s-9
     steps=0
     trail={}
     pal(13,14,1)
@@ -62,9 +40,7 @@ function walk()
   end
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
-  local u,v=x-shore_x,y-shore_y
-  if abs(u)<=5 and abs(v)<=5 and u*u+v*v<=25 and
-    dx*(moor_x-px)+dy*(moor_y-py)>0 and not walkable(x,y) then
+  if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
     pal(13,13,1)
     pal(10,10,1)
     -- push off beyond the landing radius, facing out
@@ -113,14 +89,12 @@ function draw_shore()
   end
 
   -- mooring and traveller
-  camera(cx-64-flr(moor_x),cy-64)
-  local m=moor_y+sin(tick/96)
+  local m=coast[0].s+6+sin(tick/96)
   ovalfill(-4,m-6,4,m+6,1)
   ovalfill(-3,m-5,3,m+5,9)
   for i=0,6 do line(0,m-5+i,-i,m-5+i,7) end
   line(0,m-5,0,m+3,4)
-  pennant(0,m-6,0.25,4,1)
-  camera(cx-64,cy-64)
+  pennant(0,m-6,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
   pset(cx,cy-3,1)
