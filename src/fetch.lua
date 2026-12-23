@@ -1,4 +1,5 @@
 function meet_dog()
+  hearts=1
   dogx,dogy=-36,py-42
   facing=1
   flight,height=0,0
@@ -33,6 +34,7 @@ function play_fetch()
       ballx=px+(dogx-px)*0.55
       bally=py+(dogy-py)*0.55
       if not walkable(ballx,bally) then ballx,bally=px,py end
+      if hearts then hearts=2 end
       fetch="drop"
       wait_ball=8
       barked=false
@@ -43,6 +45,7 @@ function play_fetch()
     if d>28 then
       fetch="chase"
     elseif (d<=7 and btn(5)) or (d<=3 and wait_ball==0) then
+      hearts=nil
       fetch="held"
     end
   elseif fetch=="held" then
@@ -105,4 +108,13 @@ function draw_fetch()
   end
   circfill(a,b,1,8)
   pset(a,b-1,15)
+  if hearts then
+    -- Point the tails inward and keep the two identical halves apart.
+    local function bubble(a,b,side)
+      spr(145-side,a-6+4*side,b-20,2,2)
+    end
+    local side=sgn(px-x)
+    bubble(px,py,side)
+    if hearts==2 then bubble(x,y,-side) end
+  end
 end
