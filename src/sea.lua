@@ -57,13 +57,18 @@ function draw_sky()
       ovalfill(x-2*r,y-r*0.6,x+2*r,y,7)
     end
   end
-  for i=0,8 do
-    local x=(i*29+64)%256-12
-    local h=3+sin(i*0.42)*2
-    ovalfill(x-10,42-h*0.4,x+15,44,7)
-    circfill(x,41,h,7)
-    circfill(x+5,41,h*0.8,7)
-    line(x-10,41-h*0.65,x-3,41-h*0.65,7)
+  -- Project fixed bearings through the same lens as the islands.
+  for i=0,23 do
+    local a=i/24-heading
+    local z=cos(a)
+    if z>0.75 then
+      local x=64+96*sin(a)/z
+      local h=3+sin(i*0.42)*2
+      ovalfill(x-10,42-h*0.4,x+15,44,7)
+      circfill(x,41,h,7)
+      circfill(x+5,41,h*0.8,7)
+      line(x-10,41-h*0.65,x-3,41-h*0.65,7)
+    end
   end
   rectfill(0,43,127,43,6)
 end
