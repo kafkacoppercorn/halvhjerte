@@ -1,7 +1,7 @@
 -- Halvhjerte: a moving boat with a full wake, then walking ashore.
 -- The ocean reserves sprites 0..127 and the top-left 16x8 map.
 printh("budget reserve 128 16 8")
-printh("budget expect sailing approach walking horizon meadow following markers lake bite catch return_trip")
+printh("budget expect sailing approach walking horizon meadow following markers lake bite catch return_trip flowers night")
 
 function budget_scenes()
   local original=btn
@@ -50,5 +50,10 @@ function budget_scenes()
   by=lake_isle.y+100
   heading=0.25
   budget_sample("return_trip")
+  arrive(lake_isle.y+2500,2500,flower_isle)
+  if ashore==flower_isle then budget_sample("flowers") end
+  py,key=coast[0].s-1,3
+  _update()
+  if not ashore and light==3 then budget_sample("night") end
   btn=original
 end

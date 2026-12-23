@@ -40,10 +40,10 @@ function init_shore(isle,radius)
         local r=sqrt(1-(x/54)^2)*36
         span(-r,r,3)
       end
-    elseif isle==ghost_isle then
+    elseif isle!=home then
       if abs(x)<108 then
         span(g,t,11)
-        span(g+12,t-32,2)
+        if isle==ghost_isle then span(g+12,t-32,2) end
       end
     else
       if abs(x)<294 then span(g,t,2) end

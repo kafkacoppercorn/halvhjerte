@@ -45,8 +45,8 @@ function walk()
     -- push off beyond the landing radius, facing out
     bx=(bx+5*cos(heading))%8192
     by=(by+5*sin(heading))%8192
+    if ashore==flower_isle then light=3 end
     ashore=false
-    light=min(9,light+2)
     daylight(light)
   else
     local ox,oy=px,py

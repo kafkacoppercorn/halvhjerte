@@ -42,8 +42,15 @@ function init_land()
   peaks([[-17,-6,16,63,-5
 17,-6,16,63,5]])
   add(rocks,{x=0,y=19,tree=1})
+
+  rocks={}
+  flower_isle={rocks=rocks}
+  peaks([[-20,-6,14,30,-4
+0,-9,16,65,0
+20,-6,14,30,4]])
   home.following,home.trip=ghost_isle,1500
   ghost_isle.following,ghost_isle.trip=lake_isle,2000
+  lake_isle.following,lake_isle.trip=flower_isle,2500
 end
 
 -- fill a projected triangle in two horizontal bands
@@ -160,7 +167,7 @@ function explore(distance)
 
   -- Prefer straight ahead. Check both sides if a previous island blocks it.
   local a,best=heading,-1
-  for turn in all({0,0.07,-0.07}) do
+  for turn in all({0,0.07,-0.07,0.035,-0.035}) do
     local b=heading+turn
     local u,v=cos(b),sin(b)
     local gap=1000
