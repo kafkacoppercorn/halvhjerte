@@ -11,8 +11,8 @@ function check_landing(isle)
     trail={}
     pal(13,14,1)
     pal(10,135,1)
+    isle.visited=true
     if isle==home then
-      visited_dog=true
       meet_dog()
     else
       fetch=nil

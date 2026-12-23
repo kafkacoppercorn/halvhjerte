@@ -140,7 +140,7 @@ end
 
 -- Count sailing, including coasting, but never the push off the beach.
 function explore(distance)
-  if not visited_dog or next_isle.x then return end
+  if not home.visited or next_isle.x then return end
   sailed+=distance
   if sailed<1500 then return end
   local x,y=island_offset(home)
