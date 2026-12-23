@@ -61,4 +61,4 @@ Use the repository skills in `.agents/skills/`. If automatic discovery is unavai
 - Read only the files needed for the change. Use two-space indentation.
 - Keep one playable `.p8` cartridge at the repository root in every numbered commit. Preserve its graphics, map, sound and music data when editing code.
 - Use the installed PICO-8 manual for local reference. Resolve the executable from `PICO8` or `pico8` on PATH. On macOS also check `$HOME/Software/pico-8/PICO-8.app` and `/Applications/PICO-8.app`.
-- Launch from the project root with `open -n "$HOME/Software/pico-8/PICO-8.app" --args -windowed 1 -run "$PWD/halvhjerte.p8"`.
+- Launch from the project root with `pico8 -windowed 1 -run "$PWD/<game>.p8"`, using the actual executable and cartridge. On macOS use `open -n "<app path>" --args -windowed 1 -run "$PWD/<game>.p8"` for an app bundle.
