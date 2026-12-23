@@ -18,7 +18,6 @@ function _init()
   init_shore(ghost_isle,120)
   init_shore(lake_isle,120)
   init_shore(flower_isle,120)
-  init_garden()
   ashore=false
 end
 
@@ -32,7 +31,6 @@ function _update()
     explore(move_boat())
     for isle in all(islands) do check_landing(isle) end
   end
-  tend()
 end
 
 function _draw()

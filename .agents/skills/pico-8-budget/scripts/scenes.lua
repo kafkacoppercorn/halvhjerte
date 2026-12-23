@@ -36,7 +36,7 @@ end
 
 -- next probe
 -- omit src/fetch.lua
-printh("budget expect lake bite catch return_trip flowers planting garden departure open_sea")
+printh("budget expect lake bite catch return_trip fourth_island departure open_sea")
 
 function budget_scenes()
   local original=btn
@@ -68,19 +68,7 @@ function budget_scenes()
   heading=0.25
   budget_sample("return_trip")
   arrive(lake_isle.y+2500/sea_scale,2500,flower_isle)
-  if ashore==flower_isle then budget_sample("flowers") end
-  py,key=61,5
-  budget_sample("planting")
-  -- Sample a dense mix from new shoots through shedding petals.
-  for i=2,60 do
-    local p=plots[i]
-    if not p.age then
-      p.age,p.col=i*10-1,13
-      add(live,p)
-    end
-  end
-  py,key=0,6
-  budget_sample("garden")
+  if ashore==flower_isle then budget_sample("fourth_island") end
   py,key=coast[0].s-1,3
   _update()
   if not ashore then budget_sample("departure") end

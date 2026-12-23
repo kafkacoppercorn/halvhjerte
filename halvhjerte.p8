@@ -10,7 +10,6 @@ __lua__
 #include src/ghost.lua
 #include src/fishing.lua
 #include src/terrain.lua
-#include src/garden.lua
 #include src/island.lua
 #include src/compass.lua
 #include src/main.lua

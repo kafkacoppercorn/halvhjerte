@@ -8,7 +8,7 @@ Once in a while he goes ashore hoping to find a kindred spirit, a brother, a sis
 
 ## Where we are
 
-The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
+The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost or caught enough fish to sail again.
 
 ### Boat and sailor
 
@@ -24,7 +24,7 @@ A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 2
 
 ### Camera, clouds, sea and daylight
 
-The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel focal length and the horizon at row 44. Large puffy clouds scroll across the dithered blue sky as the boat turns. Space 24 low clouds at fixed bearings around the horizon. Project their directions with the same 96-pixel focal length as the islands. Turning left carries them right across the screen. Sailing straight leaves them at the same bearings. At startup draw broken loops of pale blue crests and short streaks over deep blue, then copy the 128×64 texture into the first 128 sprite slots. A repeating 16×8 tile map supplies a textured line for each row from 48 down. Sample depth is 2400 divided by the row’s distance below the horizon. Offset each row with a gentle swell, cycle three groups of crests toward white and add glints and splashing foam. The first row of the shared graphics and map region holds the garden sprites at slots 128–143. A 24×32 speech bubble starts at slot 144. Flip it horizontally for the figure on the right.
+The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel focal length and the horizon at row 44. Large puffy clouds scroll across the dithered blue sky as the boat turns. Space 24 low clouds at fixed bearings around the horizon. Project their directions with the same 96-pixel focal length as the islands. Turning left carries them right across the screen. Sailing straight leaves them at the same bearings. At startup draw broken loops of pale blue crests and short streaks over deep blue, then copy the 128×64 texture into the first 128 sprite slots. A repeating 16×8 tile map supplies a textured line for each row from 48 down. Sample depth is 2400 divided by the row’s distance below the horizon. Offset each row with a gentle swell, cycle three groups of crests toward white and add glints and splashing foam. The first row of the shared graphics and map region retains the unused garden sprites at slots 128–143. A 24×32 speech bubble starts at slot 144. Flip it horizontally for the figure on the right.
 
 The whole journey takes place in daylight. Use a fixed display palette at sea and switch to pale yellow sand and pink petals ashore.
 
@@ -40,7 +40,7 @@ After leaving the dog’s island, silently accumulate the distance sailed each f
 
 The first island lies 160 units north of the boat. Project eight rocky outcrops and two palms in depth order. Two steep peaks dominate the skyline. Each outcrop has an irregular octagonal base, a narrower offset rim and a grassy crown. Fill the visible triangles in horizontal bands with sunlit and shaded facets, trailing greenery and dark footings. Intersect the sea rows with concentric rings of shallows, moving white surf, sand and grass.
 
-Reveal the second island’s single high peak over the horizon before its lower rocks and palm as the boat closes the first 100 units. Its 241-pixel-wide shore has a belt of flowers around a grassy centre. The third island has two tall peaks and a palm. It shares the second island’s coastline, with grass surrounding a small central lake. The fourth island has a tall peak flanked by two lower ones and five empty flower beds arranged like petals around a grassy clearing. The dog and fetch stay on the first island.
+Reveal the second island’s single high peak over the horizon before its lower rocks and palm as the boat closes the first 100 units. Its 241-pixel-wide shore has a belt of flowers around a grassy centre. The third island has two tall peaks and a palm. It shares the second island’s coastline, with grass surrounding a small central lake. The fourth island has a tall peak flanked by two lower ones and a grassy interior with no activity. The dog and fetch stay on the first island.
 
 ### Landing, walking and boarding
 
@@ -48,7 +48,7 @@ Within 48 units of any island centre, stop and switch to a scrolling north-up vi
 
 Use the arrows to walk in eight directions at one pixel per frame. The sea, lake and pine woods block the sailor. River water, mud, flowers and wheat leave a short broken trail like the pink-water wake in Low Mem Sky. Emit two tiny flecks per moving frame at the previous foot position, one pale and one coloured for the surface. They drift apart and disappear independently after 10–23 frames. Sand, grass and the bridge leave no trail.
 
-Walk south into the water within five pixels either side of the moored boat to return to the sea view. The boat starts at rest facing outward, 53 units from the island centre so even a boosted arrival leaves five units of clearance on departure. Leave the ghost island from its east side facing east and the lake island from its south side facing south. At the dog and flower islands, depart on the side where the boat arrived.
+Walk south into the water within five pixels either side of the moored boat to return to the sea view. The boat starts at rest facing outward, 53 units from the island centre so even a boosted arrival leaves five units of clearance on departure. Leave the ghost island from its east side facing east and the lake island from its south side facing south. At the first and fourth islands, depart on the side where the boat arrived.
 
 ### First island terrain and landmarks
 
@@ -71,12 +71,6 @@ On each visit to the second island, a ghost stands still on the grass 18 pixels 
 ### Third island — Fishing
 
 Fish from any bank of the third island’s lake. When a point eight pixels toward the lake centre is water, hold X to draw the rod back. Release to cast a red and white float toward the centre. The cast grows from 14 to 38 pixels over one second. The sailor stands still until the line comes back. After a random wait of 15 to 30 seconds, the float shakes and the line trembles for one second. Press X again during the tremble to reel in a small wriggling silver fish. An early press reels in an empty line. If the bite passes, the fish escapes and the line winds in automatically. Cast again as often as desired. There is no score or inventory.
-
-### Fourth island — Planting flowers
-
-On the fourth island, the first bed is visible from the southern beach. Set five beds into the grass at (0,46), (−49,12), (49,12), (−27,−34) and (27,−34). Each is a patch of brown soil with clipped corners, three rows of five empty hollows and ten pixels between plants. Leave the soil clear of puddles. Ring an empty hollow in gold within five pixels on each axis of a point five pixels north of the sailor. Show an X button beside a daisy above the ring until the first planting. Tap X to sow or hold X while walking to tend a row. The sailor can always step away.
-
-Each seed chooses white, pink, peach or red petals. Draw the empty hollow with sprite 128. Sprites 129–135 show the seed, leaves and opening bud over 70 frames. Sway between sprites 136–138 until frame 510, then bow and shed petals with sprites 139–143 over three seconds. At 20 seconds the hollow is ready again. Flowers age even at sea. Leave at least ten frames between seeds, so at most 60 of the 75 hollows can be growing at once. There is no finished garden.
 
 ### PICO-8 data storage
 
