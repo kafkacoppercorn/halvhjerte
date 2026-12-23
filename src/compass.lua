@@ -1,52 +1,24 @@
 local bearings={"e","ne","n","nw","w","sw","s","se"}
 
 function draw_compass()
-  local x,y=113,14
-  -- wooden case, brass rim and parchment dial
-  circfill(x,y+1,12,1)
-  circfill(x,y,12,0)
-  circfill(x,y,11,4)
-  circ(x,y,10,9)
-  circfill(x,y,9,1)
-  circfill(x,y,8,15)
-  circfill(x,y-1,7,7)
-  for i=0,15 do
-    local u,v=cos(i/16),sin(i/16)
-    local r=i%4==0 and 5 or i%2==0 and 6 or 7
-    line(x+u*r+0.5,y+v*r+0.5,x+u*8+0.5,y+v*8+0.5,4)
-    if i%4==2 then
-      pset(x+u*10+0.5,y+v*10+0.5,10)
+  local pos=(ashore and foot_heading or heading)*160
+  rectfill(18,2,110,14,1)
+  rect(19,2,109,13,9)
+  line(20,12,108,12,4)
+  clip(21,3,87,9)
+  line(21,11,107,11,15)
+  -- pico-8 angles increase to port, so east appears right of north
+  for i=flr(pos/5)-9,flr(pos/5)+9 do
+    local x=64+flr(pos-i*5+0.5)
+    line(x,11,x,9+i%2,15)
+    if i%4==0 then
+      local label=bearings[1+(i/4)%8]
+      print(label,x+1-2*#label,4,i%32==8 and 8 or 7)
     end
   end
-
-  -- the overhead camera always looks north
-  local a=ashore and 0.25 or 0.5-heading
-  local u,v=cos(a),sin(a)
-  for i=-6,7 do
-    local r=1.6-abs(i)*0.22
-    local px,py=x+u*i+0.5,y+v*i+0.5
-    line(px-v*r,py+u*r,px+v*r,py-u*r,i>0 and 8 or 1)
-  end
-  line(x,y,x-6*u+0.5,y-6*v+0.5,1)
-  line(x,y,x+7*u+0.5,y+7*v+0.5,8)
-  circfill(x,y,1,4)
-  pset(x,y,10)
-
-  local dir=ashore and foot_heading or heading
-  local label=bearings[1+flr(dir*8+0.5)%8]
-  rectfill(x-6,y+10,x+6,y+18,0)
-  rect(x-5,y+10,x+5,y+17,9)
-  rectfill(x-4,y+11,x+4,y+16,1)
-  -- give west a wider glyph than the tiny system font
-  if sub(label,-1)=="w" then
-    local left=x-2*#label
-    if #label==2 then print(sub(label,1,1),left,y+11,7) end
-    local a,b=x+2*#label-4,y+11
-    line(a,b,a,b+3,7)
-    line(a+1,b+4,a+2,b+2,7)
-    line(a+2,b+2,a+3,b+4,7)
-    line(a+4,b,a+4,b+3,7)
-  else
-    print(label,x+1-2*#label,y+11,7)
+  clip()
+  for i=0,2 do
+    line(62+i,i+1,66-i,i+1,8)
+    line(62+i,13-i,66-i,13-i,8)
   end
 end
