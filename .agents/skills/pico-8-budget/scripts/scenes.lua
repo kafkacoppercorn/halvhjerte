@@ -36,7 +36,7 @@ end
 
 -- next probe
 -- omit src/fetch.lua
-printh("budget expect lake bite catch return_trip flowers planting garden night open_sea")
+printh("budget expect lake bite catch return_trip flowers planting garden departure open_sea")
 
 function budget_scenes()
   local original=btn
@@ -83,7 +83,7 @@ function budget_scenes()
   budget_sample("garden")
   py,key=coast[0].s-1,3
   _update()
-  if not ashore and light==3 then budget_sample("night") end
+  if not ashore then budget_sample("departure") end
   bx,by,heading,speed,key=32767.95,1700,0,1,2
   budget_sample("open_sea")
   btn=original

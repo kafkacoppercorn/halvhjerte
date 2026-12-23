@@ -1,12 +1,5 @@
--- Display colours 1..15 in pairs: sea, then shore. Keep the red shirt visible.
-local palettes=split([[1,139,140,4,5,6,7,8,9,10,138,12,13,131,15
-1,139,140,4,5,6,7,8,9,135,138,12,14,131,15
-129,131,1,133,5,13,6,8,4,134,3,140,5,1,134
-129,131,1,133,5,13,6,8,4,13,3,140,134,1,134]], "\n",false)
-
-function daylight(i)
-  pal(split(palettes[i]),1)
-end
+sea_palette=split("1,139,140,4,5,6,7,8,9,10,138,12,13,131,15")
+shore_palette=split("1,139,140,4,5,6,7,8,9,135,138,12,14,131,15")
 
 function _init()
   debug_mode=false
@@ -15,8 +8,7 @@ function _init()
     menuitem(nil,"debug mode: "..(debug_mode and "on" or "off"))
     return true
   end)
-  light=1
-  daylight(light)
+  pal(sea_palette,1)
   tick=0
   init_sea()
   init_boat()

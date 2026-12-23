@@ -9,7 +9,7 @@ function check_landing(isle)
     px,py=0,coast[0].s-9
     steps=0
     trail={}
-    daylight(light+1)
+    pal(shore_palette,1)
     isle.visited=true
     if isle==home then
       meet_dog()
@@ -45,9 +45,8 @@ function walk()
     -- Start five units clear of the landing circle even after a boosted approach.
     bx=ashore.x+53*cos(heading)/sea_scale
     by=ashore.y+53*sin(heading)/sea_scale
-    if ashore==flower_isle then light=3 end
     ashore=false
-    daylight(light)
+    pal(sea_palette,1)
   else
     local ox,oy=px,py
     if walkable(x,py) then px=x end
