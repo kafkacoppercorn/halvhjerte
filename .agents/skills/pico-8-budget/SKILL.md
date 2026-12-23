@@ -5,9 +5,7 @@ description: Check PICO-8 code, graphics, map, audio and runtime budgets after a
 
 # PICO-8 budget
 
-Run `.agents/skills/pico-8-budget/scripts/budget` from the directory containing one playable `.p8` file. The script uses Python 3 and the installed PICO-8 executable. Set `PICO8` to the executable if needed. Run only on trusted local projects. Keep diagnostics outside the playable cartridge.
-
-For routine checks, review the default summary and changes since the previous report. Reuse these instructions while they remain current in context. Use `--full` or open a saved report when a warning, trend, missing reading or specific question needs more detail. Read the scripts only when troubleshooting or changing the diagnostics.
+Run `.agents/skills/pico-8-budget/scripts/budget` from the directory containing one playable `.p8` file. Use `--full` for details. The script uses Python 3 and the installed PICO-8 executable. Set `PICO8` to the executable if needed. Run only on trusted local projects. Keep diagnostics outside the playable cartridge.
 
 The default workflow saves a complete local report per numbered Git prototype in `reports/prototype-NN.json`. Reruns replace only that prototype’s report. Documentation commits do not advance the number. Uncommitted cartridge or included source changes produce a preview only. Incomplete readings and token overruns leave existing reports untouched.
 
