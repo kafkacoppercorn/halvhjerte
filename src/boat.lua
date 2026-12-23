@@ -21,7 +21,7 @@ function move_boat()
   local u,v=cos(heading),sin(heading)
   local distance=speed
   -- Playtesting only: remove this boost before release.
-  if btn(5) then distance*=5 end
+  if debug_mode and btn(5) then distance*=5 end
   local dx,dy=u*distance,v*distance
   bx,by=(bx+dx)%8192,(by+dy)%8192
   for p in all(wake) do

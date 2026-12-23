@@ -1,4 +1,10 @@
 function _init()
+  debug_mode=false
+  menuitem(0x301,"debug mode: off",function()
+    debug_mode=not debug_mode
+    menuitem(nil,"debug mode: "..(debug_mode and "on" or "off"))
+    return true
+  end)
   pal(3,140,1)
   pal(2,139,1)
   pal(11,138,1)
