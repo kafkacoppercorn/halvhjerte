@@ -105,7 +105,7 @@ function draw_shore()
   pennant(0,m-6,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
-  if ashore==ghost_isle then figure(flr(gx),flr(gy),7,7,6,0) end
+  if ashore==ghost_isle then figure(cx+flr(gx-px+0.5),cy+flr(gy-py+0.5),7,7,6,0) end
   figure(cx,cy,1,8,1,steps<6 and 0 or 1)
   if ashore==home then draw_fetch() end
   camera()
