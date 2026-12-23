@@ -4,7 +4,7 @@ function check_landing(isle)
     ashore=isle
     coast=isle.coast
     landing_input=btn()&15
-    heading=atan2(-x,-y)
+    heading=isle.departure or atan2(-x,-y)
     foot_heading=0.25
     px,py=0,coast[0].s-9
     steps=0
@@ -42,9 +42,9 @@ function walk()
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
-    -- push off beyond the landing radius, facing out
-    bx=(bx+5*cos(heading))%8192
-    by=(by+5*sin(heading))%8192
+    -- Start five units clear of the landing circle even after a boosted approach.
+    bx=(ashore.x+53*cos(heading))%8192
+    by=(ashore.y+53*sin(heading))%8192
     if ashore==flower_isle then light=3 end
     ashore=false
     daylight(light)

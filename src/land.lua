@@ -31,14 +31,14 @@ function init_land()
   add(rocks,{x=18,y=20,tree=0.88})
 
   rocks={}
-  ghost_isle={rocks=rocks}
+  ghost_isle={rocks=rocks,departure=0}
   peaks([[0,-5,25,72,6
 -22,4,12,17,-4
 23,9,10,11,2]])
   add(rocks,{x=-8,y=24,tree=1.2})
 
   rocks={}
-  lake_isle={rocks=rocks}
+  lake_isle={rocks=rocks,departure=0.75}
   peaks([[-17,-6,16,63,-5
 17,-6,16,63,5]])
   add(rocks,{x=0,y=19,tree=1})
