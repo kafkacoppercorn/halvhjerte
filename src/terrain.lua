@@ -1,6 +1,6 @@
 -- Each column is a stack of coloured spans, back to front.
 -- Sand 10, grass 2, flowers 11, wheat 9, mud 4, pines 14,
--- river 12, lake 3 and the plank crossing 6.
+-- river 12 and lake 3.
 local function init_shore(isle,data)
   local patches=number_rows(data)
   isle.coast={}
@@ -33,10 +33,7 @@ local function init_shore(isle,data)
       if x>=-48 and x<296 then
         local y=50+sin(x/208)*24+cos(x/84)*6+max(0,x-272)*0.7
         local r=12+sin(x/54)*4
-        local bend=mid(0,(abs(x-76)-4)/16,1)
-        y,r=32+(y-32)*bend,12+(r-12)*bend
         span(y-r,min(s,x>=286 and s or y+r),12)
-        if abs(x-76)<=3 then span(19,45,6) end
       end
       local f=(x+52)/64
       if abs(f)<1 then
@@ -136,9 +133,6 @@ function draw_terrain(cx,cy)
     for p in all(c) do
       line(x,p[1],x,p[2],p[3])
     end
-  end
-  if ashore==home then
-    for y=19,45,3 do line(74,y,78,y,9) end
   end
   -- stagger detail in world space so it stays still under the camera
   for j=flr((cy-68)/6)*6,cy+72,6 do
