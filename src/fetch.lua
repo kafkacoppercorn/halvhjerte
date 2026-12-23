@@ -109,9 +109,9 @@ function draw_fetch()
   circfill(a,b,1,8)
   pset(a,b-1,15)
   if hearts then
-    -- Point the tails inward and keep the two identical halves apart.
+    -- Mirror the bubble so both jigsaw tabs point inward.
     local function bubble(a,b,side)
-      spr(145-side,a-6+4*side,b-20,2,2)
+      spr(144,a-12+10*side,b-37,3,4,side>0)
     end
     local side=sgn(px-x)
     bubble(px,py,side)
