@@ -17,5 +17,4 @@ When starting a new game, complete these steps in order.
 4. Ensure `.gitignore` excludes `/build/` and `.DS_Store`.
 5. Create a `references/` directory to collect material that inspires the game throughout development. Preserve relevant images, sketches, writing, articles and other creative references as they emerge. Record sources in `references/SOURCES.md` where applicable.
 6. Create the `src/` directory with a `main.lua` entry point. Create a PICO-8 cartridge named after the game in lowercase (e.g. `lantern.p8`) and have it load `src/main.lua`. Use hyphens between words in multiword titles (e.g. `paper-moon.p8`).
-7. Add a **Files** section and update the **PICO-8** section of `AGENTS.md` with the actual cartridge, source responsibilities and launch command. Replace the generic project heading with the working title. Keep this information current as files change.
-8. Build Prototype 01 following **Workflow** in `AGENTS.md`. Include the setup files in the first prototype commit.
+7. Build Prototype 01 following **Workflow** in `AGENTS.md`. Include the setup files in the first prototype commit.
