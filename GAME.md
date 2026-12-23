@@ -38,7 +38,9 @@ The dog barks once on each approach with the ball, including their first meeting
 
 On each visit to the second island, a ghost stands still on the grass 18 pixels east and 12 north of the island centre. Give it the sailor’s five-pixel silhouette in white with a pale grey foot. When the sailor comes within 25 pixels, the ghost silently glides toward him at up to 1.15 pixels per frame, stopping 10 pixels away. If he steps closer, the ghost stays still and fades one pixel at a time, losing its foot first and its head last. It is invisible below six pixels. Reverse the fade as he moves away, restoring the full figure at 10 pixels. It keeps following until he leaves, even if he moves beyond the original radius.
 
-The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost or simply want to sail again.
+Fish from any bank of the third island’s lake. When a point eight pixels toward the lake centre is water, hold X to draw the rod back. Release to cast a red and white float toward the centre. The cast grows from 14 to 38 pixels over one second. The sailor stands still until the line comes back. After one to four seconds, the float shakes and the line trembles for one second. Press X again during the tremble to reel in a small wriggling silver fish. An early press reels in an empty line. If the bite passes, the fish escapes and the line winds in automatically. Cast again as often as desired. There is no score or inventory.
+
+The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost or caught enough fish to sail again.
 
 ## Where we went
 

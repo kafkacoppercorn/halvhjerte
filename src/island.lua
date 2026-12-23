@@ -29,6 +29,7 @@ function walk()
     if (btn()&15)==landing_input then return end
     landing_input=0
   end
+  if ashore==lake_isle and fish() then return end
   local dx,dy=0,0
   if btn(0) then dx-=1 end
   if btn(1) then dx+=1 end
@@ -104,5 +105,6 @@ function draw_shore()
   pset(cx+1,cy-1,8)
   pset(cx+(steps<6 and 0 or 1),cy,1)
   if ashore==home then draw_fetch() end
+  if ashore==lake_isle then draw_fishing() end
   camera()
 end
