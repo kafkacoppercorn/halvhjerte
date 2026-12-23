@@ -35,10 +35,8 @@ function play_fetch()
   running=false
   -- Let the dog come into view before he bounds over.
   if fetch=="waiting" then
-    -- The whole dog fits inside the 128-pixel view before he reacts.
-    local x,y=dogx-flr(px),dogy-flr(py)
-    if x>=-61 and x<=60 and y>=-60 and y<=63 then hearts=1 end
     if max(abs(px-dogx),abs(py-dogy))>42 then return end
+    hearts=1
     fetch="return"
   end
   if fetch=="return" then
