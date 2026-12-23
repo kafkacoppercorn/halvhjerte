@@ -51,8 +51,7 @@ Start with the game title as a level-one heading, followed by exactly three leve
 
 ### Git commit bodies
 - Tell the story of how the director came to a decision and what changed as a result.
-- Draw only on what the director said about their experience, including any doubts they shared.
-- Never invent motives, infer feelings or ask for justification.
+- Draw only on what the director said about their experience, including any doubts they shared. Never invent motives, infer feelings or ask for justification.
 - Omit the body when there is nothing meaningful to add.
 
 ## Skills
