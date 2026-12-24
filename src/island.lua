@@ -15,7 +15,10 @@ function check_landing(isle)
       meet_dog()
     else
       fetch=nil
-      if isle==ghost_isle then gx,gy,following,ghost_gap=18,-12,false,10 end
+      if isle==ghost_isle then
+        gx,gy,following,ghost_gap=18,-12,false,10
+        ghost_hearts=true
+      end
     end
     speed,turn_rate=0,0
     wake={}
