@@ -15,7 +15,9 @@ local function mark_island(isle,icon,rows)
   end
   -- Slot 5 carries black details so colour 0 stays transparent.
   pal(5,0)
-  spr(isle.visited and 150+icon*2 or 184,x-5,15+dy,2,2)
+  -- The hut roof begins immediately below the ninth row.
+  local n=isle.visited and 150+icon*2 or 184
+  sspr(n%16*8,(n\16)*8,11,9,x-5,15+dy)
   pal(5,5)
 end
 
