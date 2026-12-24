@@ -6,6 +6,7 @@ __lua__
 #include src/sailor.lua
 #include src/boat.lua
 #include src/land.lua
+#include src/hearts.lua
 #include src/fetch.lua
 #include src/ghost.lua
 #include src/fishing.lua
