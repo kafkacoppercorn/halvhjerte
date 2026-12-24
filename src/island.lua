@@ -1,3 +1,5 @@
+local diagonal_phase
+
 function check_landing(isle)
   local x,y=island_offset(isle)
   if abs(x)<48 and abs(y)<48 and x*x+y*y<=2304 then
@@ -8,6 +10,7 @@ function check_landing(isle)
     foot_heading=0.25
     px,py=0,coast[0].s-9
     steps=0
+    diagonal_phase=0.4
     trail={}
     pal(shore_palette,1)
     isle.visited=true
@@ -40,8 +43,14 @@ function walk()
     steps=0
     return
   end
-  local s=dx*dy==0 and 1 or 0.707
-  local x,y=px+dx*s,py+dy*s
+  -- Offset the two pixel crossings so the camera never skips both.
+  if dx*dy!=0 then
+    local phase=diagonal_phase+0.707
+    dx*=flr(phase)
+    dy*=flr(phase+0.5)-flr(diagonal_phase+0.5)
+    diagonal_phase=phase%1
+  end
+  local x,y=px+dx,py+dy
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
     -- Start five units clear of the landing circle even after a boosted approach.
     bx=ashore.x+53*cos(heading)/sea_scale
