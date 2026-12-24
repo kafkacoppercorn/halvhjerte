@@ -15,7 +15,7 @@ function check_landing(isle)
       meet_dog()
     else
       fetch=nil
-      if isle==lake_isle then encounter=-1 end
+      if isle==lake_isle then encounter,next_bite=-1,nil end
       if isle==ghost_isle then
         gx,gy,following,ghost_gap=18,-12,false,10
         ghost_hearts=true

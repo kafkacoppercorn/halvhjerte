@@ -1,5 +1,9 @@
 local rod,u,v,length,reach,bite,caught,held
 
+local function bite_delay()
+  return 450+flr(rnd(451))
+end
+
 function fish()
   local down=btn(5)
   local press=down and not held
@@ -20,7 +24,7 @@ function fish()
   elseif rod=="cast" then
     reach=min(length,reach+3)
     if reach==length then
-      rod,bite="wait",480+flr(rnd(451))
+      rod,bite="wait",30+bite_delay()
     end
   elseif rod=="wait" then
     -- Judge the bite shown on the last frame, before advancing the clock.
@@ -57,7 +61,10 @@ local fx,fy=16,37
 
 function update_fisherman()
   if encounter<0 and max(abs(px-fx),abs(py-fy))>24 then return end
-  encounter=min(180,encounter+1)
+  encounter+=1
+  -- After the first cast, loop back to the bite without repeating the hearts.
+  if encounter==180 then next_bite=180+bite_delay() end
+  if encounter==next_bite then encounter=60 end
 end
 
 local function draw_fisherman()
@@ -66,7 +73,7 @@ local function draw_fisherman()
   local d=30
   if hooked then
     d=max(2,120-t)
-  elseif t>=165 then
+  elseif t>=165 and t<180 then
     d=6+(t-165)*1.6
   end
 
@@ -83,7 +90,7 @@ local function draw_fisherman()
   tackle(fx+3,tip,fx-pull,fy-d,shake,hooked)
 
   -- Leave a gap down the middle so the bite stays visible.
-  if t>=0 and t<135 then
+  if not next_bite and t>=0 and t<135 then
     draw_hearts(fx,fy,2+max(0,t-119),20)
   end
 end
