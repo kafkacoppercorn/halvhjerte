@@ -1,7 +1,7 @@
 local plots,cooldown,bloom={},0,0
 for y=-10,10,10 do
   for x=-15,15,10 do
-    add(plots,{x=x,y=y,age=600})
+    add(plots,{x=x,y=y,age=690})
   end
 end
 
@@ -10,18 +10,18 @@ function tend()
   local oldest=0
   for p in all(plots) do
     -- Flowers keep aging while the sailor is away.
-    if p.age<600 then
+    if p.age<690 then
       p.age+=1
-      if p.age==600 then bloom=0 end
+      if p.age==690 then bloom=0 end
     elseif ashore==flower_isle and cooldown==0 and btn(5)
-      and max(abs(px-p.x),abs(py-5-p.y))<=5 then
+      and max(abs(foot_x()-p.x),abs(flr(py)+1-p.y))<=4 then
       p.age,p.col,cooldown=0,rnd{7,13,15,8},10
       bloom=1
     end
     oldest=max(oldest,p.age)
   end
   -- Qualify before wilting, then hold both hearts until a plot clears.
-  if oldest<510 then bloom=2 end
+  if oldest<600 then bloom=2 end
 end
 
 function draw_garden()
@@ -29,11 +29,11 @@ function draw_garden()
   for p in all(plots) do
     local x,y,t=p.x,p.y,p.age
     rectfill(x-4,y-5,x+4,y+3,4)
-    if t==600 then
+    if t==690 then
       spr(128,x-3,y-6)
     else
-      local frame=t<70 and 129+t/10 or t<510 and
-        137.5+sin(t/64+x/32) or 139+(t-510)/18
+      local frame=t<70 and 129+t/10 or t<600 and
+        137.5+sin(t/64+x/32) or 139+(t-600)/18
       pal(7,p.col)
       spr(frame,x-3,y-6)
       pal(7,7)

@@ -65,6 +65,11 @@ function walk()
   end
 end
 
+-- Use the same stepping foot as the overhead figure.
+function foot_x()
+  return flr(px)+(steps<6 and 0 or 1)
+end
+
 function draw_shore()
   cls(3)
   local cx,cy=flr(px),flr(py)
@@ -89,7 +94,7 @@ function draw_shore()
   pset(cx,cy-3,1)
   line(cx,cy-2,cx,cy-1,8)
   pset(cx+1,cy-1,8)
-  pset(cx+(steps<6 and 0 or 1),cy,1)
+  pset(foot_x(),cy,1)
   if ashore==home then draw_fetch() end
   if ashore==lake_isle then draw_fishing() end
   camera()
