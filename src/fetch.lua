@@ -187,16 +187,18 @@ function draw_fetch()
   if hearts then
     -- Mirror the bubble so both jigsaw tabs point inward.
     local function bubble(a,b,side)
-      spr(144,a-12+10*side,b-37,3,4,side>0)
+      spr(148,a-16+13*side,b-33,4,4,side>0)
     end
+    pal(1,0)
     -- Remove one more pixel per 4x4 block each frame after pickup.
     if hearts>2 then
-      for i=1,8 do pal(i,i,2) end
+      for i=0,15 do pal(i,i,2) end
       fillp(masks[hearts-2]+0.75)
     end
     local side=sgn(px-x)
     bubble(px,py,side)
     if hearts>=2 then bubble(x,y,-side) end
     fillp()
+    pal(1,1)
   end
 end
