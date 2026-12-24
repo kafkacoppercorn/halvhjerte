@@ -155,20 +155,13 @@ local masks=split("-32768,-32736,-24544,-24416,-23392,-23391,-23135,-23131,-6747
 
 function draw_fetch()
   local x,y,s=flr(dogx),flr(dogy),facing
-  local stride=running and tick%8<4 and 1 or 0
+  local wag=flr(tick%8/4)
+  local stride=running and 1-wag or 0
   local k=ground(x,y)
-  if k!=0 and k!=3 and k!=12 then
-    line(x-1-stride,y,x-1,y-2,1)
-    line(x+1+stride,y,x+1,y-2,1)
-  else
-    line(x-3,y,x+3,y,7)
-  end
+  -- Two tail positions and a raised stride, on land and in water.
+  local frame=(k==0 or k==3 or k==12) and 227 or 224
+  spr(frame+wag+2*stride+(s<0 and 6 or 0),x-3,y-6)
   y-=stride
-  line(x-s,y-2,x-3*s,y-3+flr(tick%8/4),4)
-  rectfill(x-2*s,y-2,x+s,y-1,4)
-  line(x,y-1,x+s,y-1,7)
-  rectfill(x,y-4,x+2*s,y-2,9)
-  line(x,y-4,x,y-3,1)
   pset(x+3*s,y-3,0)
   local a,b=ballx,bally
   if fetch=="waiting" or fetch=="return" then
