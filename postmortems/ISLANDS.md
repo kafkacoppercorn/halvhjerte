@@ -6,7 +6,7 @@ For Prototype 05, we wanted to see the island in three dimensions and bring the 
 
 Here’s the dog’s island today. Keep an eye on the tallest peak.
 
-![From the south, two peaks and two pines. From the east, the peaks overlap. From the north, the tallest peak is on the right and both trees are hidden.](bearings.png)
+![From the south, two peaks and two pines. From the east, the peaks overlap. From the north, the tallest peak is on the right and both trees are hidden.](files/bearings.png)
 
 *Looking north, west and south from the same distance. Both illustrations here are reconstructions from the Prototype 68 geometry, with the boat, sky details and waves left out for clarity.*
 
@@ -22,7 +22,7 @@ Here’s the entire description of the tallest peak on the left in that first vi
 
 Start at the centre of the island. Go 12 units west and 13 north. Give the rock a radius of 22 and a height of 58. Make it lean 5 units west.
 
-![The first peak as a wireframe, then filled with flat colours, then finished with a bright lip, trailing grass and a dark base.](cliff.png)
+![The first peak as a wireframe, then filled with flat colours, then finished with a bright lip, trailing grass and a dark base.](files/cliff.png)
 
 *Left to right, the same rock with its triangle edges exposed, filled in, and dressed with a few strokes of greenery.*
 
