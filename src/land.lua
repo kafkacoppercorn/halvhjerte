@@ -1,9 +1,8 @@
 -- local coordinates in the island's east/south plane
 function init_land()
-  home={x=0,y=-160/sea_scale}
-  islands={home}
+  islands={}
   local rocks={}
-  home.rocks=rocks
+  home={rocks=rocks}
   local shades=split("1,14,5,13,6,13,5,14")
   local function peaks(data)
     for row in all(number_rows(data)) do
@@ -49,9 +48,8 @@ function init_land()
 0,-9,16,65,0
 20,-6,14,30,4]])
   add(rocks,{x=19,y=18,tree=1})
-  home.following,home.trip=ghost_isle,1500
-  ghost_isle.following,ghost_isle.trip=lake_isle,2000
-  lake_isle.following,lake_isle.trip=flower_isle,2500
+  route={home,ghost_isle,lake_isle,flower_isle}
+  trips=split("100,1500,2000,2500")
 end
 
 -- fill a projected triangle in two horizontal bands
@@ -142,11 +140,11 @@ end
 
 -- Count sailing, including coasting, but never the push off the beach.
 function explore(distance)
-  local last=islands[#islands]
-  local dest=last.following
-  if not dest or not last.visited then return end
+  local n=#islands+1
+  local dest=route[n]
+  if not dest or n>1 and not route[n-1].visited then return end
   sailed+=distance
-  if sailed<last.trip then return end
+  if sailed<trips[n] then return end
   sailed=0
 
   -- Prefer straight ahead. Check both sides if a previous island blocks it.
@@ -180,7 +178,7 @@ local function draw_isle(isle,u,v)
   side+=back
   -- Let the summit clear the horizon first, independent of the viewing angle.
   local drop=0
-  if isle!=home then
+  if isle!=home or not home.visited then
     local d=sqrt(((z-44)/8)^2+(side/8)^2)*8
     if d>531 then return end
     drop=max(0,flr((d-430)/10))

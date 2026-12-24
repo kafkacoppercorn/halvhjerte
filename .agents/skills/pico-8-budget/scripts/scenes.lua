@@ -8,9 +8,10 @@ function budget_scenes()
   btn=function(i) return i==nil and 1<<key or i==key end
   for i=1,30 do _update() end
   budget_sample("sailing")
-  by=-105/sea_scale
+  explore(100)
+  by=home.y+55/sea_scale
   budget_sample("approach")
-  by=-115/sea_scale
+  by=home.y+45/sea_scale
   _update()
   key=0
   _update()
@@ -46,6 +47,7 @@ function budget_scenes()
     by=isle.y-47/sea_scale
     _update()
   end
+  explore(100)
   home.visited=true
   arrive(1500/sea_scale,1500,ghost_isle)
   arrive(ghost_isle.y+2000/sea_scale,2000,lake_isle)
