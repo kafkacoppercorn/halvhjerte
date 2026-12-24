@@ -20,7 +20,7 @@ Hold Up to sail in the direction the bow points. The boat accelerates to one pix
 
 ### Compass and island markers
 
-A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 20 pixels apart scroll along a ticked line beneath a fixed red pointer. North is red. At sea the scale follows the bow even when turning in place. The compass disappears on landing and returns when the sailor boards the boat. Each first landing adds a marker below the scale for the rest of the run. A dog face points back to the first island, a white ghost to the second, a fishing rod with a red and white float to the third and a temporary flower to the fourth. All four follow the shortest bearing across the wrapping sea. A marker beyond the scale stays at the nearer end with an arrow showing which way to turn. Stack markers less than 12 pixels apart in rows 10 pixels high, keeping each aligned to its bearing.
+A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 20 pixels apart scroll along a ticked line beneath a fixed red pointer. North is red. At sea the scale follows the bow even when turning in place. The compass disappears on landing and returns when the sailor boards the boat. A white question mark below the scale points to the first island from the opening view and to each new island as soon as it appears on the horizon. It stays even if the sailor turns away or sails out of sight. The first landing replaces it with the island’s own icon for the rest of the run. A dog face points back to the first island, a white ghost to the second, a fishing rod with a red and white float to the third and a temporary flower to the fourth. All four follow the shortest bearing across the wrapping sea. A marker beyond the scale stays at the nearer end with an arrow showing which way to turn. Stack markers less than 12 pixels apart in rows 10 pixels high, keeping each aligned to its bearing.
 
 ### Camera, clouds, sea and daylight
 
@@ -90,7 +90,7 @@ Planting the first seed brings up the sailor’s half-heart. If all twelve seeds
 
 ### PICO-8 data storage
 
-Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Store the four 11×9 compass icons in 16×16 blocks starting at sprites 152, 154, 156 and 158. Remap colour 5 to black while drawing them so colour 0 stays transparent. Split the sailor artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
+Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Store the question mark and four 11×9 island icons in 16×16 blocks starting at sprites 144, 152, 154, 156 and 158. Remap colour 5 to black while drawing them so colour 0 stays transparent. Split the sailor artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
 
 ## Where we went
 

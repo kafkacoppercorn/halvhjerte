@@ -15,7 +15,7 @@ local function mark_island(isle,icon,rows)
   end
   -- Slot 5 carries black details so colour 0 stays transparent.
   pal(5,0)
-  spr(150+icon*2,x-5,15+dy,2,2)
+  spr(isle.visited and 150+icon*2 or 144,x-5,15+dy,2,2)
   pal(5,5)
 end
 
@@ -42,6 +42,6 @@ function draw_compass()
   end
   local rows={}
   for i=1,#islands do
-    if islands[i].visited then mark_island(islands[i],i,rows) end
+    mark_island(islands[i],i,rows)
   end
 end
