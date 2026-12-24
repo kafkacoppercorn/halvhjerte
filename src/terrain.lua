@@ -1,22 +1,26 @@
 -- Each column is a stack of coloured spans, back to front.
 -- Sand 10, grass 2, flowers 11, wheat 9, mud 4, pines 14,
 -- river 12 and lake 3.
-local function init_shore(isle,data)
-  local patches=data and number_rows(data) or {}
+local function init_shore(isle,data,scale)
+  local patches=number_rows(data)
+  scale=scale or 1
+  isle.width=304*scale
   isle.coast={}
-  for x=-304,304 do
-    local h=sqrt(1-(x/306)^2)*232
+  for x=-isle.width,isle.width,scale do
+    local h=sqrt(1-(x/(306*scale))^2)*232*scale
     local n=flr(-h+sin(x/162)*18+sin(x/68)*6+sin(x/26)*2)
     local s=flr(h+sin(x/216)*22+cos(x/104)*10+sin(x/18)*2)
     local c={n=n,s=s}
+    -- Neighbouring columns share a strip on the larger island.
     isle.coast[x]=c
+    if scale==2 and x<isle.width then isle.coast[x+1]=c end
     local function span(a,b,k)
       if a<=b then add(c,{flr(a),flr(b),k}) end
     end
     span(n,s,10)
     local inset=24+sin(x/124)*7
     local g,t=n+inset+6*cos(x/86),s-inset+6*sin(x/96)
-    if abs(x)<294 then span(g,t,2) end
+    if abs(x)<294*scale then span(g,t,2) end
     -- irregular meadows, marsh and woodland
     for p in all(patches) do
       local f=(x-p[1])/p[3]
@@ -106,7 +110,51 @@ function init_shores()
 77,64,35,18,3
 -226,-50,33,56,14
 172,44,32,36,14]])
-  init_shore(final_isle)
+  -- Broad fields and wetlands, then wooded ridges and lakes.
+  -- The last four patches carve a winding way into the clearing.
+  init_shore(final_isle,[[-86,373,168,53,11
+143,337,108,66,9
+312,232,121,97,11
+-282,227,134,105,9
+-423,100,107,94,11
+-472,-53,93,76,9
+-300,-230,144,72,11
+-102,-334,165,73,9
+142,-345,125,56,11
+-27,84,115,98,11
+-171,-66,104,144,9
+474,31,86,121,9
+-21,254,111,52,4
+-341,45,120,54,4
+177,92,139,92,4
+-25,-187,93,62,4
+-140,234,159,18,12
+-254,192,23,61,12
+-285,130,61,18,12
+-339,78,20,76,12
+-369,7,90,55,3
+-182,272,74,46,14
+-19,284,113,49,14
+42,228,74,36,14
+-205,82,91,53,14
+-459,-129,54,74,14
+-267,-143,76,93,14
+-201,-254,62,54,14
+-61,-246,56,88,14
+45,-291,94,48,14
+-71,-59,84,78,3
+-8,-125,45,75,3
+155,202,47,83,14
+222,102,107,61,3
+338,73,71,41,3
+396,184,59,68,14
+309,289,62,49,14
+311,-155,191,148,14
+178,-273,54,64,14
+144,-83,111,24,11
+231,-131,23,70,2
+278,-177,76,20,2
+356,-165,57,46,11]],2)
 end
 
 function ground(x,y)
@@ -121,7 +169,10 @@ function ground(x,y)
   return 0
 end
 
+local hut_x,hut_y=356,-165
+
 function walkable(x,y)
+  if ashore==final_isle and abs(x-hut_x)<7 and abs(y-hut_y)<5 then return false end
   if ashore==lake_isle and abs(x-fx)<3 and abs(y-fy)<3 then return false end
   local k=ground(x,y)
   return k!=0 and k!=3 and k!=14
@@ -132,7 +183,7 @@ end
 local details=split("0,0,0,0,0,0,215,216,216,0,0,0,212,213,214,0,0,0,0,0,0,0,0,0,0,0,0,211,211,211,217,0,0,209,210,210,0,0,0,0,0,0,208,208,208")
 
 function draw_terrain(cx,cy)
-  for x=max(-304,cx-64),min(304,cx+63) do
+  for x=max(-ashore.width,cx-64),min(ashore.width,cx+63) do
     local c=coast[x]
     line(x,c.n-5,x,c.s+5,12)
     line(x,c.n-1,x,c.s+1,7)

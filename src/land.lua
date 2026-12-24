@@ -44,7 +44,10 @@ function init_land()
 0,-9,16,65,0
 20,-6,14,30,4
 19,18,1]])
-  final_isle=island("0,0,26,65,0")
+  final_isle=island([[-7,0,24,65,0
+-19,18,1
+6,13,0.8]])
+  add(final_isle.rocks,{x=23,y=-10,hut=true})
   route={home,ghost_isle,lake_isle,flower_isle,final_isle}
   trips=split("100,1500,2000,2500,3000")
 end
@@ -202,7 +205,10 @@ local function draw_isle(isle)
     end
   end
   for o in all(order) do
-    if o.tree then
+    if o.hut then
+      local s=96/o.z
+      sspr(80,88,16,16,64+(o.side-8)*s,44+9*s,16*s,16*s)
+    elseif o.tree then
       local s=96/o.z
       local h=18*s*o.tree
       sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)

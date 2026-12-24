@@ -35,7 +35,7 @@ end
 
 -- next probe
 -- omit src/fetch.lua
-printh("budget expect lake bite catch return_trip fourth_island departure fifth_island open_sea")
+printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut hut_approach open_sea")
 
 function budget_scenes()
   local original=btn
@@ -73,8 +73,13 @@ function budget_scenes()
   _update()
   if not ashore then budget_sample("departure") end
   arrive(flower_isle.y+3000/sea_scale,3000,final_isle)
-  if ashore==final_isle then budget_sample("fifth_island") end
-  ashore=false
+  if ashore==final_isle then
+    budget_sample("fifth_island")
+    px,py,key=hut_x,hut_y+12,6
+    budget_sample("hut")
+  end
+  ashore,by,heading=false,final_isle.y-55/sea_scale,0.75
+  budget_sample("hut_approach")
   bx,by,heading,speed,key=32767.95,1700,0,1,2
   budget_sample("open_sea")
   btn=original
