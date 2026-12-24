@@ -40,7 +40,8 @@ function walk()
     steps=0
     return
   end
-  local x,y=px+dx,py+dy
+  local s=dx*dy==0 and 1 or 0.707
+  local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
     -- Start five units clear of the landing circle even after a boosted approach.
     bx=ashore.x+53*cos(heading)/sea_scale
