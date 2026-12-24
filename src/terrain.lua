@@ -2,7 +2,7 @@
 -- Sand 10, grass 2, flowers 11, wheat 9, mud 4, pines 14,
 -- river 12 and lake 3.
 local function init_shore(isle,data)
-  local patches=number_rows(data)
+  local patches=data and number_rows(data) or {}
   isle.coast={}
   for x=-304,304 do
     local h=sqrt(1-(x/306)^2)*232
@@ -106,6 +106,7 @@ function init_shores()
 77,64,35,18,3
 -226,-50,33,56,14
 172,44,32,36,14]])
+  init_shore(final_isle)
 end
 
 function ground(x,y)

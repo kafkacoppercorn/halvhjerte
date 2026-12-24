@@ -44,8 +44,9 @@ function init_land()
 0,-9,16,65,0
 20,-6,14,30,4
 19,18,1]])
-  route={home,ghost_isle,lake_isle,flower_isle}
-  trips=split("100,1500,2000,2500")
+  final_isle=island("0,0,26,65,0")
+  route={home,ghost_isle,lake_isle,flower_isle,final_isle}
+  trips=split("100,1500,2000,2500,3000")
 end
 
 -- fill a projected triangle in two horizontal bands

@@ -67,10 +67,12 @@ function draw_shore()
   local cx,cy=flr(px),flr(py)
   camera(cx-64,cy-64)
   draw_terrain(cx,cy)
-  for i=4,130,4 do
-    local x,y=i*113%561-280,i*61%421-210
-    if abs(x-cx)<69 and abs(y-cy)<70 and ground(x,y)==2 then
-      spr(218,x-3,y-5)
+  if ashore!=final_isle then
+    for i=4,130,4 do
+      local x,y=i*113%561-280,i*61%421-210
+      if abs(x-cx)<69 and abs(y-cy)<70 and ground(x,y)==2 then
+        spr(218,x-3,y-5)
+      end
     end
   end
 
