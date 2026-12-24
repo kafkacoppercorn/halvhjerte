@@ -76,13 +76,6 @@ function draw_shore()
     end
   end
 
-  for i=1,18 do
-    local x,y=i*79%451-225,i*37%305-152
-    if ground(x,y)==2 then
-      spr(220,x-4,y-8,2,2)
-    end
-  end
-
   -- mooring and traveller
   local m=coast[0].s+6+sin(tick/96)
   spr(222,-6,m-6,2,2)

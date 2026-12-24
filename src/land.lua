@@ -35,19 +35,20 @@ function init_land()
   peaks([[0,-5,25,72,6
 -22,4,12,17,-4
 23,9,10,11,2]])
-  add(rocks,{x=-8,y=24,tree=1.2})
+  add(rocks,{x=18,y=19,tree=1.2})
 
   rocks={}
   lake_isle={rocks=rocks,departure=0.75}
   peaks([[-17,-6,16,63,-5
 17,-6,16,63,5]])
-  add(rocks,{x=0,y=19,tree=1})
+  add(rocks,{x=21,y=16,tree=1})
 
   rocks={}
   flower_isle={rocks=rocks}
   peaks([[-20,-6,14,30,-4
 0,-9,16,65,0
 20,-6,14,30,4]])
+  add(rocks,{x=19,y=18,tree=1})
   home.following,home.trip=ghost_isle,1500
   ghost_isle.following,ghost_isle.trip=lake_isle,2000
   lake_isle.following,lake_isle.trip=flower_isle,2500
@@ -134,24 +135,6 @@ function beach(side,z)
   end
 end
 
-function palm(x,y,s)
-  local a,b=x+3*s,y-15*s
-  line(x,y,a,b,4)
-  line(x+s,y,a+s,b,9)
-  for i=-1,1,2 do
-    for j=-1,1 do
-      local h=b+j*4*s
-      local t=a+i*(9-abs(j)*3)*s
-      line(a,b,t,h,14)
-      line(a,b-s,t,h-s,2)
-      line(a,b-s*2,t,h-s,11)
-      line(t,h-s,t+i*2*s,h+2*s,11)
-      line(t,h,t+i*s,h+3*s,14)
-    end
-  end
-  circfill(a,b,s,4)
-end
-
 function island_offset(isle)
   -- Clamp beyond the horizon before scaling up for local geometry.
   return mid(-16,isle.x-bx,16)*sea_scale,mid(-16,isle.y-by,16)*sea_scale
@@ -220,7 +203,8 @@ local function draw_isle(isle,u,v)
   for o in all(order) do
     if o.tree then
       local s=96/o.z
-      palm(64+o.side*s,44+24*s,s*o.tree)
+      local h=18*s*o.tree
+      sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)
     else
       draw_rock(o,u,v)
     end
