@@ -35,7 +35,7 @@ end
 
 -- next probe
 -- omit src/fetch.lua
-printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut hut_approach open_sea")
+printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut doorway haze table porch hut_approach open_sea")
 
 function budget_scenes()
   local original=btn
@@ -77,6 +77,19 @@ function budget_scenes()
     budget_sample("fifth_island")
     px,py,key=hut_x,hut_y+12,6
     budget_sample("hut")
+    key=2
+    for i=1,5 do _update() end
+    if inside then
+      budget_sample("doorway")
+      for i=1,45 do _update() end
+      budget_sample("haze")
+      for i=1,52 do _update() end
+      budget_sample("table")
+      key=3
+      for i=1,116 do _update() end
+      if not inside then budget_sample("porch") end
+      key=6
+    end
   end
   ashore,by,heading=false,final_isle.y-55/sea_scale,0.75
   budget_sample("hut_approach")

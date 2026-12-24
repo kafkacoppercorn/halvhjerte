@@ -20,7 +20,9 @@ end
 
 function _update()
   tick=(tick+1)%768
-  if ashore then
+  if inside then
+    approach_table()
+  elseif ashore then
     walk()
     if ashore==home then play_fetch() end
     if ashore==ghost_isle then follow_ghost() end
@@ -33,7 +35,9 @@ function _update()
 end
 
 function _draw()
-  if ashore then
+  if inside then
+    draw_room()
+  elseif ashore then
     draw_shore()
   else
     draw_sea()

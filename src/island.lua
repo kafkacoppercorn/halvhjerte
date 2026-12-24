@@ -40,6 +40,13 @@ function walk()
     steps=0
     return
   end
+  if ashore==final_isle and dy<0 then
+    local hx,hy=hut_position()
+    if abs(px-hx-2)<4 and py>=hy+5 and py<hy+9 then
+      enter_hut()
+      return
+    end
+  end
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
