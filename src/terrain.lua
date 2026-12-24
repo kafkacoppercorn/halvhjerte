@@ -121,6 +121,7 @@ function ground(x,y)
 end
 
 function walkable(x,y)
+  if ashore==lake_isle and abs(x-fx)<3 and abs(y-fy)<3 then return false end
   local k=ground(x,y)
   return k!=0 and k!=3 and k!=14
 end

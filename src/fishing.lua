@@ -37,7 +37,59 @@ function fish()
   return true
 end
 
+-- Both lines share the same float, tremble and wriggling catch.
+local function tackle(a,b,x,y,shake,hooked)
+  if hooked then
+    y-=sin(tick/8)
+    ovalfill(x-2,y-1,x+2,y+1,7)
+    line(x-3,y-1,x-3,y+1,9)
+    pset(x+1,y,1)
+  else
+    x+=shake
+    y+=sin(tick/3)*abs(shake)
+    circfill(x,y,1,8)
+    pset(x,y+1,7)
+  end
+  line(a,b,x,y-1,7)
+end
+
+local fx,fy=16,37
+
+function update_fisherman()
+  if encounter<0 and max(abs(px-fx),abs(py-fy))>24 then return end
+  encounter=min(180,encounter+1)
+end
+
+local function draw_fisherman()
+  local t=encounter
+  local hooked=t>=90 and t<165
+  local d=30
+  if hooked then
+    d=max(2,120-t)
+  elseif t>=165 then
+    d=6+(t-165)*1.6
+  end
+
+  -- A blue coat and a broad straw hat.
+  line(fx,fy,fx+1,fy,1)
+  rectfill(fx,fy-2,fx+1,fy-1,12)
+  line(fx-1,fy-3,fx+2,fy-3,9)
+  line(fx,fy-4,fx+1,fy-4,10)
+  local tip=fy-(hooked and 12 or 9)
+  line(fx+1,fy-1,fx+3,tip,4)
+  pset(fx+3,tip,9)
+  local shake=t>=60 and t<90 and sin(t/4)*2 or 0
+  local pull=hooked and max(0,6-d) or 0
+  tackle(fx+3,tip,fx-pull,fy-d,shake,hooked)
+
+  -- Leave a gap down the middle so the bite stays visible.
+  if t>=0 and t<135 then
+    draw_hearts(fx,fy,2+max(0,t-119),20)
+  end
+end
+
 function draw_fishing()
+  draw_fisherman()
   if not rod then return end
   local back=rod=="back"
   local r=back and -length/5 or 7
@@ -50,16 +102,6 @@ function draw_fishing()
   local d=max(0,reach)
   local x,y=px+u*d,py+v*d
   if rod=="cast" then y-=sin(-d/length/2)*7 end
-  if caught then
-    y-=max(0,8-d)+sin(tick/8)
-    ovalfill(x-2,y-1,x+2,y+1,7)
-    line(x-3,y-1,x-3,y+1,9)
-    pset(x+1,y,1)
-  else
-    x+=shake
-    y+=sin(tick/3)*abs(shake)
-    circfill(x,y,1,8)
-    pset(x,y+1,7)
-  end
-  line(a,b,x,y-1,7)
+  if caught then y-=max(0,8-d) end
+  tackle(a,b,x,y,shake,caught)
 end

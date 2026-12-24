@@ -24,6 +24,7 @@ function _update()
     walk()
     if ashore==home then play_fetch() end
     if ashore==ghost_isle then follow_ghost() end
+    if ashore==lake_isle then update_fisherman() end
   else
     explore(move_boat())
     for isle in all(islands) do check_landing(isle) end

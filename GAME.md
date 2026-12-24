@@ -78,6 +78,8 @@ On each visit to the second island, a ghost stands still on the grass 18 pixels 
 
 ### Third island — Fishing
 
+A fisherman in a blue coat and straw hat stands on the south bank at (16,37), his float already 30 pixels out on the lake. On each visit, coming within 24 pixels on both axes brings up both mismatched half-hearts. Leave the line visible between them. Keep the float still for two seconds, then shake the float and line for one second. The fisherman raises his rod and pulls a wriggling silver fish to the bank over the next second. Both bubbles fade over half a second and stay gone. He holds the catch briefly, casts again and waits. The sailor can walk away or fish alongside him throughout.
+
 Fish from any bank of the third island’s lake. When a point eight pixels toward the lake centre is water, hold X to draw the rod back. Release to cast a red and white float toward the centre. The cast grows from 14 to 38 pixels over one second. The sailor stands still until the line comes back. After a random wait of 15 to 30 seconds, the float shakes and the line trembles for one second. Press X again during the tremble to reel in a small wriggling silver fish. An early press reels in an empty line. If the bite passes, the fish escapes and the line winds in automatically. Cast again as often as desired. There is no score or inventory.
 
 ### PICO-8 data storage
