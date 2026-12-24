@@ -8,7 +8,7 @@ Once in a while he goes ashore hoping to find a kindred spirit, a brother, a sis
 
 ## Where we are
 
-The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost or caught enough fish to sail again.
+The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
 
 ### Boat and sailor
 
@@ -24,7 +24,7 @@ A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 2
 
 ### Camera, clouds, sea and daylight
 
-The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel focal length and the horizon at row 44. Large puffy clouds scroll across the dithered blue sky as the boat turns. Space 24 low clouds at fixed bearings around the horizon. Project their directions with the same 96-pixel focal length as the islands. Turning left carries them right across the screen. Sailing straight leaves them at the same bearings. The first 128 sprite slots hold a fixed 128×64 ocean texture captured from the original generator with seed 55. Broken loops of pale blue crests and short streaks lie over deep blue. A repeating 16×8 tile map supplies a textured line for each row from 48 down. Sample depth is 2400 divided by the row’s distance below the horizon. Offset each row with a gentle swell, cycle three groups of crests toward white and add glints and splashing foam. The first row of the shared graphics and map region retains the unused garden sprites at slots 128–143. A 32×28 speech bubble occupies a 32×32 sprite block starting at slot 148. Flip it horizontally for the figure on the right.
+The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel focal length and the horizon at row 44. Large puffy clouds scroll across the dithered blue sky as the boat turns. Space 24 low clouds at fixed bearings around the horizon. Project their directions with the same 96-pixel focal length as the islands. Turning left carries them right across the screen. Sailing straight leaves them at the same bearings. The first 128 sprite slots hold a fixed 128×64 ocean texture captured from the original generator with seed 55. Broken loops of pale blue crests and short streaks lie over deep blue. A repeating 16×8 tile map supplies a textured line for each row from 48 down. Sample depth is 2400 divided by the row’s distance below the horizon. Offset each row with a gentle swell, cycle three groups of crests toward white and add glints and splashing foam. The first row of the shared graphics and map region holds the garden sprites at slots 128–143. A 32×28 speech bubble occupies a 32×32 sprite block starting at slot 148. Flip it horizontally for the figure on the right.
 
 The whole journey takes place in daylight. Use a fixed display palette at sea and switch to pale yellow sand and pink petals ashore.
 
@@ -60,7 +60,7 @@ On the second island, flower meadows lead around both sides of a pine grove bloc
 
 On the third island, wheat fields flank a stretch of mud and puddles leading to the central fishing lake. Keep the lake 108 pixels wide and 72 high with all banks accessible. Pines line the northern slopes and eastern shore.
 
-On the fourth island, broad wheat fields surround three small impassable ponds running diagonally from northwest to southeast. Break up the fields with flowers and two small pine groves. There is no activity here yet.
+On the fourth island, broad wheat fields surround three small impassable ponds running diagonally from northwest to southeast. Break up the fields with flowers and two small pine groves. The middle pond and surrounding flowers sit just south of the central garden.
 
 ### First island — Fetch and barking
 
@@ -81,6 +81,12 @@ On each visit to the second island, a ghost stands still on the grass 18 pixels 
 A fisherman in a blue coat and straw hat stands on the south bank at (16,37), his float already 30 pixels out on the lake. On each visit, coming within 24 pixels on both axes brings up both mismatched half-hearts. Leave the line visible between them. Keep the float still for two seconds, then shake the float and line for one second. The fisherman raises his rod and pulls a wriggling silver fish to the bank over the next second. Both bubbles fade over half a second and stay gone. He holds the catch briefly and casts again. Each new cast gets its own random 15–30 second wait before the next bite. He reels in every fish and keeps casting for the rest of the visit. The sailor can walk away or fish alongside him, with both lines getting bites independently.
 
 Fish from any bank of the third island’s lake. When a point eight pixels toward the lake centre is water, hold X to draw the rod back. Release to cast a red and white float toward the centre. The cast grows from 14 to 38 pixels over one second. The sailor stands still until the line comes back. After a random wait of 15 to 30 seconds, the float shakes and the line trembles for one second. Press X again during the tremble to reel in a small wriggling silver fish. An early press reels in an empty line. If the bite passes, the fish escapes and the line winds in automatically. Cast again as often as desired. There is no score or inventory.
+
+### Fourth island — Planting flowers
+
+At the island centre, lay out four columns and three rows of brown soil squares with narrow grass seams. Space the hollows ten pixels apart. Show no target outline. Tap X to plant at a hollow about five pixels north of the sailor or hold X while walking to sow every ten frames. Each seed grows into a white, pink, peach or red flower. Use sprite 128 for empty soil, 129–135 for the first 70 frames of growth, 136–138 for swaying flowers and 139–143 for the last three seconds of wilting. Each plot clears after 20 seconds, even if the sailor leaves.
+
+Show one half-heart bubble above the bed as soon as all twelve seeds are in the ground and none has begun to wilt. Hide it as soon as the oldest flower starts wilting at 17 seconds. The bed can be filled again.
 
 ### PICO-8 data storage
 

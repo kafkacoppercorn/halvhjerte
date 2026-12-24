@@ -29,6 +29,7 @@ function _update()
     explore(move_boat())
     for isle in all(islands) do check_landing(isle) end
   end
+  tend()
 end
 
 function _draw()
