@@ -69,31 +69,20 @@ function draw_shore()
   for i=4,130,4 do
     local x,y=i*113%561-280,i*61%421-210
     if abs(x-cx)<69 and abs(y-cy)<70 and ground(x,y)==2 then
-      line(x-2,y,x+2,y,14)
-      circfill(x,y-1,2,5)
-      line(x-1,y-2,x,y-2,6)
+      spr(218,x-3,y-5)
     end
   end
 
   for i=1,18 do
     local x,y=i*79%451-225,i*37%305-152
     if ground(x,y)==2 then
-      line(x,y,x+3,y,14)
-      line(x,y,x+1,y-5,4)
-      for j=-1,1,2 do
-        line(x+1,y-6,x+1+j*4,y-4,14)
-        line(x+1,y-7,x+1+j*3,y-5,11)
-        line(x+1,y-6,x+1+j*2,y-8,14)
-      end
+      spr(220,x-4,y-8,2,2)
     end
   end
 
   -- mooring and traveller
   local m=coast[0].s+6+sin(tick/96)
-  ovalfill(-4,m-6,4,m+6,1)
-  ovalfill(-3,m-5,3,m+5,9)
-  for i=0,6 do line(0,m-5+i,-i,m-5+i,7) end
-  line(0,m-5,0,m+3,4)
+  spr(222,-6,m-6,2,2)
   pennant(0,m-6,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
