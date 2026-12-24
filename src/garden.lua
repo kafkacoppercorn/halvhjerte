@@ -1,4 +1,5 @@
-local plots,cooldown,bloom={},0,0
+local plots,cooldown,bloom={},0
+local fading,solo
 for y=-10,10,10 do
   for x=-15,15,10 do
     add(plots,{x=x,y=y,age=690})
@@ -6,13 +7,17 @@ for y=-10,10,10 do
 end
 
 function tend()
+  fading=advance_hearts(fading)
   cooldown=max(0,cooldown-1)
   local oldest=0
   for p in all(plots) do
     -- Flowers keep aging while the sailor is away.
     if p.age<690 then
       p.age+=1
-      if p.age==690 then bloom=0 end
+      if p.age==690 and bloom then
+        if not fading then fading,solo=3,bloom==1 end
+        bloom=nil
+      end
     elseif ashore==flower_isle and cooldown==0 and btn(5)
       and max(abs(foot_x()-p.x),abs(flr(py)+1-p.y))<=4 then
       p.age,p.col,cooldown=0,rnd{7,13,15,8},10
@@ -39,10 +44,12 @@ function draw_garden()
       pal(7,7)
     end
   end
-  if bloom==1 then
-    draw_hearts(0,0,1,13)
-  elseif bloom==2 then
-    pal(1,0)
+  local stage=fading or bloom
+  if not stage then return end
+  if stage==1 or (fading and solo) then
+    draw_hearts(0,0,stage,13,true)
+  else
+    heart_ink(stage)
     spr(148,-29,-46,4,4)
     -- Keep the sailor’s bubble clear of the fixed one when passing it.
     local x=px-2
@@ -50,6 +57,7 @@ function draw_garden()
       x=px<-13 and min(-62,px-29) or max(4,x)
     end
     spr(148,x,py-33,4,4,x>=px-2)
+    fillp()
     pal(1,1)
   end
 end

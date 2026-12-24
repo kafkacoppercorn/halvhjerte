@@ -18,7 +18,7 @@ function check_landing(isle)
       if isle==lake_isle then encounter,next_bite=-1,nil end
       if isle==ghost_isle then
         gx,gy,following,ghost_gap=18,-12,false,10
-        ghost_hearts=true
+        ghost_hearts=2
       end
     end
     speed,turn_rate=0,0

@@ -61,10 +61,7 @@ function chase(x,y,stop)
 end
 
 function play_fetch()
-  if hearts and hearts>2 then
-    hearts+=1
-    if hearts==18 then hearts=nil end
-  end
+  hearts=advance_hearts(hearts)
   running=false
   -- Let the dog come into view before he bounds over.
   if fetch=="waiting" then

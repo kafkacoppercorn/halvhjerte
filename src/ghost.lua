@@ -9,7 +9,8 @@ function follow_ghost()
     gx-=x*k
     gy-=y*k
   end
-  if d<6 then ghost_hearts=false end
+  ghost_hearts=advance_hearts(ghost_hearts)
+  if d<6 and ghost_hearts==2 then ghost_hearts=3 end
   ghost_gap=d
 end
 
@@ -23,8 +24,7 @@ function draw_ghost()
   if d>=9 then pset(x+1,y-1,7) end
   if d>=10 then pset(x,y,6) end
   if following and ghost_hearts then
-    -- Lose three dither pixels per missing ghost pixel. Leave room
-    -- between the bubbles even when the ghost is directly overhead.
-    draw_hearts(x,y,2+3*max(0,10-flr(d)),max(13,18-abs(px-x)/2))
+    -- Leave room even when the ghost is directly overhead.
+    draw_hearts(x,y,ghost_hearts,max(13,18-abs(px-x)/2))
   end
 end
