@@ -1,44 +1,5 @@
 local bearings=split("e,ne,n,nw,w,sw,s,se")
 
-local icons={
-  split([[...11111...
-.114999411.
-14499999441
-14409090441
-14499799441
-.147000741.
-..1770771..
-...11811...
-.....1.....]],"\n",false),
-  split([[....111....
-...17771...
-..1777771..
-..1707071..
-..1707071..
-.177777771.
-.177777771.
-.171171171.
-..1..1..1..]],"\n",false),
-  split([[......1111.
-.....19991.
-....191..7.
-...191...7.
-..191....7.
-.1911...181
-14161...171
-41.1.....1.
-1..........]],"\n",false),
-  split([[....111....
-..1177711..
-.177797771.
-.177999771.
-..1177711..
-....171....
-..22.2.22..
-...22222...
-.....2.....]],"\n",false)
-}
-
 local function mark_island(isle,icon,rows)
   local delta=(heading-atan2(isle.x-bx,isle.y-by)+0.5)%1-0.5
   local x=64+mid(-43,flr(delta*160+0.5),43)
@@ -52,12 +13,10 @@ local function mark_island(isle,icon,rows)
       line(x+s*(7+i),17+i+dy,x+s*(7+i),21-i+dy,1)
     end
   end
-  for y=1,#icon do
-    for i=1,11 do
-      local c=sub(icon[y],i,i)
-      if c!="." then pset(x+i-6,14+y+dy,tonum(c)) end
-    end
-  end
+  -- Slot 5 carries black details so colour 0 stays transparent.
+  pal(5,0)
+  spr(150+icon*2,x-5,15+dy,2,2)
+  pal(5,5)
 end
 
 function draw_compass()
@@ -83,6 +42,6 @@ function draw_compass()
   end
   local rows={}
   for i=1,#islands do
-    if islands[i].visited then mark_island(islands[i],icons[i],rows) end
+    if islands[i].visited then mark_island(islands[i],i,rows) end
   end
 end

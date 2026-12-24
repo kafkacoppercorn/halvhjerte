@@ -82,7 +82,7 @@ Fish from any bank of the third island’s lake. When a point eight pixels towar
 
 ### PICO-8 data storage
 
-Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Split the sailor and compass artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
+Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Store the four 11×9 compass icons in 16×16 blocks starting at sprites 152, 154, 156 and 158. Remap colour 5 to black while drawing them so colour 0 stays transparent. Split the sailor artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
 
 ## Where we went
 
