@@ -165,17 +165,17 @@ function explore(distance)
     if gap>best then a,best=b,gap end
     if best>=160 then break end
   end
+  dest.rotation=dest==home and a-0.25 or 0
   dest.x=bx+530*cos(a)/sea_scale
   dest.y=by+530*sin(a)/sea_scale
   add(islands,dest)
 end
 
-local function draw_isle(isle,u,v)
+local function draw_isle(isle)
   local z,side=isle.z,isle.side
   if z<1 or z>575 or abs(side)>z*0.67+58 then return end
   -- keep the beach clear of the stern as the camera passes over it
-  local back=sgn(side)*max(0,30-z)*2
-  side+=back
+  side+=sgn(side)*max(0,30-z)*2
   -- Let the summit clear the horizon first, independent of the viewing angle.
   local drop=0
   if isle!=home or not home.visited then
@@ -188,6 +188,9 @@ local function draw_isle(isle,u,v)
     end
   end
   beach(side,z)
+  -- View the first island in the frame fixed at discovery.
+  local a=heading-isle.rotation
+  local u,v=cos(a),sin(a)
   local order={}
   for o in all(isle.rocks) do
     o.z=z+o.x*u+o.y*v
@@ -223,5 +226,5 @@ function draw_land()
     while order[k] and order[k].z>isle.z do k+=1 end
     add(order,isle,k)
   end
-  for isle in all(order) do draw_isle(isle,u,v) end
+  for isle in all(order) do draw_isle(isle) end
 end
