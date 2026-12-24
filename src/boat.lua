@@ -8,19 +8,14 @@ function init_boat()
 end
 
 function move_boat()
-  local rudder=0
-  if btn(0) then rudder+=1 end
-  if btn(1) then rudder-=1 end
-  -- build up to a quarter turn per second
-  local target=rudder/120
-  turn_rate+=mid(-0.001,target-turn_rate,0.001)
+  turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
   if btn(2) then
     speed=min(1,speed+0.05)
   else
     speed=max(0,speed-0.035)
   end
-  local u,v=cos(heading),sin(heading)
+  local u,v=direction(heading)
   local distance=speed
   -- Playtesting only: remove this boost before release.
   if debug_mode and btn(5) then distance*=10 end
@@ -36,7 +31,7 @@ function move_boat()
   if speed>0.15 then
     for side=-1,1,2 do
       local k=side*(6+rnd(1.8))
-      add(wake,{x=64-u*2-v*k,y=64-v*2+u*k,
+      add(wake,{x=-u*2-v*k,y=-v*2+u*k,
         dx=-v*k*0.04,dy=u*k*0.04,life=16+rnd(12)})
     end
   end
@@ -44,9 +39,9 @@ function move_boat()
 end
 
 function draw_wake()
-  local u,v=cos(heading),sin(heading)
+  local u,v=direction(heading)
   for p in all(wake) do
-    local x,y=p.x-64,p.y-64
+    local x,y=p.x,p.y
     local z=44+x*u+y*v
     if z>27 then
       local s=96/z
@@ -74,23 +69,23 @@ function hull(bob,heel)
       local w=r*s
       local x=64+(i-12)*turn_rate*22
       local l,t=x-w,x+w
-      local h=w*heel
+      local left_y,right_y=y-w*heel,y+w*heel
       if pass==1 then
         for j=0,4*s do
           local d=j*0.42
           local c=j<1 and 9 or j<s+1 and 7 or j<s+2 and 13 or j<3*s and 4 or 1
-          line(l+d,y-h+j,t-d,y+h+j,c)
+          line(l+d,left_y+j,t-d,right_y+j,c)
         end
       else
         local c=(i==9 or i==17) and 15 or 4
         for j=0,2 do
-          line(l,y-h+j,t,y+h+j,9)
+          line(l,left_y+j,t,right_y+j,9)
           if i>3 and i<23 then
-            line(l+2,y-h+j,t-2,y+h+j,c)
+            line(l+2,left_y+j,t-2,right_y+j,c)
           end
         end
-        line(l,y-h,l,y-h+1,15)
-        line(t,y+h,t,y+h+1,10)
+        line(l,left_y,l,left_y+1,15)
+        line(t,right_y,t,right_y+1,10)
       end
     end
   end
@@ -105,22 +100,25 @@ end
 function canvas(x,y,heel,dir,h,w)
   -- a full belly in the wind and curved stitching between panels
   local puff=0.16+speed*0.09+sin(tick/64)*0.035
-  for i=0,h do
+  local function panel(i)
     local f=i/h
     local curve=4*f*(1-f)
     local l=x-heel*i+dir
     local r=l+dir*w*(f+curve*puff)
+    return l,r,curve
+  end
+  for i=0,h do
+    local l,r,curve=panel(i)
     local shade=l+(r-l)*(0.11+curve*0.16)
     line(l,y+i,r,y+i,7)
     line(l,y+i,shade,y+i,6)
     if i>h*0.54 then pset(r,y+i,6) end
   end
   for i=9,h-1,10 do
-    local f=i/h
-    local a=x-heel*i+dir
-    local b=a+dir*w*(f+4*f*(1-f)*puff)
-    line(a,y+i,(a+b)/2,y+i-1,6)
-    line((a+b)/2,y+i-1,b,y+i,6)
+    local a,b=panel(i)
+    local m=(a+b)/2
+    line(a,y+i,m,y+i-1,6)
+    line(m,y+i-1,b,y+i,6)
   end
 end
 
@@ -136,13 +134,13 @@ function rig(bob,heel)
   local y=base-36
   local x=64+heel*36
   local span=26+speed*3+sin(tick/96)
-  line(x,y,51,91+bob*2,1)
-  line(x,y,77,91+bob*2,1)
+  line(x,y,51,base+5,1)
+  line(x,y,77,base+5,1)
   canvas(x-heel*10,y+10,heel,1,17,14)
   canvas(x-heel*4,y+4,heel,-1,27,span)
   line(64-span,base-5,64,base-5,4)
   line(64-span,base-4,64,base-4,9)
-  line(64-span,base-4,51,91+bob*2,1)
+  line(64-span,base-4,51,base+5,1)
   line(x,y,64,base,4)
   line(x+1,y,65,base,9)
   pennant(x+0.5,y,12)

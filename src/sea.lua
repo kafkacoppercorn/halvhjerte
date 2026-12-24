@@ -45,7 +45,7 @@ end
 function draw_sea()
   draw_sky()
   rectfill(0,44,127,48,3)
-  local u,v=cos(heading),sin(heading)
+  local u,v=direction(heading)
   -- camera 44 astern, 25 above water, 96 pixel focal length
   local cx,cy=bx%2*sea_scale-44*u,by%2*sea_scale-44*v
   for i=5,7 do

@@ -1,6 +1,6 @@
 function check_landing(isle)
   local x,y=island_offset(isle)
-  if abs(x)<48 and abs(y)<48 and x*x+y*y<=48*48 then
+  if abs(x)<48 and abs(y)<48 and x*x+y*y<=2304 then
     ashore=isle
     coast=isle.coast
     landing_input=btn()&15
@@ -33,13 +33,10 @@ function walk()
     landing_input=0
   end
   if ashore==lake_isle and fish() then return end
-  local dx,dy=0,0
-  if btn(0) then dx-=1 end
-  if btn(1) then dx+=1 end
-  if btn(2) then dy-=1 end
-  if btn(3) then dy+=1 end
+  local dx,dy=axis(0),axis(2)
+  local moving=dx!=0 or dy!=0
+  if moving then foot_heading=atan2(dx,dy) end
   if fetch=="held" and (btn(5) or charge>0) then
-    if dx!=0 or dy!=0 then foot_heading=atan2(dx,dy) end
     steps=0
     return
   end
@@ -56,12 +53,7 @@ function walk()
     if walkable(x,py) then px=x end
     if walkable(px,y) then py=y end
     if px!=ox or py!=oy then stir(ox,oy) end
-    if dx!=0 or dy!=0 then
-      foot_heading=atan2(dx,dy)
-      steps=(steps+1)%12
-    else
-      steps=0
-    end
+    steps=moving and (steps+1)%12 or 0
   end
 end
 

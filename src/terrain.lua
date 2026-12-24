@@ -159,11 +159,12 @@ function draw_terrain(cx,cy)
 end
 
 -- A short spray of flecks stays behind in the surface just crossed.
-flecks={[3]=7,[12]=7,[4]=9,[11]=2,[9]=4}
+-- Indexed by ground colour + 1. Zero leaves no trail.
+local flecks=split("0,0,0,7,9,0,0,0,0,4,0,2,7,0,0")
 
 function stir(x,y)
-  local col=flecks[ground(x,y)]
-  if col then
+  local col=flecks[ground(x,y)+1]
+  if col!=0 then
     for i=1,2 do
       add(trail,{x,y,rnd(0.44)-0.22,rnd(0.44)-0.22,10+rnd(13),i==1 and col or 15})
     end

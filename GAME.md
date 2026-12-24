@@ -90,7 +90,7 @@ Planting the first seed brings up the sailor’s half-heart. If all twelve seeds
 
 ### PICO-8 data storage
 
-Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Store each peak and terrain patch as one row of comma-separated values. Store the question mark and four 11×9 island icons in 16×16 blocks starting at sprites 144, 152, 154, 156 and 158. Remap colour 5 to black while drawing them so colour 0 stays transparent. Split the sailor artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
+Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Use comma-separated rows for peaks, pines, terrain patches, the five ghost pixels in fade order and the fisherman’s horizontal strokes. A three-value row in an island silhouette gives pine position and scale. Five values give peak position, radius, height and lean. Sort islands and their scenery with the same back-to-front insertion routine. Store the question mark and four 11×9 island icons in 16×16 blocks starting at sprites 144, 152, 154, 156 and 158. Remap colour 5 to black while drawing them so colour 0 stays transparent. Split the sailor artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
 
 ## Where we went
 

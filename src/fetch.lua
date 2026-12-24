@@ -15,7 +15,7 @@ end
 -- Follow the edge of a grove or the beach until a closer route opens.
 function chase(x,y,stop)
   local dx,dy=x-dogx,y-dogy
-  local d=max(abs(dx),abs(dy))
+  local d=box_distance(dx,dy)
   -- allow 15 frames of travel before the drop at 30 fps
   if fetch=="return" and not barked and d<=stop+15*1.6 then
     barked=true
@@ -35,7 +35,7 @@ function chase(x,y,stop)
     return true
   end
   -- Compare against the same starting point even when the target moves.
-  if detour and d>=max(abs(x-hitx),abs(y-hity)) then
+  if detour and d>=box_distance(x-hitx,y-hity) then
     for i=1,d,2 do
       local g=ground(dogx+dx/d*i,dogy+dy/d*i)
       if g==0 or g==14 then break end
@@ -44,10 +44,8 @@ function chase(x,y,stop)
   else
     detour=nil
   end
-  if not detour and step(dx*k,dy*k) then
-    return
-  end
   if not detour then
+    if step(dx*k,dy*k) then return end
     detour=atan2(dx,dy)
     hitx,hity=dogx,dogy
   end
@@ -65,7 +63,7 @@ function play_fetch()
   running=false
   -- Let the dog come into view before he bounds over.
   if fetch=="waiting" then
-    if max(abs(px-dogx),abs(py-dogy))>42 then return end
+    if box_distance(px-dogx,py-dogy)>42 then return end
     hearts=1
     fetch="return"
   end
@@ -82,7 +80,7 @@ function play_fetch()
     end
   elseif fetch=="drop" then
     wait_ball=max(0,wait_ball-1)
-    local d=max(abs(px-ballx),abs(py-bally))
+    local d=box_distance(px-ballx,py-bally)
     if d>28 then
       fetch="chase"
     elseif (d<=7 and btn(5)) or (d<=3 and wait_ball==0) then
@@ -119,7 +117,7 @@ function play_fetch()
     drifting=flight==0 and ground(ballx,bally)==0
     if drifting then
       local x,y=bankx-ballx,banky-bally
-      local k=min(1,(0.44+0.32*sin(tick/48))/max(0.1,max(abs(x),abs(y))))
+      local k=min(1,(0.44+0.32*sin(tick/48))/max(0.1,box_distance(x,y)))
       ballx+=x*k
       bally+=y*k
     elseif flight==0 then

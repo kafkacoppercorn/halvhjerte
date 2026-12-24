@@ -1,7 +1,7 @@
 function follow_ghost()
   local x,y=gx-px,gy-py
   -- Keep distant coordinates out of the fixed-point square.
-  if not following and max(abs(x),abs(y))>25 then return end
+  if not following and box_distance(x,y)>25 then return end
   local d=sqrt(x*x+y*y)
   if d<=25 then following=true end
   if following and d>10 then
@@ -14,15 +14,20 @@ function follow_ghost()
   ghost_gap=d
 end
 
+-- Head, torso, arm and foot in the order they reappear.
+local pixels=number_rows([[0,-3,7
+0,-1,7
+0,-2,7
+1,-1,7
+0,0,6]])
+
 function draw_ghost()
   -- A steady five-step fade, with the head last to disappear.
   local x,y=flr(gx),flr(gy)
-  local d=ghost_gap
-  if d>=6 then pset(x,y-3,7) end
-  if d>=7 then pset(x,y-1,7) end
-  if d>=8 then pset(x,y-2,7) end
-  if d>=9 then pset(x+1,y-1,7) end
-  if d>=10 then pset(x,y,6) end
+  for i=1,min(5,ghost_gap-5) do
+    local dx,dy,col=unpack(pixels[i])
+    pset(x+dx,y+dy,col)
+  end
   if following and ghost_hearts then
     -- Leave room even when the ghost is directly overhead.
     draw_hearts(x,y,ghost_hearts,max(13,18-abs(px-x)/2))

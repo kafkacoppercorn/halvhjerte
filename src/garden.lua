@@ -19,7 +19,7 @@ function tend()
         bloom=nil
       end
     elseif ashore==flower_isle and cooldown==0 and btn(5)
-      and max(abs(foot_x()-p.x),abs(flr(py)+1-p.y))<=4 then
+      and box_distance(foot_x()-p.x,flr(py)+1-p.y)<=4 then
       p.age,p.col,cooldown=0,rnd{7,13,15,8},10
       bloom=1
     end

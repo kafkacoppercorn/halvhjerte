@@ -41,7 +41,7 @@ function draw_compass()
     line(62+i,13-i,66-i,13-i,8)
   end
   local rows={}
-  for i=1,#islands do
-    mark_island(islands[i],i,rows)
+  for i,isle in ipairs(islands) do
+    mark_island(isle,i,rows)
   end
 end

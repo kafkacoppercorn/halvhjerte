@@ -1,53 +1,49 @@
--- local coordinates in the island's east/south plane
+-- Cliff colours in rim order, sunlit and shaded.
+local light=split("1,14,5,13,6,13,5,14")
+local shadow=split("1,1,14,5,13,5,14,1")
+
 function init_land()
   islands={}
-  local rocks={}
-  home={rocks=rocks}
-  local shades=split("1,14,5,13,6,13,5,14")
-  local function peaks(data)
+  -- Rows give x,y and either pine scale or peak radius,height,lean.
+  local function island(data,departure)
+    local rocks={}
     for row in all(number_rows(data)) do
       local x,y,r,h,lean=unpack(row)
-      local rim={}
-      for i=0,7 do
-        local a=i/8+0.021
-        local w=r*(0.99+0.1*sin(i*0.39+y*0.13))
-        local dx,dy=cos(a)*w,sin(a)*w
-        add(rim,{x=dx,y=dy,h=h*(0.91+0.09*cos(i*0.31+x*0.17)),
-          c=shades[i+1]})
+      if h then
+        local rim={}
+        for i=0,7 do
+          local a=i/8+0.021
+          local w=r*(0.99+0.1*sin(i*0.39+y*0.13))
+          add(rim,{x=cos(a)*w,y=sin(a)*w,h=h*(0.91+0.09*cos(i*0.31+x*0.17))})
+        end
+        add(rocks,{x=x,y=y,r=r,h=h,lean=lean,rim=rim})
+      else
+        add(rocks,{x=x,y=y,tree=r})
       end
-      add(rocks,{x=x,y=y,r=r,h=h,lean=lean,rim=rim})
     end
+    return {rocks=rocks,departure=departure}
   end
-  peaks([[-12,-13,22,58,-5
+  home=island([[-12,-13,22,58,-5
 12,-15,18,40,4
 -24,0,12,24,-3
 16,0,15,16,3
 -4,1,13,12,0
 32,-10,6,23,1
 -33,8,5,7,0
-29,13,6,6,1]])
-  add(rocks,{x=-17,y=19,tree=1.1})
-  add(rocks,{x=18,y=20,tree=0.88})
-
-  rocks={}
-  ghost_isle={rocks=rocks,departure=0}
-  peaks([[0,-5,25,72,6
+29,13,6,6,1
+-17,19,1.1
+18,20,0.88]])
+  ghost_isle=island([[0,-5,25,72,6
 -22,4,12,17,-4
-23,9,10,11,2]])
-  add(rocks,{x=18,y=19,tree=1.2})
-
-  rocks={}
-  lake_isle={rocks=rocks,departure=0.75}
-  peaks([[-17,-6,16,63,-5
-17,-6,16,63,5]])
-  add(rocks,{x=21,y=16,tree=1})
-
-  rocks={}
-  flower_isle={rocks=rocks}
-  peaks([[-20,-6,14,30,-4
+23,9,10,11,2
+18,19,1.2]],0)
+  lake_isle=island([[-17,-6,16,63,-5
+17,-6,16,63,5
+21,16,1]],0.75)
+  flower_isle=island([[-20,-6,14,30,-4
 0,-9,16,65,0
-20,-6,14,30,4]])
-  add(rocks,{x=19,y=18,tree=1})
+20,-6,14,30,4
+19,18,1]])
   route={home,ghost_isle,lake_isle,flower_isle}
   trips=split("100,1500,2000,2500")
 end
@@ -72,7 +68,7 @@ end
 function draw_rock(o,u,v)
   local function project(dx,dy,h)
     local s=96/(o.z+dx*u+dy*v)
-    return {flr(64+(o.side+dy*u-dx*v)*s+0.5),flr(44+(25-h)*s+0.5)}
+    return {flr(64.5+(o.side+dy*u-dx*v)*s),flr(44.5+(25-h)*s)}
   end
   local base,cap={},{}
   for p in all(o.rim) do
@@ -84,23 +80,23 @@ function draw_rock(o,u,v)
     local j=i%8+1
     local a,b,c,d=base[i],base[j],cap[j],cap[i]
     if b[1]>a[1] then
-      local col=o.rim[i].c
-      local shade=col==6 and 13 or col==13 and 5 or col==5 and 14 or 1
+      local shade=shadow[i]
       face(a,b,c,shade)
-      face(a,c,d,col)
-      local depth=96/o.z
-      local m=(d[1]+c[1])/2
-      local n=(d[2]+c[2])/2
+      face(a,c,d,light[i])
+      local ax,ay=unpack(a)
+      local cx,cy=unpack(c)
+      local dx,dy=unpack(d)
       if o.h>12 then
-        local h=min(o.h*0.18,7)*depth
+        local m,n=(dx+cx)/2,(dy+cy)/2
+        local h=min(o.h*0.18,7)*(96/o.z)
         line(m,n,m-1,n+h,2)
         line(m+1,n,m,n+h*0.65,2)
-        line(d[1],d[2],d[1],d[2]+h*0.6,14)
-        line(a[1],a[2],a[1]+1,a[2]-h,shade)
+        line(dx,dy,dx,dy+h*0.6,14)
+        line(ax,ay,ax+1,ay-h,shade)
       end
-      line(d[1],d[2]+1,c[1],c[2]+1,2)
-      line(d[1],d[2],c[1],c[2],11)
-      line(a[1],a[2],b[1],b[2],14)
+      line(dx,dy+1,cx,cy+1,2)
+      line(dx,dy,cx,cy,11)
+      line(ax,ay,b[1],b[2],14)
     end
   end
   for i=1,8 do
@@ -151,7 +147,7 @@ function explore(distance)
   local a,best=heading,-1
   for turn in all({0,0.07,-0.07,0.035,-0.035}) do
     local b=heading+turn
-    local u,v=cos(b),sin(b)
+    local u,v=direction(b)
     local gap=1000
     for isle in all(islands) do
       local x,y=island_offset(isle)
@@ -169,6 +165,12 @@ function explore(distance)
   dest.x=bx+530*cos(a)/sea_scale
   dest.y=by+530*sin(a)/sea_scale
   add(islands,dest)
+end
+
+local function insert_by_depth(order,o)
+  local k=1
+  while order[k] and order[k].z>o.z do k+=1 end
+  add(order,o,k)
 end
 
 local function draw_isle(isle)
@@ -189,16 +191,13 @@ local function draw_isle(isle)
   end
   beach(side,z)
   -- View each island in the frame fixed at discovery.
-  local a=heading-isle.rotation
-  local u,v=cos(a),sin(a)
+  local u,v=direction(heading-isle.rotation)
   local order={}
   for o in all(isle.rocks) do
     o.z=z+o.x*u+o.y*v
     o.side=side+o.y*u-o.x*v
     if o.z>25 and abs(o.side)<o.z*0.67+(o.r or 12)*1.25 then
-      local k=1
-      while order[k] and order[k].z>o.z do k+=1 end
-      add(order,o,k)
+      insert_by_depth(order,o)
     end
   end
   for o in all(order) do
@@ -217,14 +216,12 @@ local function draw_isle(isle)
 end
 
 function draw_land()
-  local u,v=cos(heading),sin(heading)
+  local u,v=direction(heading)
   local order={}
   for isle in all(islands) do
     local i,j=island_offset(isle)
     isle.z,isle.side=44+i*u+j*v,j*u-i*v
-    local k=1
-    while order[k] and order[k].z>isle.z do k+=1 end
-    add(order,isle,k)
+    insert_by_depth(order,isle)
   end
   for isle in all(order) do draw_isle(isle) end
 end

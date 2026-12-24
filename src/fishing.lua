@@ -10,8 +10,7 @@ function fish()
   held=down
   if not rod then
     if not press then return end
-    local a=atan2(-px,-py)
-    u,v=cos(a),sin(a)
+    u,v=direction(atan2(-px,-py))
     if ground(px+u*8,py+v*8)!=3 then return end
     rod,length,reach,caught="back",14,0,false
     steps=0
@@ -58,9 +57,15 @@ local function tackle(a,b,x,y,shake,hooked)
 end
 
 local fx,fy=16,37
+-- Horizontal strokes from boots to hat, relative to the bank.
+local fisherman=number_rows([[0,1,1
+0,1,12
+0,1,12
+-1,2,9
+0,1,10]])
 
 function update_fisherman()
-  if encounter<0 and max(abs(px-fx),abs(py-fy))>24 then return end
+  if encounter<0 and box_distance(px-fx,py-fy)>24 then return end
   encounter+=1
   -- After the first cast, loop back to the bite without repeating the hearts.
   if encounter==180 then next_bite=180+bite_delay() end
@@ -78,10 +83,10 @@ local function draw_fisherman()
   end
 
   -- A blue coat and a broad straw hat.
-  line(fx,fy,fx+1,fy,1)
-  rectfill(fx,fy-2,fx+1,fy-1,12)
-  line(fx-1,fy-3,fx+2,fy-3,9)
-  line(fx,fy-4,fx+1,fy-4,10)
+  for i,row in ipairs(fisherman) do
+    local y=fy+1-i
+    line(fx+row[1],y,fx+row[2],y,row[3])
+  end
   local tip=fy-(hooked and 12 or 9)
   line(fx+1,fy-1,fx+3,tip,4)
   pset(fx+3,tip,9)
