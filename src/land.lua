@@ -165,7 +165,7 @@ function explore(distance)
     if gap>best then a,best=b,gap end
     if best>=160 then break end
   end
-  dest.rotation=dest==home and a-0.25 or 0
+  dest.rotation=a-0.25
   dest.x=bx+530*cos(a)/sea_scale
   dest.y=by+530*sin(a)/sea_scale
   add(islands,dest)
@@ -188,7 +188,7 @@ local function draw_isle(isle)
     end
   end
   beach(side,z)
-  -- View the first island in the frame fixed at discovery.
+  -- View each island in the frame fixed at discovery.
   local a=heading-isle.rotation
   local u,v=cos(a),sin(a)
   local order={}
