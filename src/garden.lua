@@ -1,4 +1,4 @@
-local plots,cooldown={},0
+local plots,cooldown,bloom={},0,0
 for y=-10,10,10 do
   for x=-15,15,10 do
     add(plots,{x=x,y=y,age=600})
@@ -7,23 +7,28 @@ end
 
 function tend()
   cooldown=max(0,cooldown-1)
+  local oldest=0
   for p in all(plots) do
     -- Flowers keep aging while the sailor is away.
-    p.age=min(600,p.age+1)
-    if ashore==flower_isle and p.age==600 and cooldown==0 and btn(5)
+    if p.age<600 then
+      p.age+=1
+      if p.age==600 then bloom=0 end
+    elseif ashore==flower_isle and cooldown==0 and btn(5)
       and max(abs(px-p.x),abs(py-5-p.y))<=5 then
       p.age,p.col,cooldown=0,rnd{7,13,15,8},10
+      bloom=1
     end
+    oldest=max(oldest,p.age)
   end
+  -- Qualify before wilting, then hold both hearts until a plot clears.
+  if oldest<510 then bloom=2 end
 end
 
 function draw_garden()
-  local full=true
   rectfill(-21,-17,21,15,2)
   for p in all(plots) do
     local x,y,t=p.x,p.y,p.age
     rectfill(x-4,y-5,x+4,y+3,4)
-    if t>=510 then full=false end
     if t==600 then
       spr(128,x-3,y-6)
     else
@@ -34,9 +39,17 @@ function draw_garden()
       pal(7,7)
     end
   end
-  if full then
+  if bloom==1 then
+    draw_hearts(0,0,1,13)
+  elseif bloom==2 then
     pal(1,0)
-    spr(148,-16,-46,4,4)
+    spr(148,-29,-46,4,4)
+    -- Keep the sailor’s bubble clear of the fixed one when passing it.
+    local x=px-2
+    if py<15 and py>-41 then
+      x=px<-13 and min(-62,px-29) or max(4,x)
+    end
+    spr(148,x,py-33,4,4,x>=px-2)
     pal(1,1)
   end
 end

@@ -86,7 +86,7 @@ Fish from any bank of the third island’s lake. When a point eight pixels towar
 
 At the island centre, lay out four columns and three rows of brown soil squares with narrow grass seams. Space the hollows ten pixels apart. Show no target outline. Tap X to plant at a hollow about five pixels north of the sailor or hold X while walking to sow every ten frames. Each seed grows into a white, pink, peach or red flower. Use sprite 128 for empty soil, 129–135 for the first 70 frames of growth, 136–138 for swaying flowers and 139–143 for the last three seconds of wilting. Each plot clears after 20 seconds, even if the sailor leaves.
 
-Show one half-heart bubble above the bed as soon as all twelve seeds are in the ground and none has begun to wilt. Hide it as soon as the oldest flower starts wilting at 17 seconds. The bed can be filled again.
+Planting the first seed brings up the sailor’s half-heart. If all twelve seeds are in before any flower starts wilting at 17 seconds, show a second half-heart with its tail pointing to the middle of the bed’s top edge. Keep the bubbles through the three-second wilt. Clear them when the first flower is completely gone at 20 seconds. The bed can be filled again.
 
 ### PICO-8 data storage
 
