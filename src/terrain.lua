@@ -125,6 +125,10 @@ function walkable(x,y)
   return k!=0 and k!=3 and k!=14
 end
 
+-- Three variants per ground colour, indexed by colour then a%3.
+-- Zero leaves the ground bare. Water glints still animate separately.
+local details=split("0,0,0,0,0,0,215,216,216,0,0,0,212,213,214,0,0,0,0,0,0,0,0,0,0,0,0,211,211,211,217,0,0,209,210,210,0,0,0,0,0,0,208,208,208")
+
 function draw_terrain(cx,cy)
   for x=max(-304,cx-64),min(304,cx+63) do
     local c=coast[x]
@@ -143,37 +147,11 @@ function draw_terrain(cx,cy)
       if k==0 or k==3 or k==12 then
         local w=sin(a/43+tick/96)
         if w>0.8 then line(x,y,x+w*3,y,k==3 and 12 or 7) end
-      elseif k==14 then
-        line(x,y,x,y-3,4)
-        for h=0,2 do
-          local b=y-6+h*2
-          line(x-h,b,x+h,b,1)
-          line(x-h,b-1,x+h,b-1,1)
-          line(x-h,b-1,x,b-1,2)
-        end
-        pset(x,y-7,11)
-      elseif k==11 then
-        line(x,y,x-1,y-2,2)
-        local petal=a%3==0 and 7 or 13
-        line(x-2,y-2,x,y-2,petal)
-        pset(x-1,y-3,petal)
-        pset(x+2,y,10)
-      elseif k==9 then
-        line(x,y,x+1,y-3,10)
-        pset(x-1,y-2,15)
-        pset(x+2,y,4)
-      elseif k==4 then
-        line(x,y,x+a%3,y,5)
-        pset(x+2,y-2,9)
-      elseif k==2 then
-        if a%3==0 then
-          line(x-1,y-1,x,y,11)
-          pset(x+1,y-1,11)
-        else
-          pset(x,y,11)
-        end
-      elseif k==10 and a%3==0 then
-        pset(x,y,9)
+      else
+        -- Keep the original line clipping at the edge of the screen.
+        if k==11 then line(x,y,x-1,y-2,2) end
+        local tile=details[k*3+a%3+1]
+        if tile!=0 then spr(tile,x-3,y-7) end
       end
     end
   end
