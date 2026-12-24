@@ -207,7 +207,7 @@ local function draw_isle(isle)
   for o in all(order) do
     if o.hut then
       local s=96/o.z
-      sspr(80,88,16,16,64+(o.side-8)*s,44+9*s,16*s,16*s)
+      sspr(80,81,32,23,64+(o.side-11)*s,44+9*s,22*s,16*s)
     elseif o.tree then
       local s=96/o.z
       local h=18*s*o.tree

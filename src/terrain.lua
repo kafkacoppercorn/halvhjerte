@@ -171,8 +171,17 @@ end
 
 local hut_x,hut_y=356,-165
 
+-- Temporary shore copy for design playtests. Only one can be in view.
+local function hut_position()
+  if py>150 then return 24,coast[0].s-34 end
+  return hut_x,hut_y
+end
+
 function walkable(x,y)
-  if ashore==final_isle and abs(x-hut_x)<7 and abs(y-hut_y)<5 then return false end
+  if ashore==final_isle then
+    local hx,hy=hut_position()
+    if abs(x-hx)<12 and abs(y-hy)<5 then return false end
+  end
   if ashore==lake_isle and abs(x-fx)<3 and abs(y-fy)<3 then return false end
   local k=ground(x,y)
   return k!=0 and k!=3 and k!=14
