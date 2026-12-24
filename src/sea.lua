@@ -1,36 +1,5 @@
 function init_sea()
-  -- a loose net of broken wave crests, tiled at both edges
-  cls(3)
-  for i=1,24 do
-    local x,y=(i%6+rnd(0.7))*21,flr((i-1)/6)*16+rnd(12)
-    local w,h=6+rnd(11),4+rnd(7)
-    local phase=rnd()
-    for j=0,34 do
-      local a=phase+j/48
-      local dx=x+cos(a)*w
-      local dy=y+sin(a)*h+sin(a*3+phase)
-      local c=5+i%3
-      pset(dx%128,dy%64,12)
-      pset((dx+1)%128,dy%64,12)
-      if j>6 and j<24 then
-        pset(dx%128,(dy+1)%64,12)
-        if j>10 and j<20 then
-          pset(dx%128,dy%64,c)
-        end
-      end
-    end
-  end
-  for i=1,46 do
-    local x,y=rnd(128),rnd(64)
-    line(x,y,x+rnd(4),y,12)
-    pset(x-1,y,5+i%3)
-  end
-  memcpy(0,0x6000,4096)
-  for y=0,7 do
-    for x=0,15 do
-      mset(x,y,max(1,x+y*16))
-    end
-  end
+  -- Wrap the saved ocean tiles in both directions.
   poke(0x5f38,16,8)
   clouds={}
   for i=1,10 do

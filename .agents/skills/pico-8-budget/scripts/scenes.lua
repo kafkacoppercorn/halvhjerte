@@ -1,7 +1,5 @@
 -- Halvhjerte: a moving boat with a full wake, then walking ashore.
--- The ocean reserves sprites 0..127 and the top-left 16x8 map.
 -- omit src/fishing.lua
-printh("budget reserve 128 16 8")
 printh("budget expect sailing approach walking horizon meadow following markers")
 
 function budget_scenes()
