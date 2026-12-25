@@ -33,8 +33,8 @@ function walk()
   fade_trail()
   if landing_input!=0 and (btn()&15)==landing_input then return end
   landing_input=0
-  if ashore==lake_isle and fish() then return end
   local dx,dy=axis(0),axis(2)
+  if ashore==lake_isle and fish(dx,dy) then return end
   local moving=dx!=0 or dy!=0
   if moving then foot_heading=atan2(dx,dy) end
   if fetch=="held" and (btn(5) or charge>0) then

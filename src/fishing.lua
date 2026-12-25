@@ -4,13 +4,24 @@ local function bite_delay()
   return 450+flr(rnd(451))
 end
 
-function fish()
+-- Keep the last valid bearing when the stick points inland.
+local function aim(a,b)
+  local d=8
+  while d<=38 and ground(px+a*d,py+b*d)==3 do d+=1 end
+  if d>14 then
+    u,v,limit=a,b,d-1
+    return true
+  end
+end
+
+function fish(dx,dy)
   local down=btn(5)
   local press=down and not held
   held=down
   if not rod then
     if not press then return end
     -- Average the directions to nearby water, then favour straight casts.
+    u=nil
     local nx,ny,best=0,0,-20
     for i=0,15 do
       local a,b=direction(i/16)
@@ -22,21 +33,22 @@ function fish()
     for i=0,7 do
       local a,b=direction(i/8)
       local score=a*nx+b*ny-i%2*0.4
-      if score>best then
-        for d=8,38 do
-          if ground(px+a*d,py+b*d)!=3 then break end
-          if d>=14 then u,v,best,limit=a,b,score,d end
-        end
-      end
+      if score>best and aim(a,b) then best=score end
     end
-    if best==-20 then return end
+    if not u then return end
     rod,length,reach,caught="back",14,0,false
     steps=0
-  elseif rod=="back" then
-    if down then
-      length=min(limit,length+0.8)
-    else
+  end
+  if rod=="back" then
+    if dx!=0 or dy!=0 then
+      local a,b=direction(atan2(dx,dy))
+      if a!=u or b!=v then aim(a,b) end
+    end
+    if not down then
+      length=min(limit,length)
       rod="cast"
+    elseif not press then
+      length=min(38,length+0.8)
     end
   elseif rod=="cast" then
     reach=min(length,reach+3)
