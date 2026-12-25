@@ -20,10 +20,11 @@ end
 
 function _update()
   tick=(tick+1)%768
-  if intro<515 then
+  if intro<1162 then
     intro+=1
     local n=thunder[intro]
     if n then
+      if n<6 then flash,bolt=intro,bolt+4 end
       sfx(n)
       sfx(n+1)
     end
@@ -46,7 +47,7 @@ function _update()
 end
 
 function _draw()
-  if intro<515 then
+  if intro<1162 then
     storm(intro)
   elseif ashore then
     if scene then clearing() else draw_shore() end
