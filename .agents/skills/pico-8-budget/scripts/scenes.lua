@@ -51,6 +51,7 @@ function budget_scenes()
   home.visited=true
   arrive(1500/sea_scale,1500,ghost_isle)
   arrive(ghost_isle.y+2000/sea_scale,2000,lake_isle)
+  key=6 -- Release X after sailing before pressing it to fish.
   if ashore==lake_isle then budget_sample("lake") end
   px,py=0,38
   key=5
