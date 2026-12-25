@@ -98,9 +98,11 @@ Planting the first seed brings up the sailor’s half-heart. If all twelve seeds
 
 ### Fifth island — The clearing
 
-When the boy reaches column 304 in the western passage within 35 pixels of row −175, stop walking. Leave him on his approach row and ease the view right by 24 pixels over about 1.4 seconds, centring it at (328,−174). A tiny girl with brown hair and a white dress steps out of the doorway, crosses the porch and walks around the left wall to face him at x=338 on the same row. The only sound remains the dog on the first island.
+When the boy reaches column 304 in the western passage within 35 pixels of row −175, stop walking. Leave him on his approach row and ease the view right by 24 pixels over about 1.4 seconds, centring it at (328,−174). A tiny girl with brown hair and a white dress steps out of the doorway, crosses the porch and walks around the left wall to face him at x=338 on the same row. The clearing stays silent.
 
-About 4.5 seconds after the boy stops, show both bubbles. The girl's half has a socket that fits his tab. Wait for neutral horizontal input, then let Right bring him closer and Left back him away between x=304 and 334, one pixel every two frames. Ignore Up and Down. His bubble moves with him. At x=334 take over again. Replace the touching bubbles with a single 56-pixel-wide one. Slide the halves together for about a second and hold the complete heart for another second. The girl leads the boy around the wall, up the steps and through the door. Hold on the empty clearing.
+About 4.5 seconds after the boy stops, show both bubbles. The girl's half has a socket that fits his tab. Wait for neutral horizontal input, then let Right bring him closer and Left back him away between x=304 and 334, one pixel every two frames. Ignore Up and Down. His bubble moves with him. At x=334 take over again. Replace the touching bubbles with a single 56-pixel-wide one. Slide the halves together for about a second and hold the complete heart for another second. The girl leads the boy around the wall, up the steps and through the door. Hold on the empty clearing for about 0.6 seconds. Fade to black over 6.4 seconds using the fifteen heart masks in reverse. Hold black for another 0.6 seconds, then leave the title and credit on screen.
+
+Set *Halvhjerte* in white [Jacquarda Bastarda 9](https://fonts.google.com/specimen/Jacquarda+Bastarda+9) by Sarah Cadigan-Fried. Render the regular face at 13 pixels and trim the empty left column. Store the resulting 64×13 lettering as two rows of eight inline PICO-8 glyphs at (32,48) and (32,56), padding the bottom with three blank rows. Centre Kafka Coppercorn below at (32,72) in light grey PICO-8 capitals.
 
 ### PICO-8 data storage
 

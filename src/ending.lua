@@ -11,12 +11,19 @@ function meet()
     if d==0 then ready=true end
     if ready then scene=max(50,scene+d/2) end
   else
-    scene=min(127,scene+0.3125)
+    scene=min(199,scene+0.3125)
   end
 end
 
 function clearing()
-  local t=flr(scene)
+  if scene>=193 then
+    cls()
+    if scene>=199 then
+      print("\^j8c\f7\^:604e3101e618080b\^:00000000b0494949\^:0008040444a48484\^:008040404bc44444\^:00400000a5524242\^:0000000018a43c04\^:00000080cd928282\^:000001006390f010\^j8e\^:0986402060000000\^:6994000000000000\^:844a000000000000\^:44a3000080000000\^:4242425120000000\^:241a000000000000\^:8a05000000000000\^:9269000000000000\^j8i\f6kafka coppercorn")
+    end
+    return
+  end
+  local t=min(127,flr(scene))
   local pan=min(1,scene/16)
   draw_terrain(flr(304+24*pan),flr(py-(174+py)*pan))
   draw_hut()
@@ -37,4 +44,9 @@ function clearing()
   end
   pal(1,1)
   camera()
+  if scene>=133 then
+    fillp(masks[15-(scene-133)\4]+0.5)
+    rectfill(0,0,127,127,0)
+    fillp()
+  end
 end

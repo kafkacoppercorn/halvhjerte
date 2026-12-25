@@ -93,7 +93,7 @@ end
 -- next probe
 -- omit src/fetch.lua
 -- omit src/fishing.lua
-printh("budget expect lightning mist clearing greeting reunion cabin")
+printh("budget expect lightning mist clearing greeting reunion cabin fade title")
 function budget_scenes()
   intro=23
   budget_sample("lightning")
@@ -115,4 +115,8 @@ function budget_scenes()
   budget_sample("reunion")
   scene=120
   budget_sample("cabin")
+  scene=161
+  budget_sample("fade")
+  scene=199
+  budget_sample("title")
 end
