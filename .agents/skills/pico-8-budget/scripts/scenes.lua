@@ -1,9 +1,10 @@
--- omit src/preview.lua
+-- omit src/storm.lua
 -- Halvhjerte: a moving boat with a full wake, then walking ashore.
 -- omit src/fishing.lua
 printh("budget expect sailing approach walking horizon meadow following markers")
 
 function budget_scenes()
+  intro=515
   local original=btn
   local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
@@ -35,11 +36,12 @@ function budget_scenes()
 end
 
 -- next probe
--- omit src/preview.lua
+-- omit src/storm.lua
 -- omit src/fetch.lua
 printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut hut_approach open_sea")
 
 function budget_scenes()
+  intro=515
   local original=btn
   local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
@@ -89,11 +91,15 @@ function budget_scenes()
 end
 
 -- next probe
--- omit src/preview.lua
 -- omit src/fetch.lua
 -- omit src/fishing.lua
-printh("budget expect clearing greeting reunion cabin")
+printh("budget expect lightning mist clearing greeting reunion cabin")
 function budget_scenes()
+  intro=23
+  budget_sample("lightning")
+  intro=402
+  budget_sample("mist")
+  intro=515
   for i=1,5 do
     by-=trips[i]/64
     explore(trips[i])

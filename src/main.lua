@@ -9,7 +9,7 @@ function _init()
     return true
   end)
   pal(sea_palette,1)
-  tick=0
+  tick,intro=0,0
   init_sea()
   init_boat()
   init_land()
@@ -20,6 +20,15 @@ end
 
 function _update()
   tick=(tick+1)%768
+  if intro<515 then
+    intro+=1
+    local n=thunder[intro]
+    if n then
+      sfx(n)
+      sfx(n+1)
+    end
+    return
+  end
   if ashore then
     if ashore==final_isle and flr(px)==304 and abs(py+175)<36 then
       meet()
@@ -37,7 +46,9 @@ function _update()
 end
 
 function _draw()
-  if ashore then
+  if intro<515 then
+    storm(intro)
+  elseif ashore then
     if scene then clearing() else draw_shore() end
   else
     draw_sea()

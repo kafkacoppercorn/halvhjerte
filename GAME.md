@@ -10,9 +10,15 @@ Once in a while he goes ashore hoping to find a kindred spirit, a brother, a sis
 
 The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
 
+### After the storm
+
+A storm has carried the boy far from home. Open on black. At frames 24 and 55 flash two different forked bolts across a briefly lit sky. Each has a blue edge and fades over ten frames. Pair each strike with a sharp noise crack over a low rolling tail. Two quieter, distant rolls follow in the dark at frames 96 and 156. Play two effects per cue using SFX 2–9.
+
+At frame 165 begin a slow dithered fade from black through dark blue, lavender and light grey to white. Hold the white briefly. From frame 305 lift the white fog in a broad, undulating band, using the heart fades’ fifteen transparency patterns in two-pixel columns. Reveal the rocking boat first, then the open horizon and compass. Animate the sea throughout the reveal. Hold the boat still and suspend island discovery until the fog clears at frame 515, about 17 seconds from the start.
+
 ### Boat and sailor
 
-This playtest starts the boy nine pixels left and two pixels below the fisherman on the third island. The normal game opens close behind a small wooden sailboat. A young man sits just right of centre, always seen from behind. His 24-pixel seated figure has tousled dark hair, a shaded red shirt with rolled cuffs and dark trousers. His left hand moves the tiller and his right braces against the rail. Offset the hand-drawn rows progressively from seat to shoulders and head so he leans into turns as the boat rolls. Keep the simpler overhead figure ashore. A curved white mainsail opens to port, a smaller jib to starboard, and a red pennant flutters to screen left on both the sailing and moored boat. Draw the hull from 23 cross sections, with a white stripe, gold rails, a coil of rope and a dark broken reflection. Draw the sails in horizontal strips with shaded folds and curved seams. They fill with speed. The hull bobs every 64 frames and heels with the rudder and a gentler 96-frame roll. The only sound is the dog barking ashore.
+The camera sits close behind a small wooden sailboat. A young man sits just right of centre, always seen from behind. His 24-pixel seated figure has tousled dark hair, a shaded red shirt with rolled cuffs and dark trousers. His left hand moves the tiller and his right braces against the rail. Offset the hand-drawn rows progressively from seat to shoulders and head so he leans into turns as the boat rolls. Keep the simpler overhead figure ashore. A curved white mainsail opens to port, a smaller jib to starboard, and a red pennant flutters to screen left on both the sailing and moored boat. Draw the hull from 23 cross sections, with a white stripe, gold rails, a coil of rope and a dark broken reflection. Draw the sails in horizontal strips with shaded folds and curved seams. They fill with speed. The hull bobs every 64 frames and heels with the rudder and a gentler 96-frame roll. After the storm the only sound is the dog barking ashore.
 
 ### Sailing controls, steering and debug mode
 
