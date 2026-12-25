@@ -10,17 +10,26 @@ function fish()
   held=down
   if not rod then
     if not press then return end
-    -- Pick the longest open cast from an irregular bank.
-    limit=0
+    -- Average the directions to nearby water, then favour straight casts.
+    local nx,ny,best=0,0,-20
+    for i=0,15 do
+      local a,b=direction(i/16)
+      if ground(px+a*8,py+b*8)==3 then
+        nx+=a
+        ny+=b
+      end
+    end
     for i=0,7 do
       local a,b=direction(i/8)
-      for d=8,38 do
-        if ground(px+a*d,py+b*d)!=3 then break end
-        if d>limit then u,v,limit=a,b,d end
+      local score=a*nx+b*ny-i%2*0.4
+      if score>best then
+        for d=8,38 do
+          if ground(px+a*d,py+b*d)!=3 then break end
+          if d>=14 then u,v,best,limit=a,b,score,d end
+        end
       end
-      if limit==38 then break end
     end
-    if limit<14 then return end
+    if best==-20 then return end
     rod,length,reach,caught="back",14,0,false
     steps=0
   elseif rod=="back" then
@@ -54,7 +63,7 @@ local catch=sketch([[2,7,-2,-1,2,1
 1,9,-3,-1,-3,1
 1,1,1,0,1,0]])
 
-local function tackle(a,b,x,y,shake,hooked)
+local function tackle(a,b,x,y,shake,hooked,bend)
   if hooked then
     y-=sin(tick/8)
     catch(x,y)
@@ -63,6 +72,13 @@ local function tackle(a,b,x,y,shake,hooked)
     y+=sin(tick/3)*abs(shake)
     circfill(x,y,1,8)
     pset(x,y+1,7)
+  end
+  if bend then
+    local mx,my=(a+x)/2,(b+y-1)/2
+    mx+=flr((b+1-y)*0.04+0.5)
+    my+=flr((x-a)*0.04+0.5)
+    line(a,b,mx,my,7)
+    a,b=mx,my
   end
   line(a,b,x,y-1,7)
 end
@@ -112,7 +128,7 @@ function draw_fishing()
   if not rod then return end
   local back=rod=="back"
   local r=back and -length/5 or 7
-  local a,b=px+u*r-v*3,py+v*r+u*3-2
+  local a,b=px+u*r,py+v*r-1
   line(px,py-1,a,b,4)
   pset(a,b,9)
   if back then return end
@@ -122,5 +138,5 @@ function draw_fishing()
   local x,y=px+u*d,py+v*d
   if rod=="cast" then y-=sin(-d/length/2)*7 end
   if caught then y-=max(0,8-d) end
-  tackle(a,b,x,y,shake,caught)
+  tackle(a,b,x,y,shake,caught,true)
 end

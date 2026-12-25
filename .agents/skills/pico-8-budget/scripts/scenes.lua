@@ -1,3 +1,4 @@
+-- omit src/preview.lua
 -- Halvhjerte: a moving boat with a full wake, then walking ashore.
 -- omit src/fishing.lua
 printh("budget expect sailing approach walking horizon meadow following markers")
@@ -34,6 +35,7 @@ function budget_scenes()
 end
 
 -- next probe
+-- omit src/preview.lua
 -- omit src/fetch.lua
 printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut hut_approach open_sea")
 
@@ -87,6 +89,7 @@ function budget_scenes()
 end
 
 -- next probe
+-- omit src/preview.lua
 -- omit src/fetch.lua
 -- omit src/fishing.lua
 printh("budget expect clearing greeting reunion cabin")
