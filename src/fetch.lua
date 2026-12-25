@@ -1,4 +1,4 @@
-local bankx,banky,drifting,rebounded,detour,hitx,hity
+local bankx,banky,drifting,detour,hitx,hity
 
 function meet_dog()
   drifting,detour,hearts=false
@@ -8,7 +8,7 @@ function meet_dog()
   fetch="waiting"
 end
 
--- Follow the edge of a grove or the beach until a closer route opens.
+-- Follow the beach until a closer route opens.
 function chase(x,y,stop)
   local dx,dy=x-dogx,y-dogy
   local d=box_distance(dx,dy)
@@ -18,11 +18,14 @@ function chase(x,y,stop)
     sfx(0)
     sfx(1)
   end
-  if d<=stop then detour=nil return true end
-  local k=1.6/d
+  -- Cross the tree line before picking up or setting down the ball.
+  if d<=stop and (ground(dogx,dogy)==14)==(ground(x,y)==14) then
+    detour=nil
+    return true
+  end
+  local k=min(1,1.6/d)
   local function step(u,v)
-    local g=ground(dogx+u,dogy+v)
-    if g==0 or g==14 then return end
+    if ground(dogx+u,dogy+v)==0 then return end
     if abs(u)>0.5 then facing=sgn(u) end
     stir(dogx,dogy)
     dogx+=u
@@ -33,8 +36,7 @@ function chase(x,y,stop)
   -- Compare against the same starting point even when the target moves.
   if detour and d>=box_distance(x-hitx,y-hity) then
     for i=1,d,2 do
-      local g=ground(dogx+dx/d*i,dogy+dy/d*i)
-      if g==0 or g==14 then break end
+      if ground(dogx+dx/d*i,dogy+dy/d*i)==0 then break end
       if i+2>d then detour=nil end
     end
   else
@@ -88,23 +90,11 @@ function play_fetch()
   else
     if flight>0 then
       flight-=1
-      -- Sample the throw along the ground, even at the top of its arc.
+      -- Keep the last point ashore for the surf. Pines don't stop a throw.
       for i=1,4 do
-        local x,y=ballx+vx/4,bally+vy/4
-        local g=ground(x,y)
-        if g==14 then
-          if rebounded then
-            flight=0
-          else
-            rebounded=true
-            vx,vy=-vx/2,-vy/2
-            flight=max(6,flight)
-            duration,release_h=flight,height
-          end
-          break
-        end
-        ballx,bally=x,y
-        if g!=0 then bankx,banky=x,y end
+        ballx+=vx/4
+        bally+=vy/4
+        if ground(ballx,bally)!=0 then bankx,banky=ballx,bally end
       end
       local f=flight/duration
       height=f*(release_h+(1-f)*duration*3)
@@ -130,7 +120,6 @@ function play_fetch()
       charge=min(36,charge+1)
     elseif charge>0 then
       bankx,banky=ballx,bally
-      rebounded=false
       release_h=2+charge/9
       height=release_h
       duration=6+charge\2
@@ -144,16 +133,20 @@ end
 
 function draw_fetch()
   local x,y,s=flr(dogx),flr(dogy),facing
-  local wag=tick%8\4
-  local stride=running and 1-wag or 0
   local k=ground(x,y)
-  -- Two tail positions and a raised stride, on land and in water.
-  local frame=(k==0 or k==3 or k==12) and 227 or 224
-  spr(frame+wag+2*stride+(s<0 and 6 or 0),x-3,y-6)
-  y-=stride
-  pset(x+3*s,y-3,0)
+  if k!=14 then
+    local wag=tick%8\4
+    local stride=running and 1-wag or 0
+    -- Two tail positions and a raised stride, on land and in water.
+    local frame=(k==0 or k==3 or k==12) and 227 or 224
+    spr(frame+wag+2*stride+(s<0 and 6 or 0),x-3,y-6)
+    y-=stride
+    pset(x+3*s,y-3,0)
+    if hearts then draw_hearts(x,y,hearts,13) end
+  end
   local a,b=ballx,bally
   if fetch=="waiting" or fetch=="return" then
+    if k==14 then return end
     a,b=x+3*s-(s<0 and 1 or 0),y-1
   elseif fetch=="held" then
     b-=2+charge/9
@@ -162,9 +155,9 @@ function draw_fetch()
     line(a-3,b+1,a+3,b+1,7)
     b+=sin(tick/48)
   elseif fetch=="chase" then
+    if ground(a,b)==14 then return end
     line(a-1,b,a+1,b,1)
     b-=height
   end
   spr(147,a-1,b-1)
-  if hearts then draw_hearts(x,y,hearts,13) end
 end

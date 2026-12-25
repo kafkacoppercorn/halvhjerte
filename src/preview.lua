@@ -1,13 +1,9 @@
--- Temporary start west of the clearing.
+-- Temporary fetch playtest just north of the eastern pines.
 local start=_init
 function _init()
   start()
-  for i=1,5 do
-    by-=trips[i]/64
-    explore(trips[i])
-    route[i].visited=true
-  end
-  by=final_isle.y+0.7
-  check_landing(final_isle)
-  px,py=276,-175
+  explore(100)
+  by=home.y+0.7
+  check_landing(home)
+  px,py,dogx,dogy=216,-83,234,-83
 end

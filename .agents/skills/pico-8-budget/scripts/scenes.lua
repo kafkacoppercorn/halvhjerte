@@ -89,11 +89,19 @@ function budget_scenes()
 end
 
 -- next probe
+-- omit src/preview.lua
 -- omit src/fetch.lua
 -- omit src/fishing.lua
 printh("budget expect clearing greeting reunion cabin")
 function budget_scenes()
-  px=304
+  for i=1,5 do
+    by-=trips[i]/64
+    explore(trips[i])
+    route[i].visited=true
+  end
+  by=final_isle.y+0.7
+  check_landing(final_isle)
+  px,py=304,-175
   budget_sample("clearing")
   scene=50
   budget_sample("greeting")
