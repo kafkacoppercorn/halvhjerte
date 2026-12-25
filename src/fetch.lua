@@ -95,11 +95,12 @@ function draw_fetch()
   local k=ground(x,y)
   if k!=14 then
     local wag=tick%8\4
-    local stride=running and 1-wag or 0
-    -- Two tail positions and a raised stride, on land and in water.
-    local frame=(k==0 or k==3 or k==12) and 227 or 224
+    -- Wade in the river. In deep water only the tail moves.
+    local swim=k==0 or k==3
+    local stride=not swim and running and 1-wag or 0
+    local frame=swim and 227 or 224
     spr(frame+wag+2*stride+(s<0 and 6 or 0),x-3,y-6)
-    y-=stride
+    y+=swim and 1 or -stride
     pset(x+3*s,y-3,0)
     if hearts then draw_hearts(x,y,hearts,13) end
   end
