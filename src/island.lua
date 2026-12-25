@@ -40,13 +40,6 @@ function walk()
     steps=0
     return
   end
-  if ashore==final_isle and dy<0 then
-    local hx,hy=hut_position()
-    if abs(px-hx-2)<4 and py>=hy+5 and py<hy+9 then
-      enter_hut()
-      return
-    end
-  end
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
@@ -69,8 +62,8 @@ function foot_x()
   return flr(px)+(steps<6 and 0 or 1)
 end
 
-local function draw_hut(x,y)
-  sspr(80,81,32,23,x-16,y-14)
+local function draw_hut()
+  sspr(80,81,32,23,hut_x-16,hut_y-14)
 end
 
 function draw_shore()
@@ -78,10 +71,8 @@ function draw_shore()
   local cx,cy=flr(px),flr(py)
   camera(cx-64,cy-64)
   draw_terrain(cx,cy)
-  local hx,hy
-  if ashore==final_isle then
-    hx,hy=hut_position()
-  else
+  local hut=ashore==final_isle
+  if not hut then
     for i=4,130,4 do
       local x,y=i*113%561-280,i*61%421-210
       if abs(x-cx)<69 and abs(y-cy)<70 and ground(x,y)==2 then
@@ -100,12 +91,12 @@ function draw_shore()
   for p in all(trail) do pset(p[1],p[2],p[6]) end
   if ashore==ghost_isle then draw_ghost() end
   -- The roof hides the sailor when he passes behind the hut.
-  if hx and cy>=hy then draw_hut(hx,hy) end
+  if hut and cy>=hut_y then draw_hut() end
   pset(cx,cy-3,1)
   line(cx,cy-2,cx,cy-1,8)
   pset(cx+1,cy-1,8)
   pset(foot_x(),cy,1)
-  if hx and cy<hy then draw_hut(hx,hy) end
+  if hut and cy<hut_y then draw_hut() end
   if ashore==home then draw_fetch() end
   if ashore==lake_isle then draw_fishing() end
   camera()
