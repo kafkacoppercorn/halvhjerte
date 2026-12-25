@@ -1,5 +1,4 @@
 -- Halvhjerte: a moving boat with a full wake, then walking ashore.
--- omit src/preview.lua
 -- omit src/fishing.lua
 printh("budget expect sailing approach walking horizon meadow following markers")
 
@@ -23,7 +22,7 @@ function budget_scenes()
   by=ghost_isle.y-47/sea_scale
   _update()
   if ashore==ghost_isle then budget_sample("meadow") end
-  px,py=0,0
+  px,py=gx+18,gy
   landing_input=0
   _update()
   if following then budget_sample("following") end
@@ -35,7 +34,6 @@ function budget_scenes()
 end
 
 -- next probe
--- omit src/preview.lua
 -- omit src/fetch.lua
 printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut hut_approach open_sea")
 
@@ -55,7 +53,7 @@ function budget_scenes()
   arrive(ghost_isle.y+2000/sea_scale,2000,lake_isle)
   key=6 -- Release X after sailing before pressing it to fish.
   if ashore==lake_isle then budget_sample("lake") end
-  px,py=0,38
+  px,py=fx-9,fy-13
   key=5
   _update()
   key=6
@@ -89,7 +87,6 @@ function budget_scenes()
 end
 
 -- next probe
--- omit src/preview.lua
 -- omit src/fetch.lua
 -- omit src/fishing.lua
 printh("budget expect clearing greeting reunion cabin")

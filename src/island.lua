@@ -17,7 +17,7 @@ function check_landing(isle)
       fetch=nil
       if isle==lake_isle then encounter,next_bite=-1 end
       if isle==ghost_isle then
-        gx,gy,following,ghost_gap=18,-12,false,10
+        gx,gy,following,ghost_gap=-222,-246,false,10
         ghost_hearts=2
       end
     end
@@ -66,7 +66,7 @@ function draw_shore()
   local hut=ashore==final_isle
   if not hut then
     for i=4,130,4 do
-      local x,y=i*113%561-280,i*61%421-210
+      local x,y=i*226%1122-560,i*122%842-420
       if abs(x-cx)<69 and abs(y-cy)<70 and ground(x,y)==2 then
         spr(218,x-3,y-5)
       end

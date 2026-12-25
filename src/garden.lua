@@ -1,8 +1,9 @@
+local bed_x,bed_y=460,-103
 local plots,cooldown,bloom={},0
 local fading,solo
 for y=-10,10,10 do
   for x=-15,15,10 do
-    add(plots,{x=x,y=y,age=690})
+    add(plots,{x=x+bed_x,y=y+bed_y,age=690})
   end
 end
 
@@ -30,7 +31,7 @@ function tend()
 end
 
 function draw_garden()
-  rectfill(-21,-17,21,15,2)
+  rectfill(bed_x-21,bed_y-17,bed_x+21,bed_y+15,2)
   for p in all(plots) do
     local x,y,t=p.x,p.y,p.age
     rectfill(x-4,y-5,x+4,y+3,4)
@@ -47,16 +48,17 @@ function draw_garden()
   local stage=fading or bloom
   if not stage then return end
   if stage==1 or (fading and solo) then
-    draw_hearts(0,0,stage,13,true)
+    draw_hearts(bed_x,bed_y,stage,13,true)
   else
     heart_ink(stage)
-    spr(148,-29,-46,4,4)
+    spr(148,bed_x-29,bed_y-46,4,4)
     -- Keep the sailor’s bubble clear of the fixed one when passing it.
-    local x=px-2
-    if py<15 and py>-41 then
-      x=px<-13 and min(-62,px-29) or max(4,x)
+    local dx,dy=px-bed_x,py-bed_y
+    local x=dx-2
+    if dy<15 and dy>-41 then
+      x=dx<-13 and min(-62,dx-29) or max(4,x)
     end
-    spr(148,x,py-33,4,4,x>=px-2)
+    spr(148,bed_x+x,py-33,4,4,x>=dx-2)
     fillp()
     pal(1,1)
   end

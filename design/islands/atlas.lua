@@ -21,7 +21,11 @@ local function coast_shape(isle,index)
     local c={n=n,s=s}
     coast[x],coast[x+1]=c,c
     local function span(a,b,k)
-      if a<=b then add(c,{flr(a),flr(b),k}) end
+      if a<=b then
+        add(c,flr(a))
+        add(c,flr(b))
+        add(c,k)
+      end
     end
     span(n,s,10)
     local g=n+26+sin(x/184)*11+cos(x/77)*4

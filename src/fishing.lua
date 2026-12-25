@@ -1,4 +1,4 @@
-local rod,u,v,length,reach,bite,caught,held
+local rod,u,v,limit,length,reach,bite,caught,held
 
 local function bite_delay()
   return 450+flr(rnd(451))
@@ -10,13 +10,22 @@ function fish()
   held=down
   if not rod then
     if not press then return end
-    u,v=direction(atan2(-px,-py))
-    if ground(px+u*8,py+v*8)!=3 then return end
+    -- Pick the longest open cast from an irregular bank.
+    limit=0
+    for i=0,7 do
+      local a,b=direction(i/8)
+      for d=8,38 do
+        if ground(px+a*d,py+b*d)!=3 then break end
+        if d>limit then u,v,limit=a,b,d end
+      end
+      if limit==38 then break end
+    end
+    if limit<14 then return end
     rod,length,reach,caught="back",14,0,false
     steps=0
   elseif rod=="back" then
     if down then
-      length=min(38,length+0.8)
+      length=min(limit,length+0.8)
     else
       rod="cast"
     end
@@ -58,7 +67,7 @@ local function tackle(a,b,x,y,shake,hooked)
   line(a,b,x,y-1,7)
 end
 
-local fx,fy=16,37
+local fx,fy=194,-46
 local fisherman=sketch([[1,1,0,0,1,0
 1,12,0,-1,1,-1
 1,12,0,-2,1,-2

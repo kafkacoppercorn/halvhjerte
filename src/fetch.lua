@@ -1,6 +1,6 @@
 function meet_dog()
   hearts=nil
-  dogx,dogy=200,coast[200].n+11
+  dogx,dogy=288,-254
   facing,running,barked=-1,false,false
   flight,height,charge=0,0,0
   fetch="waiting"
