@@ -62,7 +62,7 @@ function foot_x()
   return flr(px)+(steps<6 and 0 or 1)
 end
 
-local function draw_hut()
+function draw_hut()
   sspr(80,81,32,23,hut_x-16,hut_y-14)
 end
 

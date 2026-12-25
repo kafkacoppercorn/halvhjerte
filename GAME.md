@@ -12,7 +12,7 @@ The long crossings and activities with no finish line explore loneliness, impati
 
 ### Boat and sailor
 
-The game opens close behind a small wooden sailboat. A young man sits just right of centre, always seen from behind. His 24-pixel seated figure has tousled dark hair, a shaded red shirt with rolled cuffs and dark trousers. His left hand moves the tiller and his right braces against the rail. Offset the hand-drawn rows progressively from seat to shoulders and head so he leans into turns as the boat rolls. Keep the simpler overhead figure ashore. A curved white mainsail opens to port, a smaller jib to starboard, and a red pennant flutters to screen left on both the sailing and moored boat. Draw the hull from 23 cross sections, with a white stripe, gold rails, a coil of rope and a dark broken reflection. Draw the sails in horizontal strips with shaded folds and curved seams. They fill with speed. The hull bobs every 64 frames and heels with the rudder and a gentler 96-frame roll. The only sound is the dog barking ashore.
+For this playtest the boy starts on the fifth island at (276,−175), 28 pixels west of the clearing trigger. The temporary startup in `src/preview.lua` places all five islands and marks them visited. Without that include the game opens close behind a small wooden sailboat. A young man sits just right of centre, always seen from behind. His 24-pixel seated figure has tousled dark hair, a shaded red shirt with rolled cuffs and dark trousers. His left hand moves the tiller and his right braces against the rail. Offset the hand-drawn rows progressively from seat to shoulders and head so he leans into turns as the boat rolls. Keep the simpler overhead figure ashore. A curved white mainsail opens to port, a smaller jib to starboard, and a red pennant flutters to screen left on both the sailing and moored boat. Draw the hull from 23 cross sections, with a white stripe, gold rails, a coil of rope and a dark broken reflection. Draw the sails in horizontal strips with shaded folds and curved seams. They fill with speed. The hull bobs every 64 frames and heels with the rudder and a gentler 96-frame roll. The only sound is the dog barking ashore.
 
 ### Sailing controls, steering and debug mode
 
@@ -62,7 +62,7 @@ On the third island, wheat fields flank a stretch of mud and puddles leading to 
 
 On the fourth island, broad wheat fields surround three small impassable ponds running diagonally from northwest to southeast. Break up the fields with flowers and two small pine groves. The middle pond and surrounding flowers sit just south of the central garden.
 
-On the fifth island, pine ridges block a straight walk inland from the southern beach. Alternate flower meadows and wheat fields with muddy banks, a shallow winding stream and deep lakes. Conceal a hut at (356,−165) in a flower clearing inside the northeastern woods. Carve a passage in the trees with overlapping meadow and grass patches. Enter from the west, turn north, then east into the clearing. Give no directions or marker ashore. The hut blocks walking and its roof hides the sailor as he walks behind it. The door is inactive.
+On the fifth island, pine ridges block a straight walk inland from the southern beach. Alternate flower meadows and wheat fields with muddy banks, a shallow winding stream and deep lakes. Conceal a hut at (356,−165) in a flower clearing inside the northeastern woods. Carve a passage in the trees with overlapping meadow and grass patches. Enter from the west, turn north, then east into the clearing. Give no directions or marker ashore. The hut blocks walking and its roof hides the sailor as he walks behind it. The ending plays out entirely outside.
 
 ### First island — Fetch and barking
 
@@ -90,9 +90,17 @@ At the island centre, lay out four columns and three rows of brown soil squares 
 
 Planting the first seed brings up the sailor’s half-heart. If all twelve seeds are in before any flower starts wilting at 20 seconds, show a second half-heart with its tail pointing to the middle of the bed’s top edge. Keep the bubbles through the three-second wilt. When the first flower is completely gone at 23 seconds, fade the visible bubbles over 15 frames using the same dither as on the other islands. The bed can be filled again.
 
+### Fifth island — The clearing
+
+When the boy reaches column 304 in the western passage within 35 pixels of row −175, stop walking. Leave him on his approach row and ease the view right by 24 pixels over about 1.4 seconds, centring it at (328,−174). A tiny girl with brown hair and a white dress steps out of the doorway, crosses the porch and walks around the left wall to face him at x=338 on the same row. The only sound remains the dog on the first island.
+
+About 4.5 seconds after the boy stops, show both bubbles. The girl's half has a socket that fits his tab. Wait for neutral horizontal input, then let Right bring him closer and Left back him away between x=304 and 334, one pixel every two frames. Ignore Up and Down. His bubble moves with him. At x=334 take over again. Replace the touching bubbles with a single 56-pixel-wide one. Slide the halves together for about a second and hold the complete heart for another second. The girl leads the boy around the wall, up the steps and through the door. Hold on the empty clearing.
+
 ### PICO-8 data storage
 
 Keep repeated data in strings to conserve PICO-8 code tokens. Split hull widths and cliff shades into numbers. Use comma-separated rows for peaks, pines, terrain patches, the five ghost pixels in fade order and the fisherman’s horizontal strokes. A three-value row in an island silhouette gives pine position and scale. Five values give peak position, radius, height and lean. Sort islands and their scenery with the same back-to-front insertion routine. Draw only the 11×9 pixels of each compass marker starting at sprites 184 (question mark), 152, 154, 156, 158 and 160. The hut roof starts on the next row beneath the ghost and fishing rod. Remap colour 5 to black while drawing them so colour 0 stays transparent. Split the sailor artwork by line with number conversion disabled so each digit stays in its pixel column. Dots mark transparent pixels.
+
+`tools/ending.py` packs the two figures into sprites 240–247 and uses blank sprite 248 when they are out of sight. At the clearing, copy map rows 8–23 over the first 32 rows of the ocean texture for the socket bubble, shared bubble and separate heart pieces. Rows 24–31 hold 128 pairs of four-byte walking poses. Each encodes horizontal position, height, how closely the figure follows the boy’s arrival row and the sprite to draw. Play poses 0–49 automatically, let the player scrub through 50–79, then play 80–127 automatically.
 
 ## Where we went
 

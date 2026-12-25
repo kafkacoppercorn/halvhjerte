@@ -21,7 +21,11 @@ end
 function _update()
   tick=(tick+1)%768
   if ashore then
-    walk()
+    if ashore==final_isle and flr(px)==304 and abs(py+175)<36 then
+      meet()
+    else
+      walk()
+    end
     if ashore==home then play_fetch() end
     if ashore==ghost_isle then follow_ghost() end
     if ashore==lake_isle then update_fisherman() end
@@ -34,7 +38,7 @@ end
 
 function _draw()
   if ashore then
-    draw_shore()
+    if scene then clearing() else draw_shore() end
   else
     draw_sea()
     draw_land()
