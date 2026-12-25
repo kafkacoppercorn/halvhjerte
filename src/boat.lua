@@ -1,5 +1,4 @@
 function init_boat()
-  -- One map unit spans 64 sailing units. Fixed-point overflow wraps the sea.
   sea_scale=64
   bx,by,heading,speed,turn_rate=0,0,0.25,0,0
   wake={}
@@ -11,45 +10,41 @@ function move_boat()
   heading=(heading+turn_rate)%1
   speed=mid(0,speed+(btn(5) and 0.05 or -0.035),1)
   local u,v=direction(heading)
-  -- Playtesting only: remove this boost before release.
+  -- Playtest boost.
   local distance=debug_mode and btn(5) and speed*10 or speed
   local dx,dy=u*distance,v*distance
   bx+=dx/sea_scale
   by+=dy/sea_scale
-  for p in all(wake) do
-    p.x+=p.dx-dx
-    p.y+=p.dy-dy
-    p.life-=1
-    if p.life<=0 then del(wake,p) end
-  end
+  drift(wake,dx,dy)
   if speed>0.15 then
     for side=-1,1,2 do
       local k=side*(6+rnd(1.8))
-      add(wake,{x=-u*2-v*k,y=-v*2+u*k,
-        dx=-v*k*0.04,dy=u*k*0.04,life=16+rnd(12)})
+      add(wake,{-u*2-v*k,-v*2+u*k,-v*k*0.04,u*k*0.04,16+rnd(12)})
     end
   end
   return distance
 end
 
+local spray=sketch([[1,7,1.8,1,-1,2
+1,7,2,3,-2,3]])
+
 function draw_wake()
   local u,v=direction(heading)
   for p in all(wake) do
-    local x,y=p.x,p.y
-    local z=44+x*u+y*v
+    local z,side=relative(p[1],p[2],u,v)
+    z+=44
     if z>27 then
       local s=96/z
-      local sx=64+(y*u-x*v)*s
+      local sx=64+side*s
       local sy=44+25*s
       local r=s*min(1,speed*2)*0.82
-      local foam=p.life>8
+      local foam=p[5]>8
       if foam then
         ovalfill(sx-r*2,sy-r,sx+r*2,sy+r,12)
       end
       circfill(sx,sy-r,r+0.5,foam and 7 or 6)
       circfill(sx+r*1.6,sy-2*r,1,7)
-      line(sx-r*1.8,sy-r,sx-r,sy-2*r,7)
-      pset(sx-r*2,sy-3*r,7)
+      spray(sx,sy,nil,nil,nil,r,r)
     end
   end
 end
@@ -61,7 +56,6 @@ local stern=sketch([[1,1,0,0,-1,10
 5,15,-8,-5,1]])
 
 function hull(bob,heel)
-  -- draw the dark hull first, then its gold rail and planked cockpit
   for pass=1,2 do
     for i,r in ipairs(widths) do
       local s=96/(56-i)
@@ -93,7 +87,6 @@ function hull(bob,heel)
 end
 
 function canvas(x,y,heel,dir,h,w)
-  -- a full belly in the wind and curved stitching between panels
   local puff=0.16+speed*0.09+sin(tick/64)*0.035
   local function panel(i)
     local f=i/h

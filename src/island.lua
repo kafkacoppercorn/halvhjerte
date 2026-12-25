@@ -30,7 +30,7 @@ function check_landing(isle)
 end
 
 function walk()
-  fade_trail()
+  drift(trail,0,0)
   if landing_input!=0 and (btn()&15)==landing_input then return end
   landing_input=0
   local dx,dy=axis(0),axis(2)
@@ -44,7 +44,7 @@ function walk()
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
   if abs(x-mooring)<=5 and dy>0 and y>=coast[flr(x)].s then
-    -- Start five units clear of the landing circle even after a boosted approach.
+    -- Clear the landing radius.
     local u,v=direction(heading,53)
     bx,by=ashore.x+u/sea_scale,ashore.y+v/sea_scale
     ashore=false
@@ -78,14 +78,12 @@ function draw_shore()
 
   if ashore==flower_isle then draw_garden() end
 
-  -- mooring and traveller
   local m=coast[mooring].s+6+sin(tick/96)
   spr(222,mooring-6,m-6,2,2)
   pennant(mooring,m-6,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
   if ashore==ghost_isle then draw_ghost() end
-  -- The roof hides the sailor when he passes behind the hut.
   if hut and cy>=hut_y then draw_hut() end
   spr(240+steps\6,cx-1,cy-3)
   if hut and cy<hut_y then draw_hut() end

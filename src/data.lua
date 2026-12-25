@@ -1,4 +1,3 @@
--- One record per line, with comma-separated numeric fields.
 local function number_rows(data)
   local records={}
   for row in all(split(data,"\n",false)) do
@@ -12,30 +11,41 @@ local function direction(a,s)
   return cos(a)*s,sin(a)*s
 end
 
--- Distance in square interaction zones.
+local function relative(x,y,u,v)
+  return x*u+y*v,y*u-x*v
+end
+
+-- x, y, drift x/y, life, optional colour
+local function drift(list,dx,dy)
+  for p in all(list) do
+    p[1]+=p[3]-dx
+    p[2]+=p[4]-dy
+    p[5]-=1
+    if p[5]<=0 then del(list,p) end
+  end
+end
+
 local function box_distance(dx,dy)
   return max(abs(dx),abs(dy))
 end
 
--- Opposite buttons cancel each other.
 local function axis(i)
   return (btn(i+1) and 1 or 0)-(btn(i) and 1 or 0)
 end
 
--- Each row gives the tool, colour and two offsets. The second offset
--- can follow a separate anchor, e.g. the hand at the end of an arm.
+-- Rows: tool, ink, offsets, optional unscaled y shifts.
+-- Subtract before rounding for upward and leftward spray.
 local tools={line,ovalfill,rectfill,rect,circ,circfill}
 local function sketch(data)
   local rows=number_rows(data)
-  return function(x,y,u,v,limit)
-    u,v=u or x,v or y
+  return function(x,y,u,v,limit,w,h)
+    u,v,w,h=u or x,v or y,w or -1,h or -1
     for i=1,limit or #rows do
-      local tool,col,a,b,c,d=unpack(rows[i])
+      local tool,col,a,b,c,d,dy,dv=unpack(rows[i])
       if d then
-        tools[tool](x+a,y+b,u+c,v+d,col)
+        tools[tool](x-a*w,y-b*h+(dy or 0),u+c*abs(w),v-d*h+(dv or 0),col)
       else
-        -- Circles follow the second anchor (a hand, for example).
-        tools[tool](u+a,v+b,c,col)
+        tools[tool](u-a*w,v-b*h,c*abs(h),col)
       end
     end
   end

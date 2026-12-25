@@ -1,24 +1,21 @@
--- Cliff colours in rim order, sunlit and shaded.
 local light=split("1,14,5,13,6,13,5,14")
 local shadow=split("1,1,14,5,13,5,14,1")
 
 function init_land()
   islands={}
-  -- Rows give x,y and either pine scale or peak radius,height,lean.
+  -- x,y,scale for trees or x,y,radius,height,lean for cliffs.
   local function island(data,departure)
     local rocks={}
     for row in all(number_rows(data)) do
       local x,y,r,h,lean=unpack(row)
+      local o=add(rocks,{x=x,y=y,r=r,h=h,lean=lean})
       if h then
-        local rim={}
+        o.rim={}
         for i=0,7 do
           local a=i/8+0.021
           local w=r*(0.99+0.1*sin(i*0.39+y*0.13))
-          add(rim,{x=cos(a)*w,y=sin(a)*w,h=h*(0.91+0.09*cos(i*0.31+x*0.17))})
+          add(o.rim,{x=cos(a)*w,y=sin(a)*w,h=h*(0.91+0.09*cos(i*0.31+x*0.17))})
         end
-        add(rocks,{x=x,y=y,r=r,h=h,lean=lean,rim=rim})
-      else
-        add(rocks,{x=x,y=y,tree=r})
       end
     end
     return {rocks=rocks,departure=departure}
@@ -52,27 +49,34 @@ function init_land()
   trips=split("100,1500,2000,2500,3000")
 end
 
--- fill a projected triangle in two horizontal bands
+-- Split at the middle vertex.
 function face(a,b,c,col)
   if b.y<a.y then a,b=b,a end
   if c.y<a.y then a,c=c,a end
   if c.y<b.y then b,c=c,b end
   if c.y<0 or a.y>127 then return end
-  local slope=(c.x-a.x)/max(1,c.y-a.y)
+  local function slope(p,q)
+    return (q.x-p.x)/max(1,q.y-p.y)
+  end
+  local long=slope(a,c)
   local function band(p,q,limit)
-    local d=(q.x-p.x)/max(1,q.y-p.y)
+    local d=slope(p,q)
     for y=max(0,p.y),limit do
-      line(a.x+(y-a.y)*slope,y,p.x+(y-p.y)*d,y,col)
+      line(a.x+(y-a.y)*long,y,p.x+(y-p.y)*d,y,col)
     end
   end
   band(a,b,b.y-1)
   band(b,c,c.y)
 end
 
-function draw_rock(o,u,v)
+local lip=sketch([[1,2,0,1,0,1
+1,11,0,0,0,0]])
+
+function draw_rock(o,u,v,s)
   local function project(dx,dy,h)
-    local s=96/(o.z+dx*u+dy*v)
-    return {x=flr(64.5+(o.side+dy*u-dx*v)*s),y=flr(44.5+(25-h)*s)}
+    local z,side=relative(dx,dy,u,v)
+    local s=96/(o.z+z)
+    return {x=flr(64.5+(o.side+side)*s),y=flr(44.5+(25-h)*s)}
   end
   local base,cap={},{}
   for p in all(o.rim) do
@@ -89,14 +93,13 @@ function draw_rock(o,u,v)
       face(a,c,d,light[i])
       if o.h>12 then
         local m,n=(d.x+c.x)/2,(d.y+c.y)/2
-        local h=min(o.h*0.18,7)*(96/o.z)
+        local h=min(o.h*0.18,7)*s
         line(m,n,m-1,n+h,2)
         line(m+1,n,m,n+h*0.65,2)
         line(d.x,d.y,d.x,d.y+h*0.6,14)
         line(a.x,a.y,a.x+1,a.y-h,shade)
       end
-      line(d.x,d.y+1,c.x,c.y+1,2)
-      line(d.x,d.y,c.x,c.y,11)
+      lip(d.x,d.y,c.x,c.y)
       line(a.x,a.y,b.x,b.y,14)
     end
   end
@@ -109,7 +112,6 @@ function draw_rock(o,u,v)
 end
 
 function beach(side,z)
-  -- intersect each row of water with concentric rings of surf and sand
   local surf=42+sin(tick/64)
   for y=max(45,44+2400\(z+46)),min(127,44+2400/max(1,z-46)) do
     local s=(y-44)/25
@@ -131,11 +133,10 @@ function beach(side,z)
 end
 
 function island_offset(isle)
-  -- Clamp beyond the horizon before scaling up for local geometry.
+  -- Clamp before scaling to avoid overflow.
   return mid(-16,isle.x-bx,16)*sea_scale,mid(-16,isle.y-by,16)*sea_scale
 end
 
--- Count sailing, including coasting, but never the push off the beach.
 function explore(distance)
   local n=#islands+1
   local dest=route[n]
@@ -144,19 +145,16 @@ function explore(distance)
   if sailed<trips[n] then return end
   sailed=0
 
-  -- Prefer straight ahead. Check both sides if a previous island blocks it.
   local a,best=heading,-1
-  for turn in all({0,0.07,-0.07,0.035,-0.035}) do
+  for turn in all(split("0,0.07,-0.07,0.035,-0.035")) do
     local b=heading+turn
     local u,v=direction(b)
     local gap=1000
     for isle in all(islands) do
       local x,y=island_offset(isle)
-      local z=x*u+y*v
+      local z,side=relative(x,y,u,v)
       if z>0 then
-        local clearance=max(abs(y*u-x*v),z-530)
-        if z<410 then clearance=max(120,clearance) end
-        gap=min(gap,clearance)
+        gap=min(gap,max(abs(side),z<410 and 120 or z-530))
       end
     end
     if gap>best then a,best=b,gap end
@@ -177,9 +175,8 @@ end
 local function draw_isle(isle)
   local z,side=isle.z,isle.side
   if z<1 or z>575 or abs(side)>z*0.67+58 then return end
-  -- keep the beach clear of the stern as the camera passes over it
   side+=sgn(side)*max(0,30-z)*2
-  -- Let the summit clear the horizon first, independent of the viewing angle.
+  -- Raise distant peaks through the horizon.
   local drop=0
   if isle!=home or not home.visited then
     local d=sqrt(((z-44)/8)^2+(side/8)^2)*8
@@ -191,13 +188,12 @@ local function draw_isle(isle)
     end
   end
   beach(side,z)
-  -- View each island in the frame fixed at discovery.
   local u,v=direction(heading-isle.rotation)
   local order={}
   for o in all(isle.rocks) do
-    o.z=z+o.x*u+o.y*v
-    o.side=side+o.y*u-o.x*v
-    if o.z>25 and abs(o.side)<o.z*0.67+(o.r or 12)*1.25 then
+    local depth,offset=relative(o.x,o.y,u,v)
+    o.z,o.side=z+depth,side+offset
+    if o.z>25 and abs(o.side)<o.z*0.67+(o.h and o.r or 12)*1.25 then
       insert_by_depth(order,o)
     end
   end
@@ -205,11 +201,11 @@ local function draw_isle(isle)
     local s=96/o.z
     if o.hut then
       sspr(80,81,32,23,64+(o.side-11)*s,44+9*s,22*s,16*s)
-    elseif o.tree then
-      local h=18*s*o.tree
+    elseif not o.h then
+      local h=18*s*o.r
       sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)
     else
-      draw_rock(o,u,v)
+      draw_rock(o,u,v,s)
     end
   end
   if drop>0 then
@@ -223,7 +219,8 @@ function draw_land()
   local order={}
   for isle in all(islands) do
     local i,j=island_offset(isle)
-    isle.z,isle.side=44+i*u+j*v,j*u-i*v
+    isle.z,isle.side=relative(i,j,u,v)
+    isle.z+=44
     insert_by_depth(order,isle)
   end
   for isle in all(order) do draw_isle(isle) end

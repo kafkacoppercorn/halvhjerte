@@ -111,11 +111,26 @@ local landscapes={
 356,-165,57,46,11]]}
 }
 
+-- Period/amplitude pairs. Negative periods select cosine.
+-- Coasts and margins (4 rows per family), then patch centres and radii.
+local contours=number_rows([[107,11,42,5,17,2
+-91,12,-31,4,15,2
+184,11,-77,4
+174,13,51,3
+162,18,68,6,26,2
+216,22,-104,10,18,2
+124,7,-86,6
+124,-7,96,6
+86,6,-31,3
+113,7,24,3
+63,5,-17,2
+43,4,9,1]])
+
 local function build_shore(isle,index)
   local north,south,patches,river=unpack(landscapes[index])
   if north then north,south=split(north),split(south) end
   if index<=3 then
-    -- Five bytes per patch. See tools/landscapes.py.
+    -- Packed by tools/landscapes.py.
     local first=patches
     patches={}
     for j=first,({36,95,147})[index] do
@@ -126,31 +141,31 @@ local function build_shore(isle,index)
     patches=number_rows(patches)
   end
   if river then river=split(river) end
-  isle.width=608
   local coast={}
   isle.coast=coast
   for x=-608,608,2 do
-    local i=min(16,(x+608)\76+1)
-    local f=(x+608)/76+1-i
+    local f=(x+608)/76+1
+    local i=min(16,flr(f))
+    f-=i
     local t=f+(f*2-1)*f*(1-f)*0.68
     local function curve(p)
       return p[i]+(p[i+1]-p[i])*t
     end
-    local n,s,g,b
-    if north then
-      local w=sin(x/107)*11+sin(x/42)*5+sin(x/17)*2
-      n=flr(curve(north)+w)
-      s=flr(curve(south)+cos(x/91)*12+cos(x/31)*4+sin(x/15)*2)
-      s=max(n,s)
-      g=n+26+sin(x/184)*11+cos(x/77)*4
-      b=s-27+sin(x/174)*13+sin(x/51)*3
-    else
-      local h=sqrt(1-(x/612)^2)*464
-      n=flr(-h+sin(x/162)*18+sin(x/68)*6+sin(x/26)*2)
-      s=flr(h+sin(x/216)*22+cos(x/104)*10+sin(x/18)*2)
-      local inset=24+sin(x/124)*7
-      g,b=n+inset+6*cos(x/86),s-inset+6*sin(x/96)
+    local function wave(i,phase)
+      local row,total=contours[i],0
+      for j=1,#row,2 do
+        local p=row[j]
+        total+=(p<0 and cos or sin)(x/abs(p)+(phase or 0))*row[j+1]
+        phase=0
+      end
+      return total
     end
+    local h=not north and sqrt(1-(x/612)^2)*464
+    local a=north and 0 or 4
+    local n=flr((north and curve(north) or -h)+wave(a+1))
+    local s=max(n,flr((north and curve(south) or h)+wave(a+2)))
+    local g=n+(north and 26 or 24)+wave(a+3)
+    local b=s-(north and 27 or 24)+wave(a+4)
     local c={n=n,s=s}
     coast[x],coast[x+1]=c,c
     local function span(a,b,k)
@@ -163,7 +178,7 @@ local function build_shore(isle,index)
     span(n,s,10)
     if north or abs(x)<588 then span(g,b,2) end
     for j,p in ipairs(patches) do
-      -- Draw the lake outlet over the river's upstream end.
+      -- Keep the lake outlet on top.
       if river and j==#patches and x>=-76 and x<548 then
         local y=curve(river)+8*sin(x/142)
         local r=15+sin(x/72)*4
@@ -171,13 +186,10 @@ local function build_shore(isle,index)
       end
       local u=(x-p[1])/p[3]
       if abs(u)<1 then
-        local y=p[2]+6*sin(x/86+j/5)+3*cos(x/31)
-        local r=p[4]*sqrt(1-u*u)+7*sin(x/113+j/3)+3*sin(x/24)
-        if not north then
-          y=p[2]+5*sin(x/63)+2*cos(x/17)
-          r=p[4]*sqrt(1-u*u)+4*sin(x/43)+sin(x/9)
-        end
-        span(max(g,y-r),min(b,y+r),p[5])
+        local cy,w,h,k=unpack(p,2)
+        local y=cy+wave(north and 9 or 11,north and j/5)
+        local r=h*sqrt(1-u*u)+wave(north and 10 or 12,north and j/3)
+        span(max(g,y-r),min(b,y+r),k)
       end
     end
     if isle==ghost_isle and abs(x+222)<48 then
@@ -211,13 +223,11 @@ function walkable(x,y)
   return k!=0 and k!=3 and k!=14
 end
 
--- Three variants per ground colour, indexed by colour then a%3.
--- Zero leaves the ground bare. Water glints still animate separately.
 local details=split("0,0,0,0,0,0,215,216,216,0,0,0,212,213,214,0,0,0,0,0,0,0,0,0,0,0,0,211,211,211,217,0,0,209,210,210,0,0,0,0,0,0,208,208,208")
 
 function draw_terrain(cx,cy)
   camera(cx-64,cy-64)
-  for x=max(-ashore.width,cx-64),min(ashore.width,cx+63) do
+  for x=max(-608,cx-64),min(608,cx+63) do
     local c=coast[x]
     line(x,c.n-5,x,c.s+5,12)
     line(x,c.n-1,x,c.s+1,7)
@@ -225,7 +235,6 @@ function draw_terrain(cx,cy)
       line(x,c[i-2],x,c[i-1],c[i])
     end
   end
-  -- stagger detail in world space so it stays still under the camera
   for j=(cy-68)\6*6,cy+72,6 do
     for i=(cx-68)\6*6,cx+68,6 do
       local a=flr(1000*sin(i/97+j/71))%43
@@ -235,7 +244,6 @@ function draw_terrain(cx,cy)
         local w=sin(a/43+tick/96)
         if w>0.8 then line(x,y,x+w*3,y,k==3 and 12 or 7) end
       else
-        -- Keep the original line clipping at the edge of the screen.
         if k==11 then line(x,y,x-1,y-2,2) end
         local tile=details[k*3+a%3+1]
         if tile!=0 then spr(tile,x-3,y-7) end
@@ -244,8 +252,7 @@ function draw_terrain(cx,cy)
   end
 end
 
--- A short spray of flecks stays behind in the surface just crossed.
--- Indexed by ground colour + 1. Zero leaves no trail.
+-- A short spray of flecks, indexed by colour + 1.
 local flecks=split("7,0,0,7,9,0,0,0,0,4,0,2,7,0,0")
 
 function stir(x,y)
@@ -254,14 +261,5 @@ function stir(x,y)
     for i=1,2 do
       add(trail,{x,y,rnd(0.44)-0.22,rnd(0.44)-0.22,10+rnd(13),i==1 and col or 15})
     end
-  end
-end
-
-function fade_trail()
-  for p in all(trail) do
-    p[1]+=p[3]
-    p[2]+=p[4]
-    p[5]-=1
-    if p[5]<=0 then del(trail,p) end
   end
 end

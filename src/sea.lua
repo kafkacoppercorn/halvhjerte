@@ -1,11 +1,21 @@
 function init_sea()
-  -- Wrap the saved ocean tiles in both directions.
+  -- Wrap the 16x8 ocean map.
   poke(0x5f38,16,8)
   clouds={}
   for i=1,10 do
     add(clouds,{x=i*80+rnd(28),y=18+rnd(16),r=4+rnd(6)})
   end
 end
+
+local cumulus=sketch([[2,6,-2,0.5,2.6,0,0,1
+6,7,0,1,1
+6,7,1,0.6,0.65
+6,7,-1,0.45,0.45
+2,7,-2,0.6,2,0]])
+local bank=sketch([[2,7,-10,0.4,15,0,1,3
+6,7,0,0,1
+6,7,5,0,0.8
+1,7,-10,0.65,-3,0.65]])
 
 function draw_sky()
   cls(12)
@@ -17,26 +27,13 @@ function draw_sky()
   fillp()
   for c in all(clouds) do
     local x=(c.x+(heading-0.25)*800+32)%800-32
-    if x<160 then
-      local y,r=c.y,c.r
-      ovalfill(x-2*r,y-r/2,x+2.6*r,y+1,6)
-      circfill(x,y-r,r,7)
-      circfill(x+r,y-r*0.6,r*0.65,7)
-      circfill(x-r,y-r*0.45,r*0.45,7)
-      ovalfill(x-2*r,y-r*0.6,x+2*r,y,7)
-    end
+    if x<160 then cumulus(x,c.y,nil,nil,nil,-c.r,c.r) end
   end
-  -- Project fixed bearings through the same lens as the islands.
   for i=0,23 do
     local a=i/24-heading
     local z=cos(a)
     if z>0.75 then
-      local x=64+96*sin(a)/z
-      local h=3+sin(i*0.42)*2
-      ovalfill(x-10,42-h*0.4,x+15,44,7)
-      circfill(x,41,h,7)
-      circfill(x+5,41,h*0.8,7)
-      line(x-10,41-h*0.65,x-3,41-h*0.65,7)
+      bank(64+96*sin(a)/z,41,nil,nil,nil,-1,3+sin(i*0.42)*2)
     end
   end
   rectfill(0,43,127,43,6)
@@ -46,7 +43,7 @@ function draw_sea()
   draw_sky()
   rectfill(0,44,127,48,3)
   local u,v=direction(heading)
-  -- camera 44 astern, 25 above water, 96 pixel focal length
+  -- Camera 44 astern, 25 high, focal length 96.
   local cx,cy=bx%2*sea_scale-44*u,by%2*sea_scale-44*v
   for i=5,7 do
     local h=sin(tick/96+i/3)
@@ -60,7 +57,6 @@ function draw_sea()
     tline(0,y,127,y,x0,y0,-v*step,u*step)
   end
   pal(0)
-  -- low, bright glints between the larger crests
   for i=1,38 do
     local x=(i*57+heading*384)%192-32
     local h=sin(i*0.17+tick/48)
