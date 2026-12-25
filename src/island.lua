@@ -1,3 +1,5 @@
+local mooring
+
 function check_landing(isle)
   local x,y=island_offset(isle)
   if box_distance(x,y)<48 and x*x+y*y<=2304 then
@@ -6,7 +8,8 @@ function check_landing(isle)
     landing_input=btn()&15
     heading=isle.departure or atan2(-x,-y)
     foot_heading=0.25
-    px,py=0,coast[0].s-9
+    mooring=isle==ghost_isle and -276 or 0
+    px,py=mooring,coast[mooring].s-9
     steps=0
     trail={}
     pal(shore_palette,1)
@@ -40,7 +43,7 @@ function walk()
   end
   local s=dx*dy==0 and 1 or 0.707
   local x,y=px+dx*s,py+dy*s
-  if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
+  if abs(x-mooring)<=5 and dy>0 and y>=coast[flr(x)].s then
     -- Start five units clear of the landing circle even after a boosted approach.
     local u,v=direction(heading,53)
     bx,by=ashore.x+u/sea_scale,ashore.y+v/sea_scale
@@ -76,9 +79,9 @@ function draw_shore()
   if ashore==flower_isle then draw_garden() end
 
   -- mooring and traveller
-  local m=coast[0].s+6+sin(tick/96)
-  spr(222,-6,m-6,2,2)
-  pennant(0,m-6,4)
+  local m=coast[mooring].s+6+sin(tick/96)
+  spr(222,mooring-6,m-6,2,2)
+  pennant(mooring,m-6,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
   if ashore==ghost_isle then draw_ghost() end

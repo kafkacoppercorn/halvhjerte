@@ -67,7 +67,7 @@ local function tackle(a,b,x,y,shake,hooked)
   line(a,b,x,y-1,7)
 end
 
-local fx,fy=194,-46
+local fx,fy=194,-61
 local fisherman=sketch([[1,1,0,0,1,0
 1,12,0,-1,1,-1
 1,12,0,-2,1,-2

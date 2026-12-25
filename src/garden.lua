@@ -1,5 +1,6 @@
 local bed_x,bed_y=460,-103
 local plots,cooldown,bloom={},0
+-- bloom is nil until the first planting and false after its one fade.
 local fading,solo
 for y=-10,10,10 do
   for x=-15,15,10 do
@@ -16,18 +17,17 @@ function tend()
     if p.age<690 then
       p.age+=1
       if p.age==690 and bloom then
-        if not fading then fading,solo=3,bloom==1 end
-        bloom=nil
+        fading,solo,bloom=3,bloom==1,false
       end
     elseif ashore==flower_isle and cooldown==0 and btn(5)
       and box_distance(flr(px)+steps\6-p.x,flr(py)+1-p.y)<=4 then
       p.age,p.col,cooldown=0,rnd{7,13,15,8},10
-      bloom=1
+      if bloom==nil then bloom=1 end
     end
     oldest=max(oldest,p.age)
   end
   -- Qualify before wilting, then hold both hearts until a plot clears.
-  if oldest<600 then bloom=2 end
+  if bloom==1 and oldest<600 then bloom=2 end
 end
 
 function draw_garden()
