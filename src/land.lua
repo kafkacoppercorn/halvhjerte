@@ -54,25 +54,25 @@ end
 
 -- fill a projected triangle in two horizontal bands
 function face(a,b,c,col)
-  if b[2]<a[2] then a,b=b,a end
-  if c[2]<a[2] then a,c=c,a end
-  if c[2]<b[2] then b,c=c,b end
-  if c[2]<0 or a[2]>127 then return end
-  local slope=(c[1]-a[1])/max(1,c[2]-a[2])
+  if b.y<a.y then a,b=b,a end
+  if c.y<a.y then a,c=c,a end
+  if c.y<b.y then b,c=c,b end
+  if c.y<0 or a.y>127 then return end
+  local slope=(c.x-a.x)/max(1,c.y-a.y)
   local function band(p,q,limit)
-    local d=(q[1]-p[1])/max(1,q[2]-p[2])
-    for y=max(0,p[2]),limit do
-      line(a[1]+(y-a[2])*slope,y,p[1]+(y-p[2])*d,y,col)
+    local d=(q.x-p.x)/max(1,q.y-p.y)
+    for y=max(0,p.y),limit do
+      line(a.x+(y-a.y)*slope,y,p.x+(y-p.y)*d,y,col)
     end
   end
-  band(a,b,b[2]-1)
-  band(b,c,c[2])
+  band(a,b,b.y-1)
+  band(b,c,c.y)
 end
 
 function draw_rock(o,u,v)
   local function project(dx,dy,h)
     local s=96/(o.z+dx*u+dy*v)
-    return {flr(64.5+(o.side+dy*u-dx*v)*s),flr(44.5+(25-h)*s)}
+    return {x=flr(64.5+(o.side+dy*u-dx*v)*s),y=flr(44.5+(25-h)*s)}
   end
   local base,cap={},{}
   for p in all(o.rim) do
@@ -83,29 +83,26 @@ function draw_rock(o,u,v)
   for i=1,8 do
     local j=i%8+1
     local a,b,c,d=base[i],base[j],cap[j],cap[i]
-    if b[1]>a[1] then
+    if b.x>a.x then
       local shade=shadow[i]
       face(a,b,c,shade)
       face(a,c,d,light[i])
-      local ax,ay=unpack(a)
-      local cx,cy=unpack(c)
-      local dx,dy=unpack(d)
       if o.h>12 then
-        local m,n=(dx+cx)/2,(dy+cy)/2
+        local m,n=(d.x+c.x)/2,(d.y+c.y)/2
         local h=min(o.h*0.18,7)*(96/o.z)
         line(m,n,m-1,n+h,2)
         line(m+1,n,m,n+h*0.65,2)
-        line(dx,dy,dx,dy+h*0.6,14)
-        line(ax,ay,ax+1,ay-h,shade)
+        line(d.x,d.y,d.x,d.y+h*0.6,14)
+        line(a.x,a.y,a.x+1,a.y-h,shade)
       end
-      line(dx,dy+1,cx,cy+1,2)
-      line(dx,dy,cx,cy,11)
-      line(ax,ay,b[1],b[2],14)
+      line(d.x,d.y+1,c.x,c.y+1,2)
+      line(d.x,d.y,c.x,c.y,11)
+      line(a.x,a.y,b.x,b.y,14)
     end
   end
   for i=1,8 do
     local a,b=cap[i],cap[i%8+1]
-    if (b[1]-a[1])*(top[2]-a[2])<(top[1]-a[1])*(b[2]-a[2]) then
+    if (b.x-a.x)*(top.y-a.y)<(top.x-a.x)*(b.y-a.y) then
       face(a,b,top,i<5 and 2 or 11)
     end
   end
@@ -114,7 +111,7 @@ end
 function beach(side,z)
   -- intersect each row of water with concentric rings of surf and sand
   local surf=42+sin(tick/64)
-  for y=max(45,flr(44+2400/(z+46))),min(127,44+2400/max(1,z-46)) do
+  for y=max(45,44+2400\(z+46)),min(127,44+2400/max(1,z-46)) do
     local s=(y-44)/25
     local dz=96/s-z
     local x=64+side*s
@@ -166,8 +163,8 @@ function explore(distance)
     if best>=160 then break end
   end
   dest.rotation=a-0.25
-  dest.x=bx+530*cos(a)/sea_scale
-  dest.y=by+530*sin(a)/sea_scale
+  local dx,dy=direction(a,530)
+  dest.x,dest.y=bx+dx/sea_scale,by+dy/sea_scale
   add(islands,dest)
 end
 
@@ -187,7 +184,7 @@ local function draw_isle(isle)
   if isle!=home or not home.visited then
     local d=sqrt(((z-44)/8)^2+(side/8)^2)*8
     if d>531 then return end
-    drop=max(0,flr((d-430)/10))
+    drop=max(0,(d-430)\10)
     if drop>0 then
       clip(0,0,128,49)
       camera(0,-drop)
@@ -205,11 +202,10 @@ local function draw_isle(isle)
     end
   end
   for o in all(order) do
+    local s=96/o.z
     if o.hut then
-      local s=96/o.z
       sspr(80,81,32,23,64+(o.side-11)*s,44+9*s,22*s,16*s)
     elseif o.tree then
-      local s=96/o.z
       local h=18*s*o.tree
       sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)
     else

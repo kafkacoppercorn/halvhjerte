@@ -18,9 +18,7 @@ end
 function clearing()
   local t=flr(scene)
   local pan=min(1,scene/16)
-  local x,y=flr(304+24*pan),flr(py-(174+py)*pan)
-  camera(x-64,y-64)
-  draw_terrain(x,y)
+  draw_terrain(flr(304+24*pan),flr(py-(174+py)*pan))
   draw_hut()
   for a=0x2c00+t*8,0x2c04+t*8,4 do
     local u,v,k,s=peek(a,4)

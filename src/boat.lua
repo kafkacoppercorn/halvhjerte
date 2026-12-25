@@ -1,8 +1,7 @@
 function init_boat()
   -- One map unit spans 64 sailing units. Fixed-point overflow wraps the sea.
   sea_scale=64
-  bx,by,heading,speed=0,0,0.25,0
-  turn_rate=0
+  bx,by,heading,speed,turn_rate=0,0,0.25,0,0
   wake={}
   widths=split("0,1,2,3,3.8,4.4,5,5.4,5.8,6,6.2,6.4,6.5,6.5,6.5,6.4,6.3,6.2,6,5.8,5.6,5.4,5")
 end
@@ -10,15 +9,10 @@ end
 function move_boat()
   turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
-  if btn(5) then
-    speed=min(1,speed+0.05)
-  else
-    speed=max(0,speed-0.035)
-  end
+  speed=mid(0,speed+(btn(5) and 0.05 or -0.035),1)
   local u,v=direction(heading)
-  local distance=speed
   -- Playtesting only: remove this boost before release.
-  if debug_mode and btn(5) then distance*=10 end
+  local distance=debug_mode and btn(5) and speed*10 or speed
   local dx,dy=u*distance,v*distance
   bx+=dx/sea_scale
   by+=dy/sea_scale
@@ -60,6 +54,12 @@ function draw_wake()
   end
 end
 
+local stern=sketch([[1,1,0,0,-1,10
+1,4,1,0,0,9
+1,10,-1,1,1,1
+5,9,-8,-5,2
+5,15,-8,-5,1]])
+
 function hull(bob,heel)
   -- draw the dark hull first, then its gold rail and planked cockpit
   for pass=1,2 do
@@ -89,12 +89,7 @@ function hull(bob,heel)
       end
     end
   end
-  local x,y=64+turn_rate*242,105+bob*3
-  line(x,y,x-1,y+10,1)
-  line(x+1,y,x,y+9,4)
-  line(x-1,y+1,x+1,y+1,10)
-  circ(x-8,y-5,2,9)
-  circ(x-8,y-5,1,15)
+  stern(64+turn_rate*242,105+bob*3)
 end
 
 function canvas(x,y,heel,dir,h,w)
@@ -129,20 +124,24 @@ function pennant(x,y,size)
   end
 end
 
+local stays=sketch([[1,1,0,0,-13,5
+1,1,0,0,13,5]])
+local boom=sketch([[1,4,0,-5,0,-5
+1,9,0,-4,0,-4
+1,1,0,-4,-13,5]])
+local mast=sketch([[1,4,0,0,0,0
+1,9,1,0,1,0]])
+
 function rig(bob,heel)
   local base=86+bob*2
   local y=base-36
   local x=64+heel*36
   local span=26+speed*3+sin(tick/96)
-  line(x,y,51,base+5,1)
-  line(x,y,77,base+5,1)
+  stays(x,y,64,base)
   canvas(x-heel*10,y+10,heel,1,17,14)
   canvas(x-heel*4,y+4,heel,-1,27,span)
-  line(64-span,base-5,64,base-5,4)
-  line(64-span,base-4,64,base-4,9)
-  line(64-span,base-4,51,base+5,1)
-  line(x,y,64,base,4)
-  line(x+1,y,65,base,9)
+  boom(64-span,base,64,base)
+  mast(x,y,64,base)
   pennant(x+0.5,y,12)
 end
 

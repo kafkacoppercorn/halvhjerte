@@ -41,12 +41,14 @@ function fish()
 end
 
 -- Both lines share the same float, tremble and wriggling catch.
+local catch=sketch([[2,7,-2,-1,2,1
+1,9,-3,-1,-3,1
+1,1,1,0,1,0]])
+
 local function tackle(a,b,x,y,shake,hooked)
   if hooked then
     y-=sin(tick/8)
-    ovalfill(x-2,y-1,x+2,y+1,7)
-    line(x-3,y-1,x-3,y+1,9)
-    pset(x+1,y,1)
+    catch(x,y)
   else
     x+=shake
     y+=sin(tick/3)*abs(shake)
@@ -57,12 +59,11 @@ local function tackle(a,b,x,y,shake,hooked)
 end
 
 local fx,fy=16,37
--- Horizontal strokes from boots to hat, relative to the bank.
-local fisherman=number_rows([[0,1,1
-0,1,12
-0,1,12
--1,2,9
-0,1,10]])
+local fisherman=sketch([[1,1,0,0,1,0
+1,12,0,-1,1,-1
+1,12,0,-2,1,-2
+1,9,-1,-3,2,-3
+1,10,0,-4,1,-4]])
 
 function update_fisherman()
   if encounter<0 and box_distance(px-fx,py-fy)>24 then return end
@@ -83,10 +84,7 @@ local function draw_fisherman()
   end
 
   -- A blue coat and a broad straw hat.
-  for i,row in ipairs(fisherman) do
-    local y=fy+1-i
-    line(fx+row[1],y,fx+row[2],y,row[3])
-  end
+  fisherman(fx,fy)
   local tip=fy-(hooked and 12 or 9)
   line(fx+1,fy-1,fx+3,tip,4)
   pset(fx+3,tip,9)

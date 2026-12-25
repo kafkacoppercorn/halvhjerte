@@ -1,6 +1,6 @@
 function check_landing(isle)
   local x,y=island_offset(isle)
-  if abs(x)<48 and abs(y)<48 and x*x+y*y<=2304 then
+  if box_distance(x,y)<48 and x*x+y*y<=2304 then
     ashore=isle
     coast=isle.coast
     landing_input=btn()&15
@@ -15,7 +15,7 @@ function check_landing(isle)
       meet_dog()
     else
       fetch=nil
-      if isle==lake_isle then encounter,next_bite=-1,nil end
+      if isle==lake_isle then encounter,next_bite=-1 end
       if isle==ghost_isle then
         gx,gy,following,ghost_gap=18,-12,false,10
         ghost_hearts=2
@@ -28,10 +28,8 @@ end
 
 function walk()
   fade_trail()
-  if landing_input!=0 then
-    if (btn()&15)==landing_input then return end
-    landing_input=0
-  end
+  if landing_input!=0 and (btn()&15)==landing_input then return end
+  landing_input=0
   if ashore==lake_isle and fish() then return end
   local dx,dy=axis(0),axis(2)
   local moving=dx!=0 or dy!=0
@@ -44,8 +42,8 @@ function walk()
   local x,y=px+dx*s,py+dy*s
   if abs(x)<=5 and dy>0 and y>=coast[flr(x)].s then
     -- Start five units clear of the landing circle even after a boosted approach.
-    bx=ashore.x+53*cos(heading)/sea_scale
-    by=ashore.y+53*sin(heading)/sea_scale
+    local u,v=direction(heading,53)
+    bx,by=ashore.x+u/sea_scale,ashore.y+v/sea_scale
     ashore=false
     pal(sea_palette,1)
   else
@@ -57,11 +55,6 @@ function walk()
   end
 end
 
--- Use the same stepping foot as the overhead figure.
-function foot_x()
-  return flr(px)+(steps<6 and 0 or 1)
-end
-
 function draw_hut()
   sspr(80,81,32,23,hut_x-16,hut_y-14)
 end
@@ -69,7 +62,6 @@ end
 function draw_shore()
   cls(3)
   local cx,cy=flr(px),flr(py)
-  camera(cx-64,cy-64)
   draw_terrain(cx,cy)
   local hut=ashore==final_isle
   if not hut then
@@ -92,10 +84,7 @@ function draw_shore()
   if ashore==ghost_isle then draw_ghost() end
   -- The roof hides the sailor when he passes behind the hut.
   if hut and cy>=hut_y then draw_hut() end
-  pset(cx,cy-3,1)
-  line(cx,cy-2,cx,cy-1,8)
-  pset(cx+1,cy-1,8)
-  pset(foot_x(),cy,1)
+  spr(240+steps\6,cx-1,cy-3)
   if hut and cy<hut_y then draw_hut() end
   if ashore==home then draw_fetch() end
   if ashore==lake_isle then draw_fishing() end

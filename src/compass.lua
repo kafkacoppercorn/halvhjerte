@@ -8,9 +8,9 @@ local function mark_island(isle,icon,rows)
   while rows[x+dy*16] do dy+=10 end
   for i=x-11,x+11 do rows[i+dy*16]=true end
   if abs(delta)*160>43 then
-    local s=sgn(delta)
     for i=0,2 do
-      line(x+s*(7+i),17+i+dy,x+s*(7+i),21-i+dy,1)
+      local a=x+sgn(delta)*(7+i)
+      line(a,17+i+dy,a,21-i+dy,1)
     end
   end
   -- Slot 5 carries black details so colour 0 stays transparent.
@@ -21,15 +21,23 @@ local function mark_island(isle,icon,rows)
   pal(5,5)
 end
 
+local frame=sketch([[3,1,18,2,110,14
+4,9,19,2,109,13
+1,4,20,12,108,12
+1,15,21,11,107,11]])
+local needle=sketch([[1,8,62,1,66,1
+1,8,62,13,66,13
+1,8,63,2,65,2
+1,8,63,12,65,12
+1,8,64,3,64,3
+1,8,64,11,64,11]])
+
 function draw_compass()
   local pos=heading*160
-  rectfill(18,2,110,14,1)
-  rect(19,2,109,13,9)
-  line(20,12,108,12,4)
+  frame(0,0)
   clip(21,3,87,9)
-  line(21,11,107,11,15)
   -- pico-8 angles increase to port, so east appears right of north
-  for i=flr(pos/5)-9,flr(pos/5)+9 do
+  for i=pos\5-9,pos\5+9 do
     local x=64+flr(pos-i*5+0.5)
     line(x,11,x,9+i%2,15)
     if i%4==0 then
@@ -38,10 +46,7 @@ function draw_compass()
     end
   end
   clip()
-  for i=0,2 do
-    line(62+i,i+1,66-i,i+1,8)
-    line(62+i,13-i,66-i,13-i,8)
-  end
+  needle(0,0)
   local rows={}
   for i,isle in ipairs(islands) do
     mark_island(isle,i,rows)

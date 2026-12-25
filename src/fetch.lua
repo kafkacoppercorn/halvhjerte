@@ -1,15 +1,11 @@
 local bankx,banky,drifting,rebounded,detour,hitx,hity
 
 function meet_dog()
-  drifting,detour=false,nil
-  hearts=nil
+  drifting,detour,hearts=false
   dogx,dogy=200,coast[200].n+11
-  facing=-1
-  running=false
-  flight,height=0,0
+  facing,running,barked=-1,false,false
+  flight,height,charge=0,0,0
   fetch="waiting"
-  barked=false
-  charge=0
 end
 
 -- Follow the edge of a grove or the beach until a closer route opens.
@@ -51,7 +47,7 @@ function chase(x,y,stop)
   end
   for i=-2,5 do
     local a=detour+i/8
-    if step(cos(a)*1.6,sin(a)*1.6) then
+    if step(direction(a,1.6)) then
       detour=a
       return
     end
@@ -83,7 +79,7 @@ function play_fetch()
     local d=box_distance(px-ballx,py-bally)
     if d>28 then
       fetch="chase"
-    elseif (d<=7 and btn(5)) or (d<=3 and wait_ball==0) then
+    elseif d<=7 and btn(5) or d<=3 and wait_ball==0 then
       if hearts==2 then hearts=3 end
       fetch="held"
     end
@@ -137,9 +133,9 @@ function play_fetch()
       rebounded=false
       release_h=2+charge/9
       height=release_h
-      duration=6+flr(charge/2)
+      duration=6+charge\2
       flight=duration
-      vx,vy=cos(foot_heading)*3.15,sin(foot_heading)*3.15
+      vx,vy=direction(foot_heading,3.15)
       charge=0
       fetch="chase"
     end
@@ -148,7 +144,7 @@ end
 
 function draw_fetch()
   local x,y,s=flr(dogx),flr(dogy),facing
-  local wag=flr(tick%8/4)
+  local wag=tick%8\4
   local stride=running and 1-wag or 0
   local k=ground(x,y)
   -- Two tail positions and a raised stride, on land and in water.

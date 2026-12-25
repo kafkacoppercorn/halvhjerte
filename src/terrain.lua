@@ -173,7 +173,7 @@ local hut_x,hut_y=356,-165
 
 function walkable(x,y)
   if ashore==final_isle and abs(x-hut_x)<12 and abs(y-hut_y)<5 then return false end
-  if ashore==lake_isle and abs(x-fx)<3 and abs(y-fy)<3 then return false end
+  if ashore==lake_isle and box_distance(x-fx,y-fy)<3 then return false end
   local k=ground(x,y)
   return k!=0 and k!=3 and k!=14
 end
@@ -183,6 +183,7 @@ end
 local details=split("0,0,0,0,0,0,215,216,216,0,0,0,212,213,214,0,0,0,0,0,0,0,0,0,0,0,0,211,211,211,217,0,0,209,210,210,0,0,0,0,0,0,208,208,208")
 
 function draw_terrain(cx,cy)
+  camera(cx-64,cy-64)
   for x=max(-ashore.width,cx-64),min(ashore.width,cx+63) do
     local c=coast[x]
     line(x,c.n-5,x,c.s+5,12)
@@ -192,10 +193,10 @@ function draw_terrain(cx,cy)
     end
   end
   -- stagger detail in world space so it stays still under the camera
-  for j=flr((cy-68)/6)*6,cy+72,6 do
-    for i=flr((cx-68)/6)*6,cx+68,6 do
+  for j=(cy-68)\6*6,cy+72,6 do
+    for i=(cx-68)\6*6,cx+68,6 do
       local a=flr(1000*sin(i/97+j/71))%43
-      local x,y=i+a%5,j+flr(a/5)%5
+      local x,y=i+a%5,j+a\5%5
       local k=ground(x,y)
       if k==0 or k==3 or k==12 then
         local w=sin(a/43+tick/96)
