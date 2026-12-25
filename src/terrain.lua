@@ -213,7 +213,7 @@ end
 
 -- A short spray of flecks stays behind in the surface just crossed.
 -- Indexed by ground colour + 1. Zero leaves no trail.
-local flecks=split("0,0,0,7,9,0,0,0,0,4,0,2,7,0,0")
+local flecks=split("7,0,0,7,9,0,0,0,0,4,0,2,7,0,0")
 
 function stir(x,y)
   local col=flecks[ground(x,y)+1]

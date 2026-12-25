@@ -1,14 +1,17 @@
-local bankx,banky,drifting,detour,hitx,hity
-
 function meet_dog()
-  drifting,detour,hearts=false
+  hearts=nil
   dogx,dogy=200,coast[200].n+11
   facing,running,barked=-1,false,false
   flight,height,charge=0,0,0
   fetch="waiting"
 end
 
--- Follow the beach until a closer route opens.
+-- Cross the shoreline or tree line before picking up or dropping the ball.
+local function boundary(x,y)
+  local k=ground(x,y)
+  if k==0 or k==14 then return k end
+end
+
 function chase(x,y,stop)
   local dx,dy=x-dogx,y-dogy
   local d=box_distance(dx,dy)
@@ -18,42 +21,13 @@ function chase(x,y,stop)
     sfx(0)
     sfx(1)
   end
-  -- Cross the tree line before picking up or setting down the ball.
-  if d<=stop and (ground(dogx,dogy)==14)==(ground(x,y)==14) then
-    detour=nil
-    return true
-  end
+  if d<=stop and boundary(dogx,dogy)==boundary(x,y) then return true end
   local k=min(1,1.6/d)
-  local function step(u,v)
-    if ground(dogx+u,dogy+v)==0 then return end
-    if abs(u)>0.5 then facing=sgn(u) end
-    stir(dogx,dogy)
-    dogx+=u
-    dogy+=v
-    running=true
-    return true
-  end
-  -- Compare against the same starting point even when the target moves.
-  if detour and d>=box_distance(x-hitx,y-hity) then
-    for i=1,d,2 do
-      if ground(dogx+dx/d*i,dogy+dy/d*i)==0 then break end
-      if i+2>d then detour=nil end
-    end
-  else
-    detour=nil
-  end
-  if not detour then
-    if step(dx*k,dy*k) then return end
-    detour=atan2(dx,dy)
-    hitx,hity=dogx,dogy
-  end
-  for i=-2,5 do
-    local a=detour+i/8
-    if step(direction(a,1.6)) then
-      detour=a
-      return
-    end
-  end
+  if abs(dx*k)>0.5 then facing=sgn(dx) end
+  stir(dogx,dogy)
+  dogx+=dx*k
+  dogy+=dy*k
+  running=true
 end
 
 function play_fetch()
@@ -90,26 +64,12 @@ function play_fetch()
   else
     if flight>0 then
       flight-=1
-      -- Keep the last point ashore for the surf. Pines don't stop a throw.
-      for i=1,4 do
-        ballx+=vx/4
-        bally+=vy/4
-        if ground(ballx,bally)!=0 then bankx,banky=ballx,bally end
-      end
+      ballx+=vx
+      bally+=vy
       local f=flight/duration
       height=f*(release_h+(1-f)*duration*3)
     end
-    -- Guide the dog to the last point ashore while the surf brings it back.
-    drifting=flight==0 and ground(ballx,bally)==0
-    if drifting then
-      local x,y=bankx-ballx,banky-bally
-      local k=min(1,(0.44+0.32*sin(tick/48))/max(0.1,box_distance(x,y)))
-      ballx+=x*k
-      bally+=y*k
-    elseif flight==0 then
-      bankx,banky=ballx,bally
-    end
-    if chase(bankx,banky,2) and flight==0 and not drifting then
+    if chase(ballx,bally,2) and flight==0 then
       fetch="return"
     end
   end
@@ -119,7 +79,6 @@ function play_fetch()
     if btn(5) then
       charge=min(36,charge+1)
     elseif charge>0 then
-      bankx,banky=ballx,bally
       release_h=2+charge/9
       height=release_h
       duration=6+charge\2
@@ -151,7 +110,7 @@ function draw_fetch()
   elseif fetch=="held" then
     b-=2+charge/9
     line(px+1,py-2,a,b,4)
-  elseif drifting then
+  elseif flight==0 and ground(a,b)==0 then
     line(a-3,b+1,a+3,b+1,7)
     b+=sin(tick/48)
   elseif fetch=="chase" then
