@@ -10,7 +10,8 @@ end
 function move_boat()
   turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
-  if btn(2) then
+  -- Keyboard A shares player two's X input.
+  if btn(5,1) or btn(4) then
     speed=min(1,speed+0.05)
   else
     speed=max(0,speed-0.035)

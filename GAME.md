@@ -16,7 +16,7 @@ The game opens close behind a small wooden sailboat. A young man sits just right
 
 ### Sailing controls, steering and debug mode
 
-Hold Up to sail in the direction the bow points. The boat accelerates to one pixel per frame at 30 fps and coasts to rest on release. Debug mode starts off each run. Press Enter or P and select Debug Mode with X to toggle it. The pause menu stays open and shows the new setting. With debug mode on, hold X at sea to multiply travel by ten while sailing or coasting. Release X to resume normal speed. Remove the debug toggle and boost before release. Left and Right steer even at rest. Turning builds to 90 degrees per second over about a quarter second and eases back to zero on release. Reversing the rudder takes time to overcome the existing turn. The camera turns with the boat. Foam drifts outward in world space and projects into two trails that curve as the boat turns.
+Hold A on the keyboard or the PICO-8 O button to sail in the direction the bow points. The boat accelerates to one pixel per frame at 30 fps and coasts to rest on release. Debug mode starts off each run. Press Enter or P and select Debug Mode with X to toggle it. The pause menu stays open and shows the new setting. With debug mode on, hold X at sea to multiply travel by ten while sailing or coasting. Release X to resume normal speed. Remove the debug toggle and boost before release. Left and Right steer even at rest. Turning builds to 90 degrees per second over about a quarter second and eases back to zero on release. Reversing the rudder takes time to overcome the existing turn. The camera turns with the boat. Foam drifts outward in world space and projects into two trails that curve as the boat turns.
 
 ### Compass and island markers
 
@@ -44,7 +44,7 @@ Reveal the second island’s single high peak over the horizon before its lower 
 
 ### Landing, walking and boarding
 
-Within 48 units of any island centre, stop and switch to a scrolling north-up view inspired by the sparse overhead landscapes of Liquiddream’s Low Mem Sky. At the centre, just five pixels suggest the sailor, with a red shirt and a single dark pixel that shifts as he walks. Always land at the centre of the southern beach facing north, regardless of the approach. Place the sailor nine pixels inland and the boat six pixels offshore. Wait for the sailing input to change before walking so a held direction cannot take him straight back aboard. Explore by landmarks alone.
+Within 48 units of any island centre, stop and switch to a scrolling north-up view inspired by the sparse overhead landscapes of Liquiddream’s Low Mem Sky. At the centre, just five pixels suggest the sailor, with a red shirt and a single dark pixel that shifts as he walks. Always land at the centre of the southern beach facing north, regardless of the approach. Place the sailor nine pixels inland and the boat six pixels offshore. Wait for the directional input to change before walking so a held direction cannot take him straight back aboard. Explore by landmarks alone.
 
 Use the arrows to walk in eight directions at one pixel per frame. The sea, lake and pine woods block the sailor. River water, mud, flowers and wheat leave a short broken trail like the pink-water wake in Low Mem Sky. The dog leaves the same trail on those surfaces and a matching wake when swimming in the lake. Emit two tiny flecks per moving frame at the previous foot position, one pale and one coloured for the surface. They drift apart and disappear independently after 10–23 frames. Sand and grass leave no trail.
 
