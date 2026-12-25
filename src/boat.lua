@@ -10,8 +10,7 @@ end
 function move_boat()
   turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
-  -- Keyboard A shares player two's X input.
-  if btn(5,1) or btn(4) then
+  if btn(5) then
     speed=min(1,speed+0.05)
   else
     speed=max(0,speed-0.035)
@@ -19,7 +18,7 @@ function move_boat()
   local u,v=direction(heading)
   local distance=speed
   -- Playtesting only: remove this boost before release.
-  if debug_mode and btn(5) then distance*=10 end
+  if debug_mode and btn(4) then distance*=10 end
   local dx,dy=u*distance,v*distance
   bx+=dx/sea_scale
   by+=dy/sea_scale

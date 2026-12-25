@@ -4,7 +4,7 @@ printh("budget expect sailing approach walking horizon meadow following markers"
 
 function budget_scenes()
   local original=btn
-  local key=4
+  local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
   for i=1,30 do _update() end
   budget_sample("sailing")
@@ -16,7 +16,7 @@ function budget_scenes()
   key=0
   _update()
   if ashore then budget_sample("walking") end
-  ashore,by,heading,speed,sailed,key=false,1500/sea_scale,0.75,1,1499,4
+  ashore,by,heading,speed,sailed,key=false,1500/sea_scale,0.75,1,1499,5
   _update()
   budget_sample("horizon")
   by=ghost_isle.y-47/sea_scale
@@ -39,10 +39,10 @@ printh("budget expect lake bite catch return_trip fourth_island departure fifth_
 
 function budget_scenes()
   local original=btn
-  local key=4
+  local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
   local function arrive(y,trip,isle)
-    ashore,by,heading,speed,sailed,key=false,y,0.75,1,trip-1,4
+    ashore,by,heading,speed,sailed,key=false,y,0.75,1,trip-1,5
     _update()
     by=isle.y-47/sea_scale
     _update()
@@ -93,7 +93,7 @@ function budget_scenes()
   end
   ashore,by,heading=false,final_isle.y-55/sea_scale,0.75
   budget_sample("hut_approach")
-  bx,by,heading,speed,key=32767.95,1700,0,1,4
+  bx,by,heading,speed,key=32767.95,1700,0,1,5
   budget_sample("open_sea")
   btn=original
 end
