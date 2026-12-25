@@ -4,7 +4,7 @@
 printh("budget expect sailing approach walking horizon meadow following markers")
 
 function budget_scenes()
-  intro=1162
+  intro=1214
   local original=btn
   local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
@@ -41,7 +41,7 @@ end
 printh("budget expect lake bite catch return_trip fourth_island departure fifth_island hut hut_approach open_sea")
 
 function budget_scenes()
-  intro=1162
+  intro=1214
   local original=btn
   local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
@@ -97,9 +97,9 @@ printh("budget expect lightning mist clearing greeting reunion cabin")
 function budget_scenes()
   intro=23
   budget_sample("lightning")
-  intro=936
+  intro=988
   budget_sample("mist")
-  intro=1162
+  intro=1214
   for i=1,5 do
     by-=trips[i]/64
     explore(trips[i])

@@ -23,7 +23,7 @@ local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,
 52,68,68,77,69,85,91,101,88,103,103,122]])
 
 function storm(t)
-  if t<462 then
+  if t<514 then
     local f=t-flash
     cls()
     if f<10 then
@@ -40,7 +40,7 @@ function storm(t)
     return
   end
   -- Half-speed fade and fog, with the sea still moving at normal speed.
-  t=165+(t-462)/2
+  t=165+(t-514)/2
   if t<305 then
     local f=min(63,(t-165)\2)
     local i=f\16+1

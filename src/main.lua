@@ -20,7 +20,7 @@ end
 
 function _update()
   tick=(tick+1)%768
-  if intro<1162 then
+  if intro<1214 then
     intro+=1
     local n=thunder[intro]
     if n then
@@ -47,7 +47,7 @@ function _update()
 end
 
 function _draw()
-  if intro<1162 then
+  if intro<1214 then
     storm(intro)
   elseif ashore then
     if scene then clearing() else draw_shore() end
