@@ -16,7 +16,7 @@ The game opens close behind a small wooden sailboat. A young man sits just right
 
 ### Sailing controls, steering and debug mode
 
-Hold X to sail in the direction the bow points. The boat accelerates to one pixel per frame at 30 fps and coasts to rest on release. Debug mode starts off each run. Press Enter or P and select Debug Mode with X to toggle it. The pause menu stays open and shows the new setting. With debug mode on, hold O at sea to multiply travel by ten while sailing or coasting. Release O to resume normal speed. Remove the debug toggle and boost before release. Left and Right steer even at rest. Turning builds to 90 degrees per second over about a quarter second and eases back to zero on release. Reversing the rudder takes time to overcome the existing turn. The camera turns with the boat. Foam drifts outward in world space and projects into two trails that curve as the boat turns.
+Hold X to sail in the direction the bow points. The boat accelerates to one pixel per frame at 30 fps and coasts to rest on release. Debug mode starts off each run. Press Enter or P and select Debug Mode with X to toggle it. The pause menu stays open and shows the new setting. With debug mode on, holding X both sails and multiplies travel by ten. Release X to coast at normal speed. Remove the debug toggle and boost before release. Left and Right steer even at rest. Turning builds to 90 degrees per second over about a quarter second and eases back to zero on release. Reversing the rudder takes time to overcome the existing turn. The camera turns with the boat. Foam drifts outward in world space and projects into two trails that curve as the boat turns.
 
 ### Compass and island markers
 

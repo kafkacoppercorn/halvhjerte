@@ -18,7 +18,7 @@ function move_boat()
   local u,v=direction(heading)
   local distance=speed
   -- Playtesting only: remove this boost before release.
-  if debug_mode and btn(4) then distance*=10 end
+  if debug_mode and btn(5) then distance*=10 end
   local dx,dy=u*distance,v*distance
   bx+=dx/sea_scale
   by+=dy/sea_scale
