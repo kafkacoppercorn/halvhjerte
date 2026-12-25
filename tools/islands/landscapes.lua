@@ -1,4 +1,6 @@
--- Drafts only. North and south shoreline samples run west to east at
+-- tools/landscapes.py packs the first three patch lists. The remaining
+-- design studies are historical. The live shorelines are in src/terrain.lua.
+-- North and south shoreline samples run west to east at
 -- 76-pixel intervals. Patches use the game's x,y,rx,ry,colour convention.
 -- The optional third profile is a wadeable river, starting at x=-608.
 local islands={

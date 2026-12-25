@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-source = (root / 'design/islands/landscapes.lua').read_text()
+source = (root / 'tools/islands/landscapes.lua').read_text()
 cart = root / 'halvhjerte.p8'
 head, tail = cart.read_text().split('__map__\n')
 data, audio = tail.split('__sfx__\n')
