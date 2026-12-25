@@ -1,26 +1,5 @@
 local bearings=split("e,ne,n,nw,w,sw,s,se")
 
-local function mark_island(isle,icon,rows)
-  local delta=(heading-atan2(isle.x-bx,isle.y-by)+0.5)%1-0.5
-  local x=64+mid(-43,flr(delta*160+0.5),43)
-  -- Stack close markers without shifting either bearing.
-  local dy=0
-  while rows[x+dy*16] do dy+=10 end
-  for i=x-11,x+11 do rows[i+dy*16]=true end
-  if abs(delta)*160>43 then
-    for i=0,2 do
-      local a=x+sgn(delta)*(7+i)
-      line(a,17+i+dy,a,21-i+dy,1)
-    end
-  end
-  -- Slot 5 carries black details so colour 0 stays transparent.
-  pal(5,0)
-  -- The hut roof begins immediately below the ninth row.
-  local n=isle.visited and 150+icon*2 or 184
-  sspr(n%16*8,(n\16)*8,11,9,x-5,15+dy)
-  pal(5,5)
-end
-
 local frame=sketch([[3,1,18,2,110,14
 4,9,19,2,109,13
 1,4,20,12,108,12
@@ -47,8 +26,31 @@ function draw_compass()
   end
   clip()
   needle(0,0)
-  local rows={}
+
+  -- Sort by the signed bearing before clamping to the screen.
+  local order,x={},3
   for i,isle in ipairs(islands) do
-    mark_island(isle,i,rows)
+    insert_by_depth(order,{
+      z=80-(pos-atan2(isle.x-bx,isle.y-by)*160+80)%160,
+      n=isle.visited and 150+i*2 or 184
+    })
   end
+  pal(5,0)
+  for i,o in ipairs(order) do
+    -- Split a cluster's displacement across both sides of its bearings.
+    local z=o.z
+    for j=i+1,#order do
+      z=max(z,order[j].z+12*(j-i))
+    end
+    x=mid(x+12,64.5-(o.z+z)/2,113-(#order-i)*12)
+    if abs(o.z)>43 then
+      for j=0,2 do
+        local a=64-sgn(o.z)*(56+j)
+        line(a,17+j,a,21-j,1)
+      end
+    end
+    local n=o.n
+    sspr(n%16*8,(n\16)*8,11,9,x-5,15)
+  end
+  pal(5,5)
 end
