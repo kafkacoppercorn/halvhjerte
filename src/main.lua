@@ -25,6 +25,12 @@ function _init()
 end
 
 function _update()
+  chart_isle=nil
+  if home.visited and not ashore and btn(4) then
+    for isle in all(route) do
+      if not isle.visited then chart_isle=isle return end
+    end
+  end
   tick=(tick+1)%768
   if intro<1274 then
     intro+=1
@@ -54,7 +60,9 @@ function _update()
 end
 
 function _draw()
-  if intro<1274 then
+  if chart_isle then
+    chart(chart_isle)
+  elseif intro<1274 then
     storm(intro)
   elseif ashore then
     if scene then clearing() else draw_shore() end

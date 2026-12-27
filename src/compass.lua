@@ -11,47 +11,43 @@ local needle=sketch([[1,8,62,1,66,1
 1,8,64,3,64,3
 1,8,64,11,64,11]])
 
+local corners=sketch([[5,4,9,11,3
+5,4,118,11,3
+5,4,9,116,3
+5,4,118,116,3]])
+
 local function chart(isle)
   cls(1)
-  circfill(64,64,59,12)
-  for r=20,60,20 do circ(64,64,r,1) end
-  circ(64,64,61,9)
-  for i=0,31 do
-    local u,v=direction(i/32)
-    line(64+59*u,64+59*v,64+56*u,64+56*v,1)
+  for x=3,124 do
+    local k=sin(x/19)*1.5+sin(x/7)
+    line(x,4+k,x,124-k,4)
+    line(x,5+k,x,122-k,15)
   end
-  local x,y=isle.x-bx,isle.y-by
-  local a=atan2(x,y)-heading+0.25
-  local range=sqrt(min(64,abs(x))^2+min(64,abs(y))^2)
-  local d=min(48,17+range*0.65)
-  local u,v=direction(a)
-  local ink=v<0 and abs(u)*range<0.7 and 10 or 8
-  for i=0,3 do line(61+i,4+i,67-i,4+i,ink) end
-  for i=11,d-7,4 do pset(64+u*i,64+v*i,7) end
-  x,y=64+u*d,64+v*d
-  circfill(x,y,6,9)
-  circfill(x,y,5,2)
-  print("?",x-1,y-2,7)
-  spr(222,58,58,2,2)
-  line(64,55,64,51,ink)
+  for i=1,82 do pset(5+i*79%118,7+i*i%114,9) end
+  rect(7,9,120,118,4)
+  rect(9,11,118,116,9)
+  corners(0,0)
+  for i=1,20 do spr(229,13+i*37%96,14+i*53%93) end
+  local rose=bx<10 and by>28 and 96 or 15
+  spr(190,rose,93,2,2)
+  print("n",rose+6,86,4)
+
+  -- North up. Widen the sheet only when the boat strays beyond the islands.
+  local x,y=bx-34,by-15
+  local s=45/max(36,box_distance(x,y))
+  local a,b=57+(isle.x-34)*s,60+(isle.y-15)*s
+  x,y=57+x*s,60+y*s
+  if box_distance(x-a,y-b)<12 then
+    spr(235,a+6,b+3)
+    pset(x+7,y+4,1)
+  else
+    spr(254,a,b,2,1)
+    spr(144,x,y,2,1)
+    spr(249,a,b,2,1)
+  end
 end
 
 function draw_compass()
-  local target
-  for isle in all(route) do
-    if not isle.visited then target=isle break end
-  end
-  if target and home.visited then
-    if btn(4) then
-      read_map=true
-      chart(target)
-      return
-    end
-    if not read_map then
-      rectfill(36,117,91,125,1)
-      print("hold z for map",37,119,7)
-    end
-  end
   local pos=heading*160
   frame(0,0)
   clip(21,3,87,9)
