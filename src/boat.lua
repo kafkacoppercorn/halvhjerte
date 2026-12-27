@@ -1,7 +1,10 @@
 function move_boat()
   turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
+  local moving=speed>0.15
   speed=mid(0,speed+(btn(5) and 0.05 or -0.035),1)
+  -- Follow the visible wake through acceleration and coasting.
+  if moving!=(speed>0.15) then sfx(moving and 12 or 11,3) end
   local u,v=direction(heading)
   -- Playtest boost.
   local distance=debug_mode and btn(5) and speed*10 or speed

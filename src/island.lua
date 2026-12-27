@@ -9,6 +9,7 @@ function check_landing(isle)
     px,py=mooring,coast[mooring].s-9
     steps,trail,speed,turn_rate,wake=0,{},0,0,{}
     sfx(10,-2)
+    sfx(-1,3)
     pal(shore_palette,1)
     isle.visited=true
     if isle==home then
