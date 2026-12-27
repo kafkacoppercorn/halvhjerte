@@ -36,8 +36,7 @@ function fish(dx,dy)
       if score>best and aim(a,b) then best=score end
     end
     if not u then return end
-    rod,length,reach,caught="back",14,0,false
-    steps=0
+    rod,length,reach,caught,steps="back",14,0,false,0
   end
   if rod=="back" then
     if dx!=0 or dy!=0 then
@@ -86,9 +85,8 @@ local function tackle(a,b,x,y,shake,hooked,bend)
     pset(x,y+1,7)
   end
   if bend then
-    local mx,my=(a+x)/2,(b+y-1)/2
-    mx+=flr((b+1-y)*0.04+0.5)
-    my+=flr((x-a)*0.04+0.5)
+    local mx=(a+x)/2+flr((b+1-y)*0.04+0.5)
+    local my=(b+y-1)/2+flr((x-a)*0.04+0.5)
     line(a,b,mx,my,7)
     a,b=mx,my
   end
@@ -110,15 +108,10 @@ function update_fisherman()
   if encounter==next_bite then encounter=60 end
 end
 
-local function draw_fisherman()
+function draw_fishing()
   local t=encounter
   local hooked=t>=90 and t<165
-  local d=30
-  if hooked then
-    d=max(2,120-t)
-  elseif t>=165 and t<180 then
-    d=6+(t-165)*1.6
-  end
+  local d=hooked and max(2,120-t) or t>=165 and t<180 and 6+(t-165)*1.6 or 30
 
   -- A blue coat and a broad straw hat.
   fisherman(fx,fy)
@@ -126,17 +119,13 @@ local function draw_fisherman()
   line(fx+1,fy-1,fx+3,tip,4)
   pset(fx+3,tip,9)
   local shake=t>=60 and t<90 and sin(t/4)*2 or 0
-  local pull=hooked and max(0,6-d) or 0
-  tackle(fx+3,tip,fx-pull,fy-d,shake,hooked)
+  tackle(fx+3,tip,fx-max(0,6-d),fy-d,shake,hooked)
 
   -- Leave a gap down the middle so the bite stays visible.
   if not next_bite and t>=0 and t<135 then
     draw_hearts(fx,fy,2+max(0,t-119),20)
   end
-end
 
-function draw_fishing()
-  draw_fisherman()
   if not rod then return end
   local back=rod=="back"
   local r=back and -length/5 or 7

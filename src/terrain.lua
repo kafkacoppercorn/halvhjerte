@@ -199,10 +199,6 @@ local function build_shore(isle,index)
   end
 end
 
-function init_shores()
-  for i,isle in ipairs(route) do build_shore(isle,i) end
-end
-
 function ground(x,y)
   local c=coast[flr(x)]
   y=flr(y)

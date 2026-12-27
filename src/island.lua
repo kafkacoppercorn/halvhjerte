@@ -3,15 +3,11 @@ local mooring
 function check_landing(isle)
   local x,y=island_offset(isle)
   if box_distance(x,y)<48 and x*x+y*y<=2304 then
-    ashore=isle
-    coast=isle.coast
-    landing_input=btn()&15
-    heading=isle.departure or atan2(-x,-y)
-    foot_heading=0.25
+    ashore,coast,landing_input=isle,isle.coast,btn()&15
+    heading,foot_heading=isle.departure or atan2(-x,-y),0.25
     mooring=isle==ghost_isle and -276 or 0
     px,py=mooring,coast[mooring].s-9
-    steps=0
-    trail={}
+    steps,trail,speed,turn_rate,wake=0,{},0,0,{}
     pal(shore_palette,1)
     isle.visited=true
     if isle==home then
@@ -20,12 +16,9 @@ function check_landing(isle)
       fetch=nil
       if isle==lake_isle then encounter,next_bite=-1 end
       if isle==ghost_isle then
-        gx,gy,following,ghost_gap=-222,-246,false,10
-        ghost_hearts=2
+        gx,gy,following,ghost_gap,ghost_hearts=-222,-246,false,10,2
       end
     end
-    speed,turn_rate=0,0
-    wake={}
   end
 end
 
@@ -78,9 +71,9 @@ function draw_shore()
 
   if ashore==flower_isle then draw_garden() end
 
-  local m=coast[mooring].s+6+sin(tick/96)
-  spr(222,mooring-6,m-6,2,2)
-  pennant(mooring,m-6,4)
+  local m=coast[mooring].s+sin(tick/96)
+  spr(222,mooring-6,m,2,2)
+  pennant(mooring,m,4)
 
   for p in all(trail) do pset(p[1],p[2],p[6]) end
   if ashore==ghost_isle then draw_ghost() end

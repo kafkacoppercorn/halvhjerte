@@ -72,66 +72,6 @@ end
 local lip=sketch([[1,2,0,1,0,1
 1,11,0,0,0,0]])
 
-function draw_rock(o,u,v,s)
-  local function project(dx,dy,h)
-    local z,side=relative(dx,dy,u,v)
-    local s=96/(o.z+z)
-    return {x=flr(64.5+(o.side+side)*s),y=flr(44.5+(25-h)*s)}
-  end
-  local base,cap={},{}
-  for p in all(o.rim) do
-    add(base,project(p.x,p.y,2))
-    add(cap,project(p.x*0.49+o.lean,p.y*0.49,p.h))
-  end
-  local top=project(o.lean,0,o.h*1.04)
-  for i=1,8 do
-    local j=i%8+1
-    local a,b,c,d=base[i],base[j],cap[j],cap[i]
-    if b.x>a.x then
-      local shade=shadow[i]
-      face(a,b,c,shade)
-      face(a,c,d,light[i])
-      if o.h>12 then
-        local m,n=(d.x+c.x)/2,(d.y+c.y)/2
-        local h=min(o.h*0.18,7)*s
-        line(m,n,m-1,n+h,2)
-        line(m+1,n,m,n+h*0.65,2)
-        line(d.x,d.y,d.x,d.y+h*0.6,14)
-        line(a.x,a.y,a.x+1,a.y-h,shade)
-      end
-      lip(d.x,d.y,c.x,c.y)
-      line(a.x,a.y,b.x,b.y,14)
-    end
-  end
-  for i=1,8 do
-    local a,b=cap[i],cap[i%8+1]
-    if (b.x-a.x)*(top.y-a.y)<(top.x-a.x)*(b.y-a.y) then
-      face(a,b,top,i<5 and 2 or 11)
-    end
-  end
-end
-
-function beach(side,z)
-  local surf=42+sin(tick/64)
-  for y=max(45,44+2400\(z+46)),min(127,44+2400/max(1,z-46)) do
-    local s=(y-44)/25
-    local dz=96/s-z
-    local x=64+side*s
-    local function strip(r,c)
-      if abs(dz)<r then
-        local w=sqrt(r*r-dz*dz)*s
-        line(x-w,y,x+w,y,c)
-      end
-    end
-    strip(46,12)
-    strip(surf,7)
-    strip(40,9)
-    strip(39,15)
-    strip(31,11)
-    strip(27,2)
-  end
-end
-
 function island_offset(isle)
   -- Clamp before scaling to avoid overflow.
   return mid(-16,isle.x-bx,16)*sea_scale,mid(-16,isle.y-by,16)*sea_scale
@@ -172,6 +112,13 @@ local function insert_by_depth(order,o)
   add(order,o,k)
 end
 
+local rings=number_rows([[46,12
+42,7
+40,9
+39,15
+31,11
+27,2]])
+
 local function draw_isle(isle)
   local z,side=isle.z,isle.side
   if z<1 or z>575 or abs(side)>z*0.67+58 then return end
@@ -187,7 +134,22 @@ local function draw_isle(isle)
       camera(0,-drop)
     end
   end
-  beach(side,z)
+
+  -- Moving surf.
+  rings[2][1]=42+sin(tick/64)
+  for y=max(45,44+2400\(z+46)),min(127,44+2400/max(1,z-46)) do
+    local s=(y-44)/25
+    local dz=96/s-z
+    local x=64+side*s
+    for ring in all(rings) do
+      local r,c=unpack(ring)
+      if abs(dz)<r then
+        local w=sqrt(r*r-dz*dz)*s
+        line(x-w,y,x+w,y,c)
+      end
+    end
+  end
+
   local u,v=direction(heading-isle.rotation)
   local order={}
   for o in all(isle.rocks) do
@@ -205,7 +167,42 @@ local function draw_isle(isle)
       local h=18*s*o.r
       sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)
     else
-      draw_rock(o,u,v,s)
+      local function project(dx,dy,h)
+        local z,side=relative(dx,dy,u,v)
+        local s=96/(o.z+z)
+        return {x=flr(64.5+(o.side+side)*s),y=flr(44.5+(25-h)*s)}
+      end
+      local base,cap={},{}
+      for p in all(o.rim) do
+        add(base,project(p.x,p.y,2))
+        add(cap,project(p.x*0.49+o.lean,p.y*0.49,p.h))
+      end
+      local top=project(o.lean,0,o.h*1.04)
+      for i=1,8 do
+        local j=i%8+1
+        local a,b,c,d=base[i],base[j],cap[j],cap[i]
+        if b.x>a.x then
+          local shade=shadow[i]
+          face(a,b,c,shade)
+          face(a,c,d,light[i])
+          if o.h>12 then
+            local m,n=(d.x+c.x)/2,(d.y+c.y)/2
+            local h=min(o.h*0.18,7)*s
+            line(m,n,m-1,n+h,2)
+            line(m+1,n,m,n+h*0.65,2)
+            line(d.x,d.y,d.x,d.y+h*0.6,14)
+            line(a.x,a.y,a.x+1,a.y-h,shade)
+          end
+          lip(d.x,d.y,c.x,c.y)
+          line(a.x,a.y,b.x,b.y,14)
+        end
+      end
+      for i=1,8 do
+        local a,b=cap[i],cap[i%8+1]
+        if (b.x-a.x)*(top.y-a.y)<(top.x-a.x)*(b.y-a.y) then
+          face(a,b,top,i<5 and 2 or 11)
+        end
+      end
     end
   end
   if drop>0 then
@@ -214,8 +211,7 @@ local function draw_isle(isle)
   end
 end
 
-function draw_land()
-  local u,v=direction(heading)
+function draw_land(u,v)
   local order={}
   for isle in all(islands) do
     local i,j=island_offset(isle)
@@ -223,5 +219,5 @@ function draw_land()
     isle.z+=44
     insert_by_depth(order,isle)
   end
-  for isle in all(order) do draw_isle(isle) end
+  foreach(order,draw_isle)
 end

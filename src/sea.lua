@@ -1,11 +1,4 @@
-function init_sea()
-  -- Wrap the 16x8 ocean map.
-  poke(0x5f38,16,8)
-  clouds={}
-  for i=1,10 do
-    add(clouds,{x=i*80+rnd(28),y=18+rnd(16),r=4+rnd(6)})
-  end
-end
+sea_scale=64
 
 local cumulus=sketch([[2,6,-2,0.5,2.6,0,0,1
 6,7,0,1,1
@@ -17,7 +10,7 @@ local bank=sketch([[2,7,-10,0.4,15,0,1,3
 6,7,5,0,0.8
 1,7,-10,0.65,-3,0.65]])
 
-function draw_sky()
+function draw_sea()
   cls(12)
   rectfill(0,0,127,4,3)
   fillp(0x5a5a)
@@ -37,10 +30,6 @@ function draw_sky()
     end
   end
   rectfill(0,43,127,43,6)
-end
-
-function draw_sea()
-  draw_sky()
   rectfill(0,44,127,48,3)
   local u,v=direction(heading)
   -- Camera 44 astern, 25 high, focal length 96.
@@ -66,4 +55,8 @@ function draw_sea()
       if h>0.85 and y>70 then pset(x+1,y-1,7) end
     end
   end
+
+  if #islands>0 then draw_land(u,v) end
+  draw_boat(u,v)
+  draw_compass()
 end

@@ -55,7 +55,7 @@ function draw_garden()
     -- Keep the sailor’s bubble clear of the fixed one when passing it.
     local dx,dy=px-bed_x,py-bed_y
     local x=dx-2
-    if dy<15 and dy>-41 then
+    if abs(dy+13)<28 then
       x=dx<-13 and min(-62,dx-29) or max(4,x)
     end
     spr(148,bed_x+x,py-33,4,4,x>=dx-2)

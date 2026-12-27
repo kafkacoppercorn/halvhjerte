@@ -27,8 +27,8 @@ function clearing()
   local pan=min(1,scene/16)
   draw_terrain(flr(304+24*pan),flr(py-(174+py)*pan))
   draw_hut()
-  for a=0x2c00+t*8,0x2c04+t*8,4 do
-    local u,v,k,s=peek(a,4)
+  for a=0,4,4 do
+    local u,v,k,s=peek(0x2c00+t*8+a,4)
     spr(s,256+u,-v+(py+155)*k/128)
   end
   pal(1,0)

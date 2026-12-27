@@ -1,9 +1,6 @@
 function meet_dog()
-  hearts=nil
-  dogx,dogy=288,-254
-  facing,running,barked=-1,false,false
-  flight,height,charge=0,0,0
-  fetch="waiting"
+  dogx,dogy,facing,running,barked=288,-254,-1,false,false
+  flight,height,charge,fetch,hearts=0,0,0,"waiting"
 end
 
 -- Cross the shoreline or tree line before picking up or dropping the ball.
@@ -46,9 +43,7 @@ function play_fetch()
       bally=py+(dogy-py)*0.55
       if not walkable(ballx,bally) then ballx,bally=px,py end
       if hearts==1 then hearts=2 end
-      fetch="drop"
-      wait_ball=8
-      barked=false
+      fetch,wait_ball,barked="drop",8,false
     end
   elseif fetch=="drop" then
     wait_ball=max(0,wait_ball-1)
@@ -84,8 +79,7 @@ function play_fetch()
       duration=6+charge\2
       flight=duration
       vx,vy=direction(foot_heading,3.15)
-      charge=0
-      fetch="chase"
+      charge,fetch=0,"chase"
     end
   end
 end
@@ -98,8 +92,7 @@ function draw_fetch()
     -- Wade in the river. In deep water only the tail moves.
     local swim=k==0 or k==3
     local stride=not swim and running and 1-wag or 0
-    local frame=swim and 227 or 224
-    spr(frame+wag+2*stride+(s<0 and 6 or 0),x-3,y-6)
+    spr(227-3*s+wag+2*stride+tonum(swim)*3,x-3,y-6)
     y+=swim and 1 or -stride
     pset(x+3*s,y-3,0)
     if hearts then draw_hearts(x,y,hearts,13) end
@@ -107,7 +100,7 @@ function draw_fetch()
   local a,b=ballx,bally
   if fetch=="waiting" or fetch=="return" then
     if k==14 then return end
-    a,b=x+3*s-(s<0 and 1 or 0),y-1
+    a,b=x+3.5*s-0.5,y-1
   elseif fetch=="held" then
     b-=2+charge/9
     line(px+1,py-2,a,b,4)

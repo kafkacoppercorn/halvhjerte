@@ -1,6 +1,13 @@
-local thunder={[24]=2,[55]=4,[180]=8,[294]=2,[318]=4,[372]=6,[444]=4}
+local thunder={}
+for r in all(number_rows([[24,2
+55,4
+180,8
+294,2
+318,4
+372,6
+444,4]])) do thunder[r[1]]=r[2] end
 local flash,bolt=-10,-3
-local sky=split("0,1,13,6,7")
+local sky=split("16,209,109,118")
 local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,112,113,107,112,124,129
 42,19,40,30,31,34,32,37,8,50
 75,60,91,57,96,59,114,52,119,53,129,48
@@ -25,13 +32,12 @@ local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,
 function storm(t)
   if t<574 then
     local f=t-flash
-    cls()
+    cls(f<2 and 13 or f<5 and 1 or 0)
     if f<10 then
-      cls(f<2 and 13 or f<5 and 1 or 0)
       for j=bolt,bolt+3 do
         local p=forks[j]
         for k=3,#p,2 do
-          local x,y,u,v=p[k-2],p[k-1],p[k],p[k+1]
+          local x,y,u,v=unpack(p,k-2,k+1)
           if j==bolt and f<5 then line(x+1,y,u+1,v,12) end
           line(x,y,u,v,f<5 and 7 or f<7 and 6 or 13)
         end
@@ -40,16 +46,13 @@ function storm(t)
     return
   end
   -- Half-speed fade and fog, with the sea still moving at normal speed.
-  t=165+(t-574)/2
+  t=t/2-122
   if t<305 then
     local f=min(63,(t-165)\2)
-    local i=f\16+1
     fillp(masks[f%16] or 0)
-    rectfill(0,0,127,127,f==63 and 0x77 or sky[i]+16*sky[i+1])
+    rectfill(0,0,127,127,f==63 and 0x77 or sky[f\16+1])
   else
     draw_sea()
-    draw_boat()
-    draw_compass()
     for x=0,127,2 do
       local y=150-(t-305)*1.6+12*sin(x/107+t/185)+7*sin(x/49-t/136)
       fillp()

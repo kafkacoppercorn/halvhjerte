@@ -30,7 +30,7 @@ local function box_distance(dx,dy)
 end
 
 local function axis(i)
-  return (btn(i+1) and 1 or 0)-(btn(i) and 1 or 0)
+  return tonum(btn(i+1))-tonum(btn(i))
 end
 
 -- Rows: tool, ink, offsets, optional unscaled y shifts.

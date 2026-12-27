@@ -49,8 +49,7 @@ function draw_compass()
         line(a,17+j,a,21-j,1)
       end
     end
-    local n=o.n
-    sspr(n%16*8,(n\16)*8,11,9,x-5,15)
+    sspr(o.n%16*8,(o.n\16)*8,11,9,x-5,15)
   end
   pal(5,5)
 end

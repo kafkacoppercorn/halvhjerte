@@ -9,13 +9,19 @@ function _init()
     return true
   end)
   pal(sea_palette,1)
-  tick,intro=0,0
-  init_sea()
-  init_boat()
+  tick,intro,sailed,ashore=0,0,0,false
+
+  -- Wrap the 16x8 ocean map.
+  poke(0x5f38,16,8)
+  clouds={}
+  for i=1,10 do
+    add(clouds,{x=i*80+rnd(28),y=18+rnd(16),r=4+rnd(6)})
+  end
+
+  bx,by,heading,speed,turn_rate,wake=0,0,0.25,0,0,{}
+  widths=split("0,1,2,3,3.8,4.4,5,5.4,5.8,6,6.2,6.4,6.5,6.5,6.5,6.4,6.3,6.2,6,5.8,5.6,5.4,5")
   init_land()
-  sailed=0
-  init_shores()
-  ashore=false
+  for i,isle in ipairs(route) do build_shore(isle,i) end
 end
 
 function _update()
@@ -41,7 +47,7 @@ function _update()
     if ashore==lake_isle then update_fisherman() end
   else
     explore(move_boat())
-    for isle in all(islands) do check_landing(isle) end
+    foreach(islands,check_landing)
   end
   tend()
 end
@@ -53,8 +59,5 @@ function _draw()
     if scene then clearing() else draw_shore() end
   else
     draw_sea()
-    draw_land()
-    draw_boat()
-    draw_compass()
   end
 end
