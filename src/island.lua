@@ -8,7 +8,6 @@ function check_landing(isle)
     mooring=isle==ghost_isle and -276 or 0
     px,py=mooring,coast[mooring].s-9
     steps,trail,speed,turn_rate,wake=0,{},0,0,{}
-    sfx(10,-2)
     sfx(-1,3)
     pal(shore_palette,1)
     isle.visited=true
@@ -43,7 +42,6 @@ function walk()
     local u,v=direction(heading,53)
     bx,by=ashore.x+u/sea_scale,ashore.y+v/sea_scale
     ashore=false
-    sfx(10)
     pal(sea_palette,1)
   else
     local ox,oy=px,py
