@@ -9,7 +9,7 @@ function _init()
     return true
   end)
   pal(sea_palette,1)
-  tick,intro,sailed,ashore=0,0,0,false
+  tick,intro,ashore=0,0,false
 
   -- Wrap the 16x8 ocean map.
   poke(0x5f38,16,8)
@@ -47,8 +47,8 @@ function _update()
     if ashore==ghost_isle then follow_ghost() end
     if ashore==lake_isle then update_fisherman() end
   else
-    explore(move_boat())
-    foreach(islands,check_landing)
+    move_boat()
+    foreach(route,check_landing)
   end
   tend()
 end

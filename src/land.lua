@@ -2,7 +2,6 @@ local light=split("1,14,5,13,6,13,5,14")
 local shadow=split("1,1,14,5,13,5,14,1")
 
 function init_land()
-  islands={}
   -- x,y,scale for trees or x,y,radius,height,lean for cliffs.
   local function island(data,departure)
     local rocks={}
@@ -46,7 +45,18 @@ function init_land()
 6,13,0.8]])
   add(final_isle.rocks,{x=23,y=-10,hut=true})
   route={home,ghost_isle,lake_isle,flower_isle,final_isle}
-  trips=split("100,1500,2000,2500,3000")
+  local x,y=0,0
+  for i,p in ipairs(number_rows([[0,-630
+1200,900
+1600,-1200
+1500,2000
+-2400,1800]])) do
+    local dx,dy=unpack(p)
+    x+=dx/sea_scale
+    y+=dy/sea_scale
+    local isle=route[i]
+    isle.x,isle.y,isle.rotation=x,y,atan2(dx,dy)-0.25
+  end
 end
 
 -- Split at the middle vertex.
@@ -75,35 +85,6 @@ local lip=sketch([[1,2,0,1,0,1
 function island_offset(isle)
   -- Clamp before scaling to avoid overflow.
   return mid(-16,isle.x-bx,16)*sea_scale,mid(-16,isle.y-by,16)*sea_scale
-end
-
-function explore(distance)
-  local n=#islands+1
-  local dest=route[n]
-  if not dest or n>1 and not route[n-1].visited then return end
-  sailed+=distance
-  if sailed<trips[n] then return end
-  sailed=0
-
-  local a,best=heading,-1
-  for turn in all(split("0,0.07,-0.07,0.035,-0.035")) do
-    local b=heading+turn
-    local u,v=direction(b)
-    local gap=1000
-    for isle in all(islands) do
-      local x,y=island_offset(isle)
-      local z,side=relative(x,y,u,v)
-      if z>0 then
-        gap=min(gap,max(abs(side),z<410 and 120 or z-530))
-      end
-    end
-    if gap>best then a,best=b,gap end
-    if best>=160 then break end
-  end
-  dest.rotation=a-0.25
-  local dx,dy=direction(a,530)
-  dest.x,dest.y=bx+dx/sea_scale,by+dy/sea_scale
-  add(islands,dest)
 end
 
 local function insert_by_depth(order,o)
@@ -213,7 +194,7 @@ end
 
 function draw_land(u,v)
   local order={}
-  for isle in all(islands) do
+  for isle in all(route) do
     local i,j=island_offset(isle)
     isle.z,isle.side=relative(i,j,u,v)
     isle.z+=44

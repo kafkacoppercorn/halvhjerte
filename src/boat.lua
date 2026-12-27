@@ -15,7 +15,6 @@ function move_boat()
       add(wake,{-u*2-v*k,-v*2+u*k,-v*k*0.04,u*k*0.04,16+rnd(12)})
     end
   end
-  return distance
 end
 
 local spray=sketch([[1,7,1.8,1,-1,2

@@ -56,7 +56,7 @@ function draw_sea()
     end
   end
 
-  if #islands>0 then draw_land(u,v) end
+  draw_land(u,v)
   draw_boat(u,v)
   draw_compass()
 end
