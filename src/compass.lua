@@ -11,42 +11,6 @@ local needle=sketch([[1,8,62,1,66,1
 1,8,64,3,64,3
 1,8,64,11,64,11]])
 
-local corners=sketch([[5,4,9,11,3
-5,4,118,11,3
-5,4,9,116,3
-5,4,118,116,3]])
-
-local function chart(isle)
-  cls(1)
-  for x=3,124 do
-    local k=sin(x/19)*1.5+sin(x/7)
-    line(x,4+k,x,124-k,4)
-    line(x,5+k,x,122-k,15)
-  end
-  for i=1,82 do pset(5+i*79%118,7+i*i%114,9) end
-  rect(7,9,120,118,4)
-  rect(9,11,118,116,9)
-  corners(0,0)
-  for i=1,20 do spr(229,13+i*37%96,14+i*53%93) end
-  local rose=bx<10 and by>28 and 96 or 15
-  spr(190,rose,93,2,2)
-  print("n",rose+6,86,4)
-
-  -- North up. Widen the sheet only when the boat strays beyond the islands.
-  local x,y=bx-34,by-15
-  local s=45/max(36,box_distance(x,y))
-  local a,b=57+(isle.x-34)*s,60+(isle.y-15)*s
-  x,y=57+x*s,60+y*s
-  if box_distance(x-a,y-b)<12 then
-    spr(235,a+6,b+3)
-    pset(x+7,y+4,1)
-  else
-    spr(254,a,b,2,1)
-    spr(144,x,y,2,1)
-    spr(249,a,b,2,1)
-  end
-end
-
 function draw_compass()
   local pos=heading*160
   frame(0,0)
@@ -65,13 +29,11 @@ function draw_compass()
 
   -- Sort by the signed bearing before clamping to the screen.
   local order,x={},3
-  for i,isle in ipairs(route) do
-    if isle==home or isle.visited then
-      insert_by_depth(order,{
-        z=80-(pos-atan2(isle.x-bx,isle.y-by)*160+80)%160,
-        n=isle.visited and 150+i*2 or 184
-      })
-    end
+  for i,isle in ipairs(islands) do
+    insert_by_depth(order,{
+      z=80-(pos-atan2(isle.x-bx,isle.y-by)*160+80)%160,
+      n=isle.visited and 150+i*2 or 184
+    })
   end
   pal(5,0)
   for i,o in ipairs(order) do

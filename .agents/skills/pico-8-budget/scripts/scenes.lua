@@ -1,7 +1,7 @@
 -- omit src/storm.lua
 -- Halvhjerte: a moving boat with a full wake, then walking ashore.
 -- omit src/fishing.lua
-printh("budget expect sailing approach walking horizon meadow following markers chart")
+printh("budget expect sailing approach walking horizon meadow following markers")
 
 function budget_scenes()
   intro=1274
@@ -10,6 +10,7 @@ function budget_scenes()
   btn=function(i) return i==nil and 1<<key or i==key end
   for i=1,30 do _update() end
   budget_sample("sailing")
+  explore(100)
   by=home.y+55/sea_scale
   budget_sample("approach")
   by=home.y+45/sea_scale
@@ -17,7 +18,8 @@ function budget_scenes()
   key=0
   _update()
   if ashore then budget_sample("walking") end
-  ashore,bx,by,heading,speed,key=false,ghost_isle.x,ghost_isle.y-530/sea_scale,0.75,1,5
+  ashore,by,heading,speed,sailed,key=false,1500/sea_scale,0.75,1,1499,5
+  _update()
   budget_sample("horizon")
   by=ghost_isle.y-47/sea_scale
   _update()
@@ -30,8 +32,6 @@ function budget_scenes()
   by=ghost_isle.y+100/sea_scale
   heading=0.25
   budget_sample("markers")
-  key=4
-  budget_sample("chart")
   btn=original
 end
 
@@ -45,13 +45,16 @@ function budget_scenes()
   local original=btn
   local key=5
   btn=function(i) return i==nil and 1<<key or i==key end
-  local function arrive(isle)
-    ashore,bx,by,heading,speed,key=false,isle.x,isle.y-47/sea_scale,0.75,1,5
+  local function arrive(y,trip,isle)
+    ashore,by,heading,speed,sailed,key=false,y,0.75,1,trip-1,5
+    _update()
+    by=isle.y-47/sea_scale
     _update()
   end
+  explore(100)
   home.visited=true
-  arrive(ghost_isle)
-  arrive(lake_isle)
+  arrive(1500/sea_scale,1500,ghost_isle)
+  arrive(ghost_isle.y+2000/sea_scale,2000,lake_isle)
   key=6 -- Release X after sailing before pressing it to fish.
   if ashore==lake_isle then budget_sample("lake") end
   px,py=fx-9,fy+2
@@ -69,12 +72,12 @@ function budget_scenes()
   by=lake_isle.y+100/sea_scale
   heading=0.25
   budget_sample("return_trip")
-  arrive(flower_isle)
+  arrive(lake_isle.y+2500/sea_scale,2500,flower_isle)
   if ashore==flower_isle then budget_sample("fourth_island") end
   py,key=coast[0].s-1,3
   _update()
   if not ashore then budget_sample("departure") end
-  arrive(final_isle)
+  arrive(flower_isle.y+3000/sea_scale,3000,final_isle)
   if ashore==final_isle then
     budget_sample("fifth_island")
     px,py,key=hut_x,hut_y+12,6
@@ -97,8 +100,12 @@ function budget_scenes()
   intro=1048
   budget_sample("mist")
   intro=1274
-  for isle in all(route) do isle.visited=true end
-  bx,by=final_isle.x,final_isle.y+0.7
+  for i=1,5 do
+    by-=trips[i]/64
+    explore(trips[i])
+    route[i].visited=true
+  end
+  by=final_isle.y+0.7
   check_landing(final_isle)
   px,py=304,-175
   budget_sample("clearing")
