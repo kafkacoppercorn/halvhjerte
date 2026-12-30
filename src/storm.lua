@@ -1,7 +1,8 @@
 local thunder={}
-for r in all(number_rows([[-334,8
--218,6
--125,8
+for r in all(number_rows([[-394,8
+-278,6
+-185,8
+-69,6
 24,2
 55,4
 180,8
@@ -35,13 +36,13 @@ local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,
 function storm(t)
   if t<0 then
     cls()
-    if t< -183 then
+    if t< -213 then
       title()
     else
-      print("keep sailing.",38,56,7)
+      print("keep sailing",40,56,7)
       print("you will find it",32,66,7)
     end
-    local f=min(abs(t+183),-t)\2
+    local f=min(abs(t+213),-t)\2
     if f<16 then
       fillp((masks[f] or 0)+0.5)
       rectfill(0,0,127,127,0)
