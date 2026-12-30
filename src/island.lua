@@ -8,7 +8,8 @@ function check_landing(isle)
     mooring=isle==ghost_isle and -276 or 0
     px,py=mooring,coast[mooring].s-9
     steps,trail,speed,turn_rate,wake=0,{},0,0,{}
-    sfx(-1,3)
+    music(-1)
+    sounding=false
     pal(shore_palette,1)
     isle.visited=true
     if isle==home then

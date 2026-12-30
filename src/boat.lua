@@ -1,13 +1,16 @@
 function move_boat()
   turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
-  local moving=speed>0.15
-  speed=mid(0,speed+(btn(5) and 0.05 or -0.035),1)
-  -- Follow the visible wake through acceleration and coasting.
-  if moving!=(speed>0.15) then sfx(moving and 11 or 10,3) end
+  local sail=btn(5)
+  -- The pattern player can fade below SFX volume 1.
+  if sail!=sounding then
+    music(sail and 0 or -1,sail and 670 or speed*900,8)
+    sounding=sail
+  end
+  speed=mid(0,speed+(sail and 0.05 or -0.035),1)
   local u,v=direction(heading)
   -- Playtest boost.
-  local distance=debug_mode and btn(5) and speed*10 or speed
+  local distance=debug_mode and sail and speed*10 or speed
   local dx,dy=u*distance,v*distance
   bx+=dx/sea_scale
   by+=dy/sea_scale
