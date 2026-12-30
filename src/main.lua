@@ -9,7 +9,7 @@ function _init()
     return true
   end)
   pal(sea_palette,1)
-  tick,intro,sailed,ashore=0,0,0,false
+  tick,intro,sailed,ashore=0,-216,0,false
 
   -- Wrap the 16x8 ocean map.
   poke(0x5f38,16,8)
