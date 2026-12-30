@@ -35,6 +35,8 @@ local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,
 76,45,88,50,94,47,110,61,113,60,129,78
 52,68,68,77,69,85,91,101,88,103,103,122]])
 
+local wings=split("0,1,2,1,0,1,2,1,1,1,1,1")
+
 function storm(t)
   if t<0 then
     cls()
@@ -73,6 +75,7 @@ function storm(t)
     local f=min(63,(t-165)\2)
     fillp(masks[f%16] or 0)
     rectfill(0,0,127,127,f==63 and 0x77 or sky[f\16+1])
+    fillp()
   else
     draw_sea()
     for x=0,127,2 do
@@ -85,6 +88,10 @@ function storm(t)
         y+=10
       end
     end
+    fillp()
+    for i=0,1 do
+      local x=t-369-i*19
+      spr(144+wings[x\2%12+1],x,30+i*9+6*sin(x/180))
+    end
   end
-  fillp()
 end
