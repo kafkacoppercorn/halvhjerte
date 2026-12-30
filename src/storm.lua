@@ -10,7 +10,7 @@ for r in all(number_rows([[-394,8
 318,4
 372,6
 444,4
-906,12
+966,12
 1206,14]])) do intro_sounds[r[1]]=r[2] end
 local flash,bolt=-10,-3
 local sky=split("16,209,109,118")
@@ -81,6 +81,7 @@ function storm(t)
     if d>=0 then
       spr(wings[d\4%4+1],62+d*0.45,44-d*0.84+sin(d/16))
     end
+    draw_compass()
     for x=0,127,2 do
       local y=150-(t-305)*1.6+12*sin(x/107+t/185)+7*sin(x/49-t/136)
       fillp()

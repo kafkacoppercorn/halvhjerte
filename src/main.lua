@@ -59,5 +59,6 @@ function _draw()
     if scene then clearing() else draw_shore() end
   else
     draw_sea()
+    draw_compass()
   end
 end
