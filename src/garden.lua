@@ -20,7 +20,7 @@ function tend()
         fading,solo,bloom=3,bloom==1,false
       end
     elseif ashore==flower_isle and cooldown==0 and btn(5)
-      and box_distance(flr(px)+steps\6%2-p.x,flr(py)+1-p.y)<=4 then
+      and box_distance(flr(px)+steps\6-p.x,flr(py)+1-p.y)<=4 then
       p.age,p.col,cooldown=0,rnd{7,13,15,8},10
       if bloom==nil then bloom=1 end
     end
