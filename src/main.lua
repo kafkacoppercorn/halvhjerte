@@ -37,11 +37,13 @@ function _update()
     return
   end
   if ashore then
+    local moved
     if ashore==final_isle and flr(px)==304 and abs(py+175)<36 then
       meet()
     else
-      walk()
+      moved=walk()
     end
+    if not moved then sfx(-1,3) end
     if ashore==home then play_fetch() end
     if ashore==ghost_isle then follow_ghost() end
     if ashore==lake_isle then update_fisherman() end

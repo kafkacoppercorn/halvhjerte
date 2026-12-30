@@ -48,7 +48,8 @@ function walk()
     local ox,oy=px,py
     if walkable(x,py) then px=x end
     if walkable(px,y) then py=y end
-    if px!=ox or py!=oy then
+    local moved=px!=ox or py!=oy
+    if moved then
       stir(ox,oy)
       if steps%9==0 then
         local k=ground(px,py)
@@ -57,6 +58,7 @@ function walk()
       end
     end
     steps=moving and (steps+1)%36 or 0
+    return moved
   end
 end
 
