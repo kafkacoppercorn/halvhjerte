@@ -50,13 +50,13 @@ function walk()
     if walkable(px,y) then py=y end
     if px!=ox or py!=oy then
       stir(ox,oy)
-      if steps==0 then
+      if steps%9==0 then
         local k=ground(px,py)
         if ashore==flower_isle and abs(px-bed_x)<=19 and abs(py-bed_y+1)<=14 then k=5 end
-        sfx(7+2*k+tick\12%2,3)
+        sfx(7+2*k+steps\9%2,3)
       end
     end
-    steps=moving and (steps+1)%12 or 0
+    steps=moving and (steps+1)%36 or 0
   end
 end
 
@@ -87,7 +87,7 @@ function draw_shore()
   for p in all(trail) do pset(p[1],p[2],p[6]) end
   if ashore==ghost_isle then draw_ghost() end
   if hut and cy>=hut_y then draw_hut() end
-  spr(240+steps\6,cx-1,cy-3)
+  spr(240+steps\6%2,cx-1,cy-3)
   if hut and cy<hut_y then draw_hut() end
   if ashore==home then draw_fetch() end
   if ashore==lake_isle then draw_fishing() end
