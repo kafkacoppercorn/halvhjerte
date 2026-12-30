@@ -58,7 +58,7 @@ Walk south into the water within five pixels either side of the moored boat to r
 
 ### Island music
 
-Start the same slow D minor theme from the beginning on each landing. A quiet low triangle voice enters first. A second triangle above it falls from A through F and E to D, leaving space between phrases. Change the end of the phrase on its return. Let the melody rise briefly to C above the opening A, then fall back to a quiet D. Use gentle attacks, fading tails and a little reverb, with no percussion. Patterns 1–8 loop for about 72 seconds at 34 ticks per sixteenth note, roughly 53 beats per minute. SFX 11–26 alternate melody and bass on channels 0 and 1, leaving the other two channels for the bark. Fade out over 0.45 seconds when boarding and 1.2 seconds when the final clearing scene begins.
+Start the same slow D minor theme from the beginning on each landing. A quiet low triangle voice enters first. A second triangle above it falls from A through F and E to D, leaving space between phrases. Change the end of the phrase on its return. Let the melody rise briefly to C above the opening A, then fall back to a quiet D. Use gentle attacks, fading tails and a little reverb, with no percussion. Sustain the shorter melody notes for four to seven sixteenths including the final sixteenth of fade. Leave the longer pauses between phrases. Patterns 1–8 loop for about 72 seconds at 34 ticks per sixteenth note, roughly 53 beats per minute. SFX 11–26 alternate melody and bass on channels 0 and 1, leaving the other two channels for the bark. Fade out over 0.45 seconds when boarding and 1.2 seconds when the final clearing scene begins.
 
 ### Terrain and landmarks
 
