@@ -28,7 +28,7 @@ function _update()
   tick=(tick+1)%768
   if intro<1274 then
     intro+=1
-    local n=thunder[intro]
+    local n=intro_sounds[intro]
     if n then
       if n<6 then flash,bolt=intro,bolt+4 end
       sfx(n)

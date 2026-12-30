@@ -1,4 +1,4 @@
-local thunder={}
+local intro_sounds={}
 for r in all(number_rows([[-394,8
 -278,6
 -185,8
@@ -9,7 +9,9 @@ for r in all(number_rows([[-394,8
 294,2
 318,4
 372,6
-444,4]])) do thunder[r[1]]=r[2] end
+444,4
+906,12
+967,14]])) do intro_sounds[r[1]]=r[2] end
 local flash,bolt=-10,-3
 local sky=split("16,209,109,118")
 local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,112,113,107,112,124,129
