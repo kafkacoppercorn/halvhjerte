@@ -1,4 +1,4 @@
-local intro_sounds={}
+local thunder={}
 for r in all(number_rows([[-394,8
 -278,6
 -185,8
@@ -9,9 +9,7 @@ for r in all(number_rows([[-394,8
 294,2
 318,4
 372,6
-444,4
-966,12
-1206,14]])) do intro_sounds[r[1]]=r[2] end
+444,4]])) do thunder[r[1]]=r[2] end
 local flash,bolt=-10,-3
 local sky=split("16,209,109,118")
 local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,112,113,107,112,124,129
@@ -34,8 +32,6 @@ local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,
 67,17,50,26,43,23,27,36,23,34,-1,42
 76,45,88,50,94,47,110,61,113,60,129,78
 52,68,68,77,69,85,91,101,88,103,103,122]])
-
-local wings=split("145,146,169,146")
 
 function storm(t)
   if t<0 then
@@ -77,11 +73,6 @@ function storm(t)
     rectfill(0,0,127,127,f==63 and 0x77 or sky[f\16+1])
   else
     draw_sea()
-    local d=intro-1206
-    if d>=0 then
-      spr(wings[d\4%4+1],62+d*0.45,44-d*0.84+sin(d/16))
-    end
-    draw_compass()
     for x=0,127,2 do
       local y=150-(t-305)*1.6+12*sin(x/107+t/185)+7*sin(x/49-t/136)
       fillp()

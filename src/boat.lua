@@ -147,6 +147,5 @@ function draw_boat(u,v)
   boom(64-span,base,64,base)
   mast(x,y,64,base)
   pennant(x+0.5,y,12)
-  if intro<1206 then spr(144,x-3,y-8) end
   draw_sailor(bob,heel)
 end

@@ -28,7 +28,7 @@ function _update()
   tick=(tick+1)%768
   if intro<1274 then
     intro+=1
-    local n=intro_sounds[intro]
+    local n=thunder[intro]
     if n then
       if n<6 then flash,bolt=intro,bolt+4 end
       sfx(n)
@@ -59,6 +59,5 @@ function _draw()
     if scene then clearing() else draw_shore() end
   else
     draw_sea()
-    draw_compass()
   end
 end
