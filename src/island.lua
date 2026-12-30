@@ -48,7 +48,14 @@ function walk()
     local ox,oy=px,py
     if walkable(x,py) then px=x end
     if walkable(px,y) then py=y end
-    if px!=ox or py!=oy then stir(ox,oy) end
+    if px!=ox or py!=oy then
+      stir(ox,oy)
+      if steps==0 then
+        local k=ground(px,py)
+        if ashore==flower_isle and abs(px-bed_x)<=19 and abs(py-bed_y+1)<=14 then k=5 end
+        sfx(7+2*k+tick\12%2,3)
+      end
+    end
     steps=moving and (steps+1)%12 or 0
   end
 end
