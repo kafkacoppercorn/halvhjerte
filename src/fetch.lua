@@ -101,7 +101,7 @@ function draw_fetch()
   local a,b=ballx,bally
   if fetch=="waiting" or fetch=="return" then
     if k==14 then return end
-    a,b=x+s,y-1
+    a,b=x+1.5*s-0.5,y
   elseif fetch=="held" then
     b-=release_h
     line(px+1,py-2,a,b,4)
@@ -113,5 +113,5 @@ function draw_fetch()
     pset(a,b,1)
     b-=height
   end
-  pset(a,b,8)
+  spr(147,a,b-1)
 end
