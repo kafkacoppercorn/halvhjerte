@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Build a standalone PICO-8 HTML file after the director approves the cover and chooses a title font."""
+"""Build the latest PICO-8 game for local review after the director approves the cover and chooses a title font."""
 import argparse
-from base64 import b64encode
 import html
 import os
 from pathlib import Path
@@ -9,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+from urllib.parse import quote
 
 SKILL = Path(__file__).resolve().parents[1]
 ROOT = SKILL.parents[2]
@@ -37,10 +37,6 @@ def latest_game():
   return name, revision
 
 
-def data_url(path, media_type):
-  return f'data:{media_type};base64,' + b64encode(path.read_bytes()).decode('ascii')
-
-
 def approved_label(path):
   data = path.read_bytes().replace(b'\r\n', b'\n')
   match = re.search(rb'^__label__\n((?:[0-9a-v]{128}\n){127}[0-9a-v]{128})$', data, re.M)
@@ -49,7 +45,7 @@ def approved_label(path):
   return b'__label__\n' + match[1] + b'\n'
 
 
-def export(player, revision, label, style):
+def export(player, revision, label, style, destination):
   # Export the committed game without touching the working cartridge.
   with tempfile.TemporaryDirectory() as folder:
     work = Path(folder)
@@ -73,11 +69,11 @@ def export(player, revision, label, style):
     if '</head>' not in content or content.count('"game.js"') != 1:
       raise ValueError(f'Unexpected PICO-8 HTML at {revision[:10]}.')
     content = content.replace('</head>', f'<style>\n{style}</style>\n</head>', 1)
-    # Preserve the native click-to-start loader and its audio initialization.
-    return content.replace('"game.js"', '"' + data_url(js, 'application/javascript') + '"')
+    (destination / page.name).write_text(content, encoding='utf-8')
+    shutil.copyfile(js, destination / js.name)
 
 
-def title_font():
+def copy_font(release):
   folder = ROOT / 'assets/fonts'
   if not folder.is_dir():
     raise ValueError('Place the title font and its license in assets/fonts/ before building.')
@@ -88,24 +84,23 @@ def title_font():
   font = fonts[0]
   if not font.stat().st_size:
     raise ValueError(f'Empty font file: {font}')
-  return data_url(font, 'font/' + font.suffix.lower()[1:])
+  destination = release / 'fonts'
+  destination.mkdir()
+  for path in files:
+    shutil.copyfile(path, destination / path.name)
+  return 'fonts/' + quote(font.name)
 
 
 def build(name, revision, player, label, stage):
   release = stage / 'release'
   release.mkdir()
-  notices = [ROOT / 'LICENSE.template', ROOT / 'LICENSE']
-  notices.extend(sorted(p for p in (ROOT / 'assets/fonts').iterdir()
-                        if p.is_file() and p.suffix.lower() in ('.txt', '.md', '')))
-  licenses = '\n\n'.join(f'{p.relative_to(ROOT)}\n{p.read_text(encoding="utf-8")}'
-                           for p in notices if p.is_file())
+  for notice in ('LICENSE.template', 'LICENSE'):
+    if (ROOT / notice).is_file():
+      shutil.copyfile(ROOT / notice, release / notice)
   template = (TEMPLATES / 'release.html').read_text(encoding='utf-8')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
-  content = export(player, revision, label, style)
-  page = (template.replace('@FONT_URL@', title_font())
-                  .replace('@GAME@', html.escape(name))
-                  .replace('@LICENSES@', html.escape(licenses))
-                  .replace('@PLAYER@', html.escape(content)))
+  export(player, revision, label, style, release)
+  page = template.replace('@FONT_URL@', copy_font(release)).replace('@GAME@', html.escape(name))
   (release / 'index.html').write_text(page, encoding='utf-8')
   return release
 

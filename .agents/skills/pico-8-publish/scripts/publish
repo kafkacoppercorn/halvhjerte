@@ -45,11 +45,12 @@ def release_files():
       raise ValueError(f'Unexpected release entry: {path}')
     if path.is_file() and path.name != '.DS_Store':
       files.append(path.relative_to(RELEASE))
-  if files != [Path('index.html')]:
-    raise ValueError('Expected only the standalone index.html in build/release.')
-  page = (RELEASE / 'index.html').read_text(encoding='utf-8')
-  if 'data:application/javascript;base64,' not in page or 'p8_start_button' not in page:
-    raise ValueError('Missing embedded PICO-8 player.')
+  pages = {Path('index.html'), Path('game.html'), Path('game.js')}
+  if {p for p in files if p.suffix in ('.html', '.js')} != pages:
+    raise ValueError('Expected index.html and one PICO-8 export (game.html and game.js).')
+  if not any(p.parent == Path('fonts') and p.suffix.lower() in ('.ttf', '.otf', '.woff', '.woff2')
+             for p in files):
+    raise ValueError('Missing title font in build/release/fonts.')
   return files
 
 
