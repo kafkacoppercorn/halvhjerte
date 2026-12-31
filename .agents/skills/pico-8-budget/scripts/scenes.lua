@@ -58,6 +58,8 @@ function budget_scenes()
   key=6 -- Release X after sailing before pressing it to fish.
   if ashore==lake_isle then budget_sample("lake") end
   px,py=fx-9,fy+2
+  encounter=134
+  _update() -- Finish the greeting before casting.
   key=5
   _update()
   key=6

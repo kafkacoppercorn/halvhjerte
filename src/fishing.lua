@@ -1,4 +1,4 @@
-local rod,u,v,limit,length,reach,bite,caught,held
+local rod,u,v,limit,length,reach,bite,caught,held,near
 
 local function bite_delay()
   return 300+flr(rnd(301))
@@ -19,8 +19,8 @@ function fish(dx,dy)
   local press=down and not held
   held=down
   if not rod then
-    if not press then return end
-    -- Average the directions to nearby water, then favour straight casts.
+    if not press or not near then return end
+    -- Favour straight casts.
     u=nil
     local nx,ny,best=0,0,-20
     for i=0,15 do
@@ -39,10 +39,7 @@ function fish(dx,dy)
     rod,length,reach,caught,steps="back",14,0,false,0
   end
   if rod=="back" then
-    if dx!=0 or dy!=0 then
-      local a,b=direction(atan2(dx,dy))
-      if a!=u or b!=v then aim(a,b) end
-    end
+    if dx!=0 or dy!=0 then aim(direction(atan2(dx,dy))) end
     if not down then
       length=min(limit,length)
       rod="cast"
@@ -100,9 +97,11 @@ local fisherman=sketch([[1,1,0,0,1,0
 1,10,0,-4,1,-4]])
 
 function update_fisherman()
-  if encounter<0 and box_distance(px-fx,py-fy)>24 then return end
-  encounter+=1
-  -- After the first cast, loop back to the bite without repeating the hearts.
+  local x,y=px-fx,py-fy
+  local d=box_distance(x,y)
+  if encounter>=0 or d<=24 then encounter+=1 end
+  -- Bound the offsets before squaring to avoid overflow.
+  near=(next_bite or encounter>=135) and d<=50 and x*x+y*y<=2500
   if encounter==180 then next_bite=180+bite_delay() end
   if encounter==next_bite then encounter=60 end
 end
@@ -115,7 +114,6 @@ function draw_fishing()
   local hooked=t>=90 and t<165
   local d=hooked and max(2,120-t) or t>=165 and t<180 and 6+(t-165)*1.6 or 30
 
-  -- A blue coat and a broad straw hat.
   fisherman(fx,fy)
   local tip=fy-(hooked and 12 or 9)
   pole(fx+1,fy,fx+3,tip)
@@ -125,7 +123,7 @@ function draw_fishing()
   -- Leave a gap down the middle so the bite stays visible.
   if not next_bite and t>=0 and t<135 then
     draw_hearts(fx,fy,2+max(0,t-119),20)
-  elseif not rod and box_distance(px-fx,py-fy)<=20 then
+  elseif near and not rod then
     pole(px+1,py,px+3,py-7)
   end
 
