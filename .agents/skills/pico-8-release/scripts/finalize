@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build a PICO-8 prototype archive after the director approves the cover and chooses a title font."""
+"""Build a standalone PICO-8 HTML file after the director approves the cover and chooses a title font."""
 import argparse
+from base64 import b64encode
 import html
 import os
 from pathlib import Path
@@ -8,7 +9,6 @@ import re
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import quote
 
 SKILL = Path(__file__).resolve().parents[1]
 ROOT = SKILL.parents[2]
@@ -21,34 +21,24 @@ if not DEFAULT_PLAYER.is_file() and Path('/Applications/PICO-8.app').is_dir():
   DEFAULT_PLAYER = Path('/Applications/PICO-8.app/Contents/MacOS/pico8')
 
 
-def catalog():
+def latest_game():
   heading = (ROOT / 'GAME.md').read_text(encoding='utf-8').partition('\n')[0]
   if not heading.startswith('# ') or not heading[2:].strip():
     raise ValueError('Start GAME.md with "# Game title".')
   name = heading[2:].strip()
-  text = (ROOT / 'PROTOTYPES.md').read_text(encoding='utf-8')
-  if text.partition('\n')[0].strip() != f'# {name} prototypes':
-    raise ValueError(f'Start PROTOTYPES.md with "# {name} prototypes".')
-  commits = subprocess.check_output([
-    'git', 'log', '--reverse', '--format=%H %s', 'HEAD'
-  ], cwd=ROOT, text=True).splitlines()
-  commits = [line for line in commits if re.match(r'^[0-9a-f]+ Prototype \d+:', line)]
-  sections = re.split(r'^## ', text, flags=re.M)[1:]
-  if not sections or len(sections) != len(commits):
-    raise ValueError(f'{len(sections)} entries but {len(commits)} prototype commits on HEAD.')
-  entries = []
-  for i, (section, commit) in enumerate(zip(sections, commits), 1):
-    number = f'{i:02d}'
-    title, _, description = section.partition('\n')
-    prefix = f'Prototype {number} — '
-    if not title.startswith(prefix) or not description.strip():
-      raise ValueError(f'Check the heading and description for prototype {number}.')
-    revision, subject = commit.split(' ', 1)
-    expected = f'Prototype {number}: {title[len(prefix):]}'
-    if subject != expected:
-      raise ValueError(f'Expected "{expected}", found "{subject}" at {revision[:10]}.')
-    entries.append((number, title, description.strip(), revision))
-  return name, entries
+  commit = subprocess.check_output([
+    'git', 'log', '-1', '--extended-regexp', '--grep=^Prototype [0-9]+: ',
+    '--format=%H %s', 'HEAD'
+  ], cwd=ROOT, text=True).strip()
+  if not commit:
+    raise ValueError('No numbered prototype found on HEAD.')
+  revision, subject = commit.split(' ', 1)
+  print(f'{subject} ({revision[:10]})', flush=True)
+  return name, revision
+
+
+def data_url(path, media_type):
+  return f'data:{media_type};base64,' + b64encode(path.read_bytes()).decode('ascii')
 
 
 def approved_label(path):
@@ -59,8 +49,8 @@ def approved_label(path):
   return b'__label__\n' + match[1] + b'\n'
 
 
-def export(player, revision, label, style, destination):
-  # Extract each historical tree independently, including renamed carts and includes.
+def export(player, revision, label, style):
+  # Export the committed game without touching the working cartridge.
   with tempfile.TemporaryDirectory() as folder:
     work = Path(folder)
     archive = subprocess.check_output([
@@ -80,15 +70,14 @@ def export(player, revision, label, style, destination):
     if result.returncode or not all(p.is_file() and p.stat().st_size for p in (page, js)):
       raise ValueError(f'Export failed at {revision[:10]}: {result.stdout.decode(errors="replace")}')
     content = page.read_text(encoding='utf-8')
-    if '</head>' not in content or 'game.js' not in content:
+    if '</head>' not in content or content.count('"game.js"') != 1:
       raise ValueError(f'Unexpected PICO-8 HTML at {revision[:10]}.')
-    destination.mkdir()
     content = content.replace('</head>', f'<style>\n{style}</style>\n</head>', 1)
-    (destination / page.name).write_text(content, encoding='utf-8')
-    shutil.copyfile(js, destination / js.name)
+    # Preserve the native click-to-start loader and its audio initialization.
+    return content.replace('"game.js"', '"' + data_url(js, 'application/javascript') + '"')
 
 
-def copy_font(release):
+def title_font():
   folder = ROOT / 'assets/fonts'
   if not folder.is_dir():
     raise ValueError('Place the title font and its license in assets/fonts/ before building.')
@@ -99,33 +88,24 @@ def copy_font(release):
   font = fonts[0]
   if not font.stat().st_size:
     raise ValueError(f'Empty font file: {font}')
-  destination = release / 'fonts'
-  destination.mkdir()
-  for path in files:
-    shutil.copyfile(path, destination / path.name)
-  return 'fonts/' + quote(font.name)
+  return data_url(font, 'font/' + font.suffix.lower()[1:])
 
 
-def build(name, entries, player, label, stage):
+def build(name, revision, player, label, stage):
   release = stage / 'release'
   release.mkdir()
-  # Keep the template notice with the HTML archive, alongside any game license.
-  shutil.copyfile(ROOT / 'LICENSE.template', release / 'LICENSE.template')
-  if (ROOT / 'LICENSE').is_file():
-    shutil.copyfile(ROOT / 'LICENSE', release / 'LICENSE')
+  notices = [ROOT / 'LICENSE.template', ROOT / 'LICENSE']
+  notices.extend(sorted(p for p in (ROOT / 'assets/fonts').iterdir()
+                        if p.is_file() and p.suffix.lower() in ('.txt', '.md', '')))
+  licenses = '\n\n'.join(f'{p.relative_to(ROOT)}\n{p.read_text(encoding="utf-8")}'
+                           for p in notices if p.is_file())
+  template = (TEMPLATES / 'release.html').read_text(encoding='utf-8')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
-  template = (TEMPLATES / 'archive.html').read_text(encoding='utf-8')
-  template = template.replace('@FONT_URL@', copy_font(release))
-  options = []
-  for number, title, description, revision in entries:
-    print(f'{title} ({revision[:10]})', flush=True)
-    export(player, revision, label, style, release / number)
-    latest = number == entries[-1][0]
-    selected = ' selected' if latest else ''
-    suffix = ' (Latest)' if latest else ''
-    options.append(f'      <option value="{number}" data-description="{html.escape(description)}"'
-                   f'{selected}>{html.escape(title)}{suffix}</option>')
-  page = template.replace('@GAME@', html.escape(name)).replace('@OPTIONS@', '\n'.join(options))
+  content = export(player, revision, label, style)
+  page = (template.replace('@FONT_URL@', title_font())
+                  .replace('@GAME@', html.escape(name))
+                  .replace('@LICENSES@', html.escape(licenses))
+                  .replace('@PLAYER@', html.escape(content)))
   (release / 'index.html').write_text(page, encoding='utf-8')
   return release
 
@@ -135,14 +115,14 @@ def main():
   parser.add_argument('--pico8', default=os.getenv('PICO8') or shutil.which('pico8') or DEFAULT_PLAYER,
                       help='Path to the PICO-8 executable')
   args = parser.parse_args()
-  name, entries = catalog()
+  name, revision = latest_game()
   label = approved_label(ROOT / 'assets/cover.p8')
   player = Path(args.pico8).expanduser().resolve()
   if not player.is_file():
     parser.error('Set --pico8 to the PICO-8 executable.')
   BUILD.mkdir(exist_ok=True)
   with tempfile.TemporaryDirectory(dir=BUILD) as folder:
-    release = build(name, entries, player, label, Path(folder))
+    release = build(name, revision, player, label, Path(folder))
     target = BUILD / 'release'
     backup = None
     if target.exists():

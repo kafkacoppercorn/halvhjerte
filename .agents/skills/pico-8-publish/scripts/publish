@@ -45,8 +45,11 @@ def release_files():
       raise ValueError(f'Unexpected release entry: {path}')
     if path.is_file() and path.name != '.DS_Store':
       files.append(path.relative_to(RELEASE))
-  if not any(p.name == 'game.js' for p in files):
-    raise ValueError('No exported cartridges in build/release.')
+  if files != [Path('index.html')]:
+    raise ValueError('Expected only the standalone index.html in build/release.')
+  page = (RELEASE / 'index.html').read_text(encoding='utf-8')
+  if 'data:application/javascript;base64,' not in page or 'p8_start_button' not in page:
+    raise ValueError('Missing embedded PICO-8 player.')
   return files
 
 
