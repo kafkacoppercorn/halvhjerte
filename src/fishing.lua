@@ -81,8 +81,6 @@ local function tackle(a,b,x,y,shake,hooked,bend)
   else
     x+=shake
     y+=sin(tick/3)*abs(shake)
-    circfill(x,y,1,8)
-    pset(x,y+1,7)
   end
   if bend then
     local mx=(a+x)/2+flr((b+1-y)*0.04+0.5)
@@ -90,7 +88,8 @@ local function tackle(a,b,x,y,shake,hooked,bend)
     line(a,b,mx,my,7)
     a,b=mx,my
   end
-  line(a,b,x,y-1,7)
+  line(a,b,x,hooked and y-1 or y,7)
+  if not hooked then pset(x,y,8) end
 end
 
 local fx,fy=194,-61
@@ -108,6 +107,9 @@ function update_fisherman()
   if encounter==next_bite then encounter=60 end
 end
 
+local pole=sketch([[1,4,0,-1,0,0
+6,9,0,0,0]])
+
 function draw_fishing()
   local t=encounter
   local hooked=t>=90 and t<165
@@ -116,22 +118,22 @@ function draw_fishing()
   -- A blue coat and a broad straw hat.
   fisherman(fx,fy)
   local tip=fy-(hooked and 12 or 9)
-  line(fx+1,fy-1,fx+3,tip,4)
-  pset(fx+3,tip,9)
+  pole(fx+1,fy,fx+3,tip)
   local shake=t>=60 and t<90 and sin(t/4)*2 or 0
   tackle(fx+3,tip,fx-max(0,6-d),fy-d,shake,hooked)
 
   -- Leave a gap down the middle so the bite stays visible.
   if not next_bite and t>=0 and t<135 then
     draw_hearts(fx,fy,2+max(0,t-119),20)
+  elseif t>=0 and not rod then
+    pole(px+1,py,px+3,py-9)
   end
 
   if not rod then return end
   local back=rod=="back"
   local r=back and -length/5 or 7
   local a,b=px+u*r,py+v*r-1
-  line(px,py-1,a,b,4)
-  pset(a,b,9)
+  pole(px,py,a,b)
   if back then return end
 
   local shake=rod=="wait" and bite<=30 and sin(tick/4)*2 or 0
