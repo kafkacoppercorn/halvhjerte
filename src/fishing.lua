@@ -125,7 +125,7 @@ function draw_fishing()
   -- Leave a gap down the middle so the bite stays visible.
   if not next_bite and t>=0 and t<135 then
     draw_hearts(fx,fy,2+max(0,t-119),20)
-  elseif t>=0 and not rod then
+  elseif not rod and box_distance(px-fx,py-fy)<=20 then
     pole(px+1,py,px+3,py-7)
   end
 
