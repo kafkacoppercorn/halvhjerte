@@ -24,7 +24,7 @@ The camera sits close behind a small wooden sailboat. A young man sits just righ
 
 Start the sailing theme on the first press of X after the fog clears or after boarding. Let it play through turns, drifting and subsequent starts. Switch to the island theme on landing. The wake state is nil before the first departure, true while sailing under power and false while drifting or stopped.
 
-Patterns 9–20 form an 89-second D minor loop at 28 ticks per sixteenth. Reserve channels 0–2 for a gently swelling triangle melody, a low filtered triangle and a quieter answering voice with more echo. Use SFX 28–57. Begin with a long E falling to the A below, then climb through C to D. Open up the middle of the piece with a brief ascent to a higher A. Return to the opening phrase and leave the last few moments almost empty. Keep the rests and omit percussion.
+Patterns 9–20 form an 86-second B minor loop at 27 ticks per pulse. Use SFX 28–55 on channels 0–2. Give the high melody a piano-like attack by striking a brighter tilted saw wave and letting a triangle take over as the note decays. Use filtering and echo to soften the edges. Hold a quiet, detuned bass beneath it and stagger the middle notes to let the harmony ring across the pauses. Open with a high F sharp falling to C sharp and easing up to D. Let the phrases gather speed and climb in the middle, then return to the opening figure with more space between notes. Leave the final C sharp hanging above the silence. Keep channel 3 for the wake.
 
 ### Sailing controls, steering and debug mode
 
