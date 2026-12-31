@@ -43,13 +43,20 @@ function init_land()
 19,18,1]])
   final_isle=island([[-7,0,24,65,0
 -19,18,1
-6,13,0.8]])
-  add(final_isle.rocks,{x=23,y=-10,hut=true})
+-12,24,0.8
+-5,20,1.2
+2,23,1
+7,15,0.8
+9,22,0.8
+14,6,1
+20,2,1.2
+26,4,1
+28,10,0.8
+27,14,0.8]])
   route={home,ghost_isle,lake_isle,flower_isle,final_isle}
   trips=split("100,1500,2000,2500,3000")
 end
 
--- Split at the middle vertex.
 function face(a,b,c,col)
   if b.y<a.y then a,b=b,a end
   if c.y<a.y then a,c=c,a end
@@ -135,7 +142,6 @@ local function draw_isle(isle)
     end
   end
 
-  -- Moving surf.
   rings[2][1]=42+sin(tick/64)
   for y=max(45,44+2400\(z+46)),min(127,44+2400/max(1,z-46)) do
     local s=(y-44)/25
@@ -159,19 +165,24 @@ local function draw_isle(isle)
       insert_by_depth(order,o)
     end
   end
+  local origin=isle
+  local function project(dx,dy,h)
+    local z,side=relative(dx,dy,u,v)
+    local s=96/(origin.z+z)
+    return {x=flr(64.5+(origin.side+side)*s),y=flr(44.5+(25-h)*s)}
+  end
+  if isle==final_isle and z>50 then
+    local a,b=project(19,27,0),project(22,4,0)
+    face(a,b,project(17,4,0),4)
+    face(a,b,project(25,23,0),4)
+  end
   for o in all(order) do
     local s=96/o.z
-    if o.hut then
-      sspr(80,81,32,23,64+(o.side-11)*s,44+9*s,22*s,16*s)
-    elseif not o.h then
+    if not o.h then
       local h=18*s*o.r
       sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)
     else
-      local function project(dx,dy,h)
-        local z,side=relative(dx,dy,u,v)
-        local s=96/(o.z+z)
-        return {x=flr(64.5+(o.side+side)*s),y=flr(44.5+(25-h)*s)}
-      end
+      origin=o
       local base,cap={},{}
       for p in all(o.rim) do
         add(base,project(p.x,p.y,2))
