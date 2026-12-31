@@ -13,9 +13,7 @@ function move_boat()
   end
   speed=mid(0,speed+(sail and 0.05 or -0.035),1)
   local u,v=direction(heading)
-  -- Playtest boost.
-  local distance=debug_mode and sail and speed*10 or speed
-  local dx,dy=u*distance,v*distance
+  local dx,dy=u*speed,v*speed
   bx+=dx/sea_scale
   by+=dy/sea_scale
   drift(wake,dx,dy)
@@ -25,7 +23,7 @@ function move_boat()
       add(wake,{-u*2-v*k,-v*2+u*k,-v*k*0.04,u*k*0.04,16+rnd(12)})
     end
   end
-  return distance
+  return speed
 end
 
 local spray=sketch([[1,7,1.8,1,-1,2

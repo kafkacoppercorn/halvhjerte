@@ -2,12 +2,6 @@ sea_palette=split("1,139,140,4,5,6,7,8,9,10,138,12,13,131,15")
 shore_palette=split("1,139,140,4,5,6,7,8,9,135,138,12,14,131,15")
 
 function _init()
-  debug_mode=false
-  menuitem(0x301,"debug mode: off",function()
-    debug_mode=not debug_mode
-    menuitem(nil,"debug mode: "..(debug_mode and "on" or "off"))
-    return true
-  end)
   pal(sea_palette,1)
   tick,intro,sailed,ashore=0,-395,0,false
 

@@ -615,3 +615,7 @@ A cabin comes back into view at the foot of the rear cliff. As you sail closer, 
 ## Prototype 154 — Fade the reunion bubble and linger on the heart
 
 The bubble dissolves around the whole heart. For two more seconds the heart hangs there on its own. Then the girl leads the boy up the steps and through the door.
+
+## Prototype 155 — Leave the sailing shortcut behind
+
+The tenfold speed switch disappears from the pause menu. Out on the longest crossing, a minute and forty seconds pass at full sail before the last island breaks the horizon.
