@@ -3,7 +3,7 @@ local shadow=split("1,1,14,5,13,5,14,1")
 
 function init_land()
   islands={}
-  -- x,y,scale for trees or x,y,radius,height,lean for cliffs.
+  -- x,y then nothing (hut), scale (pine) or radius,height,lean.
   local function island(data,departure)
     local rocks={}
     for row in all(number_rows(data)) do
@@ -44,6 +44,7 @@ function init_land()
   final_isle=island([[-16,-6,19,65,-3
 23,-5,13,48,2
 7,-19,19,34,1
+7,4
 -28,8,0.8
 -23,14,1.1
 -18,8,1.2
@@ -60,7 +61,6 @@ function init_land()
   trips=split("100,1500,2000,2500,3000")
 end
 
--- Split at the middle vertex.
 function face(a,b,c,col)
   if b.y<a.y then a,b=b,a end
   if c.y<a.y then a,c=c,a end
@@ -146,7 +146,6 @@ local function draw_isle(isle)
     end
   end
 
-  -- Moving surf.
   rings[2][1]=42+sin(tick/64)
   for y=max(45,44+2400\(z+46)),min(127,44+2400/max(1,z-46)) do
     local s=(y-44)/25
@@ -172,7 +171,9 @@ local function draw_isle(isle)
   end
   for o in all(order) do
     local s=96/o.z
-    if not o.h then
+    if not o.r then
+      sspr(80,81,32,23,64+(o.side-9)*s,44+12*s,18*s,13*s)
+    elseif not o.h then
       local h=18*s*o.r
       sspr(96,112,13,16,64+o.side*s-h*0.4,44+24*s-h,h*0.8,h)
     else
