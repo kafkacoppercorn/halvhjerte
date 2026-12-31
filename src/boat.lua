@@ -2,10 +2,15 @@ function move_boat()
   turn_rate+=mid(-0.001,-axis(0)/120-turn_rate,0.001)
   heading=(heading+turn_rate)%1
   local sail=btn(5)
-  -- The pattern player can fade below SFX volume 1.
-  if sail!=sounding then
-    music(sail and 0 or -1,sail and 670 or speed*900,8)
-    sounding=sail
+  if sail and not sounding then
+    if sounding==nil then music(9,1200,7) end
+    sfx(10,3)
+    sounding=true
+  elseif not sail and sounding then
+    -- Match the wake release to the remaining coast.
+    poke(0x396d,speed*108)
+    sfx(27,3)
+    sounding=false
   end
   speed=mid(0,speed+(sail and 0.05 or -0.035),1)
   local u,v=direction(heading)
