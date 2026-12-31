@@ -2,7 +2,7 @@
 -- Rows 24-31 hold the two walking tracks made by tools/ending.py.
 function meet()
   if not scene then
-    music(-1,1200)
+    music(-1)
     scene=0
     memcpy(0,0x2400,2048)
   elseif scene<50 then
@@ -13,6 +13,7 @@ function meet()
     if ready then scene=max(50,scene+d/2) end
   else
     scene=min(199,scene+0.3125)
+    if scene>=89 and scene<89.3125 then music(21) end
   end
 end
 
