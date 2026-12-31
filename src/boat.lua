@@ -3,7 +3,6 @@ function move_boat()
   heading=(heading+turn_rate)%1
   local sail=btn(5)
   if sail and not sounding then
-    if sounding==nil then music(9,1200,7) end
     sfx(10,3)
     sounding=true
   elseif not sail and sounding then

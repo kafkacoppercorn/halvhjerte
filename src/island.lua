@@ -43,7 +43,7 @@ function walk()
     -- Clear the landing radius.
     local u,v=direction(heading,53)
     bx,by=ashore.x+u/sea_scale,ashore.y+v/sea_scale
-    music(-1,450)
+    music(9,1200,7)
     ashore=false
     pal(sea_palette,1)
   else

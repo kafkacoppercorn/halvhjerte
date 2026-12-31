@@ -28,6 +28,7 @@ function _update()
   tick=(tick+1)%768
   if intro<1274 then
     intro+=1
+    if intro==1274 then music(9,1200,7) end
     local n=thunder[intro]
     if n then
       if n<6 then flash,bolt=intro,bolt+4 end
