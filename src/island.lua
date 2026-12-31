@@ -50,8 +50,11 @@ function walk()
     local ox,oy=px,py
     if walkable(x,py) then px=x end
     if walkable(px,y) then py=y end
-    if px!=ox or py!=oy then stir(ox,oy) end
     steps=moving and (steps+1)%12 or 0
+    if px!=ox or py!=oy then
+      stir(ox,oy)
+      return true
+    end
   end
 end
 

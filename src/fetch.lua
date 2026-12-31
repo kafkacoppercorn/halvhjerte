@@ -15,6 +15,7 @@ function chase(x,y,stop)
   -- allow 15 frames of travel before the drop at 30 fps
   if fetch=="return" and not barked and d<=stop+15*1.6 then
     barked=true
+    sfx(56,-2)
     sfx(0)
     sfx(1)
   end
