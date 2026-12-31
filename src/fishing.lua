@@ -1,7 +1,7 @@
 local rod,u,v,limit,length,reach,bite,caught,held
 
 local function bite_delay()
-  return 450+flr(rnd(451))
+  return 300+flr(rnd(301))
 end
 
 -- Keep the last valid bearing when the stick points inland.
