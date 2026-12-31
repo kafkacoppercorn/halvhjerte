@@ -126,7 +126,7 @@ function draw_fishing()
   if not next_bite and t>=0 and t<135 then
     draw_hearts(fx,fy,2+max(0,t-119),20)
   elseif t>=0 and not rod then
-    pole(px+1,py,px+3,py-9)
+    pole(px+1,py,px+3,py-7)
   end
 
   if not rod then return end
