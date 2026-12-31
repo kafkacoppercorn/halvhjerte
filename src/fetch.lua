@@ -95,23 +95,23 @@ function draw_fetch()
     local stride=not swim and running and 1-wag or 0
     spr(227-3*s+wag+2*stride+tonum(swim)*3,x-3,y-6)
     y+=swim and 1 or -stride
-    pset(x+3*s,y-3,0)
+    pset(x+s,y-2,0)
     if hearts then draw_hearts(x,y,hearts,13) end
   end
   local a,b=ballx,bally
   if fetch=="waiting" or fetch=="return" then
     if k==14 then return end
-    a,b=x+3.5*s-0.5,y-1
+    a,b=x+s,y-1
   elseif fetch=="held" then
     b-=2+charge/9
     line(px+1,py-2,a,b,4)
   elseif flight==0 and ground(a,b)==0 then
-    line(a-3,b+1,a+3,b+1,7)
+    line(a-1,b+1,a+1,b+1,7)
     b+=sin(tick/48)
   elseif fetch=="chase" then
     if ground(a,b)==14 then return end
-    line(a-1,b,a+1,b,1)
+    pset(a,b,1)
     b-=height
   end
-  spr(147,a-1,b-1)
+  pset(a,b,8)
 end
