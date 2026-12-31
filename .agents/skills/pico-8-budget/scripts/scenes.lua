@@ -115,10 +115,10 @@ function budget_scenes()
   budget_sample("greeting")
   scene=89
   budget_sample("reunion")
-  scene=120
+  scene=154
   budget_sample("cabin")
-  scene=161
+  scene=195
   budget_sample("fade")
-  scene=199
+  scene=233
   budget_sample("title")
 end

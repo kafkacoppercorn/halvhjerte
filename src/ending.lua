@@ -1,5 +1,4 @@
--- Map rows 8-23 replace the ocean with bubbles for this final scene.
--- Rows 24-31 hold the two walking tracks made by tools/ending.py.
+-- Hold pose 97 while the bubble fades and the heart stays.
 function meet()
   if not scene then
     music(-1)
@@ -12,7 +11,7 @@ function meet()
     if d==0 then ready=true end
     if ready then scene=max(50,scene+d/2) end
   else
-    scene=min(199,scene+0.3125)
+    scene=min(233,scene+0.3125)
     if scene>=89 and scene<89.3125 then music(21) end
   end
 end
@@ -22,17 +21,17 @@ function title()
 end
 
 function clearing()
-  if scene>=193 then
+  if scene>=227 then
     cls()
-    if scene>=199 then title() end
+    if scene>=233 then title() end
     return
   end
-  local t=min(127,flr(scene))
+  local t=min(161,flr(scene))
   local pan=min(1,scene/16)
   draw_terrain(flr(304+24*pan),flr(py-(174+py)*pan))
   draw_hut()
   for a=0,4,4 do
-    local u,v,k,s=peek(0x2c00+t*8+a,4)
+    local u,v,k,s=peek(0x2c00+mid(t,97,t-34)*8+a,4)
     spr(s,256+u,-v+(py+155)*k/128)
   end
   pal(1,0)
@@ -40,16 +39,20 @@ function clearing()
   if t>=50 and t<80 then
     spr(148,225+t,h,4,4)
     spr(0,335,h,4,4)
-  elseif t>=80 and t<98 then
-    spr(4,308,h,7,4)
+  elseif t>=80 and t<132 then
+    if t<113 then
+      heart_ink(t-95)
+      spr(4,308,h,7,4)
+      fillp()
+    end
     local gap=max(0,89-t)
     spr(11,327-gap,h+4,2,2)
     spr(13,336+gap,h+4,2,2)
   end
   pal(1,1)
   camera()
-  if scene>=133 then
-    fillp(masks[15-(scene-133)\4]+0.5)
+  if scene>=167 then
+    fillp(masks[15-(scene-167)\4]+0.5)
     rectfill(0,0,127,127,0)
     fillp()
   end
