@@ -1,5 +1,5 @@
-local thunder = {}
-for cue in all(number_rows([[-394,8
+local thunder={}
+for r in all(number_rows([[-394,8
 -278,6
 -185,8
 -69,6
@@ -9,15 +9,10 @@ for cue in all(number_rows([[-394,8
 294,2
 318,4
 372,6
-444,4]])) do
-  thunder[cue[1]] = cue[2]
-end
-
--- main.lua adds 4 before the first bolt.
-local flash, bolt = -10,-3
-local sky = split("16,209,109,118")
-
-local paths = number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,112,113,107,112,124,129
+444,4]])) do thunder[r[1]]=r[2] end
+local flash,bolt=-10,-3
+local sky=split("16,209,109,118")
+local forks=number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,86,112,113,107,112,124,129
 42,19,40,30,31,34,32,37,8,50
 75,60,91,57,96,59,114,52,119,53,129,48
 87,83,86,94,80,99,81,105,73,114
@@ -38,64 +33,54 @@ local paths = number_rows([[28,-1,42,19,40,22,57,38,51,39,75,60,65,58,87,83,84,8
 76,45,88,50,94,47,110,61,113,60,129,78
 52,68,68,77,69,85,91,101,88,103,103,122]])
 
-function storm(frame)
-  if frame < 0 then
+function storm(t)
+  if t<0 then
     cls()
-    if frame < -213 then
+    if t< -213 then
       title()
     else
       print("keep sailing",40,56,7)
       print("you will find it",32,66,7)
     end
-
-    local fade = min(abs(frame+213),-frame)\2
-    if fade < 16 then
-      fillp((masks[fade] or 0)+0.5)
+    local f=min(abs(t+213),-t)\2
+    if f<16 then
+      fillp((masks[f] or 0)+0.5)
       rectfill(0,0,127,127,0)
       fillp()
     end
     return
   end
-
-  if frame < 574 then
-    local age = frame-flash
-    cls(age<2 and 13 or age<5 and 1 or 0)
-    if age >= 10 then return end
-
-    for branch = bolt,bolt+3 do
-      local path = paths[branch]
-      for i = 3,#path,2 do
-        local x,y,u,v = unpack(path,i-2,i+1)
-        if branch == bolt and age < 5 then
-          line(x+1,y,u+1,v,12)
+  if t<574 then
+    local f=t-flash
+    cls(f<2 and 13 or f<5 and 1 or 0)
+    if f<10 then
+      for j=bolt,bolt+3 do
+        local p=forks[j]
+        for k=3,#p,2 do
+          local x,y,u,v=unpack(p,k-2,k+1)
+          if j==bolt and f<5 then line(x+1,y,u+1,v,12) end
+          line(x,y,u,v,f<5 and 7 or f<7 and 6 or 13)
         end
-        line(x,y,u,v,age<5 and 7 or age<7 and 6 or 13)
       end
     end
     return
   end
-
-  if frame < 854 then
-    local fade = min(63,(frame-574)\4)
-    fillp(masks[fade%16] or 0)
-    rectfill(0,0,127,127,fade==63 and 0x77 or sky[fade\16+1])
+  -- Half-speed fade and fog, with the sea still moving at normal speed.
+  t=t/2-122
+  if t<305 then
+    local f=min(63,(t-165)\2)
+    fillp(masks[f%16] or 0)
+    rectfill(0,0,127,127,f==63 and 0x77 or sky[f\16+1])
   else
     draw_sea()
-
-    -- Keep the sea at full speed.
-    local fog = frame/2-122
-    for x = 0,127,2 do
-      local edge = 150-(fog-305)*1.6
-        +12*sin(x/107+fog/185)
-        +7*sin(x/49-fog/136)
-
+    for x=0,127,2 do
+      local y=150-(t-305)*1.6+12*sin(x/107+t/185)+7*sin(x/49-t/136)
       fillp()
-      if edge >= 0 then rectfill(x,0,x+1,edge,7) end
-
-      for band = 1,15 do
-        fillp(masks[band]+0.5)
-        rectfill(x,edge+1,x+1,edge+10,7)
-        edge += 10
+      if y>=0 then rectfill(x,0,x+1,y,7) end
+      for i=1,15 do
+        fillp(masks[i]+0.5)
+        rectfill(x,y+1,x+1,y+10,7)
+        y+=10
       end
     end
   end
