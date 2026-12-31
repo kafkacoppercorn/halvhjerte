@@ -1,12 +1,8 @@
 # Halvhjerte
 
-> Keep sailing, you will find it.
+> _A young boy, lost at sea, in the wake of a terrible storm. Will he find his way back?_
 
-For a long while, the only thing that changes is the shape of the wake.
 
-Then, one day, a little green appears on the horizon. You go ashore for a few minutes and stay all afternoon.
-
-When you leave, the sea is just as wide as you remember. It feels a little different now.
 
 <p>
   <img src="assets/readme/island.png" width="48%" alt="Two green peaks rising above the bow of the sailboat">
@@ -24,7 +20,6 @@ When you leave, the sea is just as wide as you remember. It feels a little diffe
 | Arrow keys | Steer left or right | Walk or aim |
 | X | Hold to sail | Tap, hold or release to interact |
 
-Sail close to shore to land. To set out again, walk into the water beside your boat.
 
 ## How to play
 
