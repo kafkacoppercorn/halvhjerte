@@ -71,11 +71,11 @@ function play_fetch()
   end
 
   if fetch=="held" then
-    ballx,bally=walkable(px+3,py) and px+3 or px,py
-    if btn(5) then
-      charge=min(36,charge+1)
-    elseif charge>0 then
-      release_h=2+charge/9
+    if btn(5) then charge=min(36,charge+1) end
+    ballx,bally=px+2-charge\27,py
+    release_h=1+charge\12
+    if not btn(5) and charge>0 then
+      if not walkable(ballx,bally) then ballx,bally=px,py end
       height=release_h
       duration=6+charge\2
       flight=duration
@@ -103,7 +103,7 @@ function draw_fetch()
     if k==14 then return end
     a,b=x+s,y-1
   elseif fetch=="held" then
-    b-=2+charge/9
+    b-=release_h
     line(px+1,py-2,a,b,4)
   elseif flight==0 and ground(a,b)==0 then
     line(a-1,b+1,a+1,b+1,7)
