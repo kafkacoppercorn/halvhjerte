@@ -32,3 +32,13 @@ one you need and review the cartridge diff afterward.
   speech bubble from the boy's bubble, draws the walking sprites and
   records 128 pairs of poses for the reunion. [ending.lua](../src/ending.lua)
   plays those poses and handles the fade and title card.
+
+## Rebuild the cover label
+
+    python3 tools/cover.py
+
+[cover.py](cover.py) uses FFmpeg to read the original 384×384 glitched
+river frame in [assets/cover.png](../assets/cover.png). It writes the
+128×128 release label to [assets/cover.p8](../assets/cover.p8). Each 3×3
+block contributes its most common colour. Ties favour the centre pixel,
+then the first tied colour in reading order.
