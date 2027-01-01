@@ -2,51 +2,51 @@
 
 The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
 
-### After the storm
+## After the storm
 
 A storm has carried the boy far from home. Open with the same title and credit as the ending. Fade through black to two centred white lines, “Keep sailing” above “You will find it”. Hold each screen at full brightness for five seconds, excluding fades. Use the heart masks at two frames per step. Alternate long and short distant thunder rolls twice across the opening. Start counting storm frames from black after the message. At frames 24 and 55 flash two different forked bolts across a briefly lit sky. Let their tails die into silence before a slow distant roll at frame 180. Two more bolts strike at frames 294 and 318. A shorter rumble at frame 372 leads into the final crack at frame 444. Each of the five bolts has its own path, a blue edge and a ten-frame fade. Pair a sharp noise crack with a rolling tail for each strike and use two quieter layers for each distant roll (SFX 2–9).
 
 After the final bolt fades, hold on black for four seconds as the thunder trails off. At frame 574 begin a slow dithered fade from black through dark blue, lavender and light grey to white. Hold the white briefly from frame 826. From frame 854 lift the white fog in a broad, undulating band, using the heart fades’ fifteen transparency patterns in two-pixel columns. Reveal the rocking boat first, then the open horizon and compass. Run the fade and fog at half speed while the boat and sea animate at normal speed. Hold the boat in place and suspend island discovery until the fog clears at frame 1274, about 42.5 seconds into the storm and 55.6 seconds from launch.
 
-### Boat and sailor
+## Boat and sailor
 
 The camera sits close behind a small wooden sailboat. A young man sits just right of centre, always seen from behind. His 24-pixel seated figure has tousled dark hair, a shaded red shirt with rolled cuffs and dark trousers. His left hand moves the tiller and his right braces against the rail. Offset the hand-drawn rows progressively from seat to shoulders and head so he leans into turns as the boat rolls. Keep the simpler overhead figure ashore. A curved white mainsail opens to port, a smaller jib to starboard, and a red pennant flutters to screen left on both the sailing and moored boat. Draw the hull from 23 cross sections, with a white stripe, gold rails, a coil of rope and a dark broken reflection. Draw the sails in horizontal strips with shaded folds and curved seams. They fill with speed. The hull bobs every 64 frames and heels with the rudder and a gentler 96-frame roll. Keep the wake silent at rest and when turning in place. Press X to fade in the sound of water parting over 0.67 seconds as the boat accelerates. Loop SFX 10 on channel 3 after its 80-tick fade-in so the music player stays free for the sailing theme. Use low-pass filtered noise at volume 1 with slow slides between pitches 17 and 23. On release, set the speed byte of SFX 27 at 0x396d to 108 times the current speed. Its single fading note lasts up to 0.9 seconds, reaching silence just before the boat stops. Cut the wake sound on landing and keep it off until X is pressed again.
 
-### Sailing music
+## Sailing music
 
 Fade in the sailing theme over 1.2 seconds when the first pixel of ocean shows through the fog near the bottom at storm frame 867 and each time the boy boards the boat. Loop it continuously at sea, even at rest. Only the wake responds to X. Switch to the island theme on landing.
 
 Patterns 9–20 form an 86-second B minor loop at 27 ticks per pulse. Use SFX 28–55 on channels 0–2. Use a triangle throughout the melody. Fade in over one pulse, peaking at volume 2 on long notes and 1 on shorter ones. Keep the highest turn at A descending to F sharp over the D bass. Use filtering and echo to soften the edges. Hold a quiet, detuned bass beneath it and stagger the middle notes to let the harmony ring across the pauses. Open with a high F sharp falling to C sharp and easing up to D. Let the phrases gather speed and climb in the middle, then return to the opening figure with more space between notes. Leave the final C sharp hanging above the silence. Keep channel 3 for the wake.
 
-### Sailing controls and steering
+## Sailing controls and steering
 
 Hold X to sail in the direction the bow points. The boat accelerates to one pixel per frame at 30 fps and coasts to rest on release. Left and Right steer even at rest. Turning builds to 90 degrees per second over about a quarter second and eases back to zero on release. Reversing the rudder takes time to overcome the existing turn. The camera turns with the boat. Foam drifts outward in world space and projects into two trails that curve as the boat turns.
 
-### Compass and island markers
+## Compass and island markers
 
 A brass-edged horizontal compass sits at the top centre. Eight bearings spaced 20 pixels apart scroll along a ticked line beneath a fixed red pointer. North is red. At sea the scale follows the bow even when turning in place. The compass disappears on landing and returns when the sailor boards the boat. A white question mark below the scale points to each new island as soon as it appears on the horizon. It stays even if the sailor turns away or sails out of sight. The first landing replaces it with the island’s own icon for the rest of the run. A dog face points back to the first island, a white ghost to the second, a fishing rod with a red and white float to the third, a temporary white flower with a dark green stem and leaves to the fourth and a single peak to the fifth. All five follow the shortest bearing across the wrapping sea. Keep all icons in one row just below the compass, starting at y=15. Sort by bearing and spread crowded icons sideways, keeping their centres at least 12 pixels apart between x=15 and x=113. A shared arrow at either end indicates islands beyond that side of the scale.
 
-### Camera, clouds, sea and daylight
+## Camera, clouds, sea and daylight
 
 The Mode 7-style camera sits 44 units astern and 25 above water, with a 96-pixel focal length and the horizon at row 44. Large puffy clouds scroll across the dithered blue sky as the boat turns. Space 24 low clouds at fixed bearings around the horizon. Project their directions with the same 96-pixel focal length as the islands. Turning left carries them right across the screen. Sailing straight leaves them at the same bearings. The first 128 sprite slots hold a fixed 128×64 ocean texture captured from the original generator with seed 55. Broken loops of pale blue crests and short streaks lie over deep blue. A repeating 16×8 tile map supplies a textured line for each row from 48 down. Sample depth is 2400 divided by the row’s distance below the horizon. Offset each row with a gentle swell, cycle three groups of crests toward white and add glints and splashing foam. The first row of the shared graphics and map region holds the garden sprites at slots 128–143. A 32×28 speech bubble occupies a 32×32 sprite block starting at slot 148. Flip it horizontally for the figure on the right.
 
 The whole journey takes place in daylight. Use a fixed display palette at sea and switch to pale yellow sand and pink petals ashore.
 
-### World coordinates and sea wrapping
+## World coordinates and sea wrapping
 
 The sea wraps every 4,194,304 sailing units on each axis, about 39 hours of straight sailing at normal full speed. Store boat and island coordinates at 64 sailing units per map unit so PICO-8’s fixed-point arithmetic wraps them naturally. Read compass bearings from the full relative coordinates. Clamp each axis to 16 map units before converting to local sailing units for projection and landing. Repeat the water texture every two map units.
 
-### Island discovery and placement
+## Island discovery and placement
 
 Begin on open water with no island marker. Silently accumulate the distance sailed each frame. After 100 units, reveal the dog’s island ahead using the same horizon rise as the later islands. Turns and coasting count, but walking, turning in place and pushing off do not. Revisiting the dog preserves progress. After leaving the dog’s island, sail 1,500 units (about 50 seconds at full speed) to reveal the second island. After the first landing on the second island, sail another 2,000 units (about 67 seconds) to reveal the third. After leaving the third island, sail 2,500 units (about 83 seconds) to reveal the fourth. After leaving the fourth island, sail 3,000 units (100 seconds at full speed) to reveal the fifth and final island. Each crossing counts only distance sailed after visiting the preceding island. Revisits preserve progress. Place each new island 530 units ahead, considering bearings 0.07 and 0.035 turns to either side if a previous island blocks the course. Keep all positions fixed for the rest of the run and draw the islands from farthest to nearest.
 
-### Coastlines, cliffs and island layouts
+## Coastlines, cliffs and island layouts
 
 When each island appears, turn its pine side toward the boat with the peaks behind it. Fix that orientation in the world so the sailor can circle behind the island. On return trips the first island keeps its full height at a distance. On the first island, project eight rocky outcrops and two pines in depth order. Scale the 13×16 pine starting at sprite 220 with distance and anchor its trunk to the grass. Two steep peaks dominate the skyline. Each outcrop has an irregular octagonal base, a narrower offset rim and a grassy crown. Fill the visible triangles in horizontal bands with sunlit and shaded facets, trailing greenery and dark footings. Intersect the sea rows with concentric rings of shallows, moving white surf, sand and grass.
 
 Reveal the second island’s single high peak over the horizon before its lower rocks and pine as the boat closes the first 100 units. The third island has two tall peaks and a pine. The fourth island has a tall peak flanked by two lower ones and a pine on the near right shore as seen at discovery. On the fifth island, frame a grassy passage with two cliffs, the taller and broader one on the left. Group seven pines at the left base and five at the right. Leave a grassy entrance between the woods with no drawn road. Set a lower third cliff behind the gap so the grove ends in rock and the sea beyond is hidden on approach. Nest the cabin at (7,4) between the pines in front of the rear cliff. Project it at 18×13 units, sorting it by depth with the cliffs and trees. Use the same 32×23 hut sprite at sheet coordinates (80,81) at sea and ashore. Show the front and shaded left wall, with a steep plank roof overhanging the logs, a recessed door and steps down from a raised porch. The dog and fetch stay on the first island.
 
-### Landing, walking and boarding
+## Landing, walking and boarding
 
 Within 48 units of any island centre, stop and switch to a scrolling north-up view inspired by the sparse overhead landscapes of Liquiddream’s Low Mem Sky. At the centre, just five pixels suggest the sailor, with a red shirt and a single dark pixel that shifts as he walks. Land facing north regardless of the approach. On the second island, land on the southwestern beach at x=−276. Use the southern shore at x=0 on the other islands. Place the sailor nine pixels inland and the boat six pixels offshore. Wait for the directional input to change before walking so a held direction cannot take him straight back aboard. Explore by landmarks alone.
 
@@ -54,11 +54,11 @@ Use the arrows to walk in eight directions at one pixel per frame. The sea, lake
 
 Walk south into the water within five pixels either side of the moored boat to return to the sea view. The boat starts at rest facing outward, 53 units from the island centre leaving five units of clearance on departure. Leave the ghost island from its east side facing east and the lake island from its south side facing south. At the first, fourth and fifth islands, depart on the side where the boat arrived.
 
-### Island music
+## Island music
 
 Start the same slow D minor theme from the beginning on each landing. A quiet low triangle voice enters first. A second triangle above it falls from A through F and E to D, leaving space between phrases. Change the end of the phrase on its return. Let the melody rise briefly to C above the opening A, then fall back to a quiet D. Use gentle attacks, fading tails and a little reverb, with no percussion. Sustain the shorter melody notes for four to seven sixteenths including the final sixteenth of fade. Leave the longer pauses between phrases. Patterns 1–8 loop for about 72 seconds at 34 ticks per sixteenth note, roughly 53 beats per minute. SFX 11–26 alternate melody and bass on channels 0 and 1, leaving the other two channels for the bark and shuffle. Switch to the sailing theme on boarding. Cut the island music when the final clearing scene begins.
 
-### Terrain and landmarks
+## Terrain and landmarks
 
 All five islands span 1,217 pixels east to west in the overhead view. Keep the sailing view and landing radius unchanged. Share each vertical strip between two adjacent columns and store its spans as consecutive triples of top, bottom and colour. Draw back to front and read the topmost span underfoot for movement and trails. For the first four coasts, interpolate 17 northern and southern shoreline heights at 76-pixel intervals, then add wave detail. Keep the fifth island’s elliptical coast with overlapping sine waves. Edge the yellow sand with white surf and light blue shallows. Scatter tufts and rocks across green grass. Layer irregular elliptical patches clipped to the grass. Anchor the details to a staggered six-pixel grid with uneven spacing. Sprites 208–217 preserve the original pine, two flowers, wheat, three puddles, two grass tufts and sand fleck. Use three entries per terrain colour to keep the same variation at each grid point. Draw water glints separately so they still shimmer. The rock uses sprite 218. The moored boat uses a 16×16 block starting at 222. Point the bow toward the beach and leave the stern flat, with gold rails and a white stripe above a dark reflection. A large white sail spreads left of the mast and a smaller one spreads right, both shaded grey along the mast. Bob the boat one pixel over 96 frames and draw its fluttering pennant separately.
 
@@ -72,7 +72,7 @@ On the fourth island, a chain of ponds runs northeast through flower meadows bet
 
 On the fifth island, pine ridges block a straight walk inland from the southern beach. Alternate flower meadows and wheat fields with muddy banks, a shallow winding stream and deep lakes. Conceal a hut at (356,−165) in a flower clearing inside the northeastern woods. Carve a passage in the trees with overlapping meadow and grass patches. Enter from the west, turn north, then east into the clearing. Give no directions or marker ashore. The hut blocks walking and its roof hides the sailor as he walks behind it. The ending plays out entirely outside.
 
-### First island — Fetch and barking
+## First island — Fetch and barking
 
 The sailor lands without a speech bubble. On the first frame the dog runs toward him on each visit, a wide bubble above the sailor shows a red half-heart with a peach glint. Round the corners, outline them in black and line the pale yellow interior with orange. A white glint follows the upper curve. It stays visible even if he steps back. When the dog first sets down the ball, a bubble above him shows the mirrored half. Each red half has two pixels of clearance above and below. It is 15 pixels tall with a round jigsaw tab projecting from its straight edge. The tabs face each other and would collide if the halves came together. Taking the ball starts a half-second fade on both bubbles. A 4×4 dither pattern makes one more pixel per block transparent each frame for 15 frames. The bubbles stay gone for the rest of the visit.
 
@@ -82,23 +82,23 @@ A throw continues on its normal arc through pine woods. Hide the ball and its sh
 
 The dog barks once on each approach with the ball, including their first meeting. Trigger the sound up to 15 frames (half a second) before the expected drop, based on the remaining distance to a stationary sailor. The bark follows the director’s recorded “wuf” over about 0.18 seconds. Two triangle waves build from a low onset to a brief rounded peak and fade into a soft noisy ending (SFX 0 and 1). He chases the ball as soon as it is thrown, runs through pine woods, swims through inland water and open sea and brings it back, even if the sailor moves away. Hide the dog and any ball he carries while his feet are in the woods. He must cross the wood line to collect a hidden ball and emerge before putting it down. The dog also retrieves a dropped ball left behind. The boy still cannot enter the woods, lake or sea. There is no score or end to fetch. The sailor can always leave by returning to the boat.
 
-### Second island — The ghost
+## Second island — The ghost
 
 On each visit to the second island, a ghost stands still in the middle of the mud pool at (−222,−246). Give it the sailor’s five-pixel silhouette in white with a pale grey foot. When the sailor comes within 25 pixels, the ghost silently glides toward him at up to 1.15 pixels per frame, stopping 10 pixels away. If he steps closer, the ghost stays still and fades one pixel at a time, losing its foot first and its head last. It is invisible below six pixels. Reverse the fade as he moves away, restoring the full figure at 10 pixels. It keeps following until he leaves, even if he moves beyond the original radius. Both mismatched half-heart bubbles appear together as the ghost first glides toward the sailor. Keep them apart even when the two figures line up vertically. When the ghost loses its last pixel, both bubbles begin the same 15-frame fade as on the first island and stay gone for the rest of the visit. The ghost still reappears as the sailor backs away.
 
-### Third island — Fishing
+## Third island — Fishing
 
 A fisherman in a blue coat and straw hat stands at the northern waterline of the muddy spit at (194,−61), his float on the lake 30 pixels north of him. On each visit, coming within 24 pixels on both axes brings up both mismatched half-hearts. Leave the line visible between them. Keep the float still for two seconds, then shake the float and line for one second. The fisherman raises his rod and pulls a wriggling silver fish to the bank over the next second. Both bubbles fade over half a second and stay gone. After the bubbles fade, show the boy’s resting rod and allow casting only within a 50-pixel radius of the fisherman. Hide it when he walks farther away and show it again on return. Keep it upright and brown with an orange tip, two pixels shorter than the fisherman’s resting rod. The fisherman holds the catch briefly and casts again. Each new cast gets its own random 10–20 second wait before the next bite. He reels in every fish and keeps casting for the rest of the visit. The sailor can walk away or fish alongside him, with both lines getting bites independently.
 
 Hold X by the water to draw the rod back. Sample the lake in 16 directions eight pixels around the boy. Aim along the closest of eight bearings to the average direction of the water, favouring the four compass points and requiring clear water from eight through 14 pixels. Press a direction with X or steer during the wind-up to override the automatic aim, including diagonals. The last valid direction holds if the player lets go of the D-pad or points inland. Turning preserves the charge. The rod points along the cast and the line bows about one pixel at full reach. Release to cast in that direction. Draw both floats as a single red pixel at the end of each white line. Range grows from 14 to 38 pixels over one second, capped at the opposite bank. The sailor stands still until the line comes back. After a random wait of 10 to 20 seconds, the float shakes and the line trembles for one second. Press X again during the tremble to reel in a small wriggling silver fish. An early press reels in an empty line. If the bite passes, the fish escapes and the line winds in automatically. Cast again as often as desired. There is no score or inventory.
 
-### Fourth island — Planting flowers
+## Fourth island — Planting flowers
 
 At (460,−103), lay out four columns and three rows of brown soil squares with narrow grass seams. Space the hollows ten pixels apart. Show no target outline. Tap X to plant in the 9×9 brown square under the sailor’s visible foot, including its one-pixel shift as he walks. Grass seams do not count. Hold X while walking to sow at ten-frame intervals. Each seed grows into a white, pink, peach or red flower. Use sprite 128 for empty soil, 129–135 for the first 70 frames of growth, 136–138 for swaying flowers and 139–143 for the last three seconds of wilting. Each plot clears after 23 seconds, even if the sailor leaves.
 
 Planting the first seed brings up the sailor’s half-heart. If all twelve seeds are in before any flower starts wilting at 20 seconds, show a second half-heart with its tail pointing to the middle of the bed’s top edge. Keep the bubbles through the three-second wilt. When the first flower is completely gone at 23 seconds, fade the visible bubbles over 15 frames using the same dither as on the other islands. The bed can be filled again. Once the first fade starts, neither garden bubble can return for the rest of the run, even on a later visit.
 
-### Fifth island — The clearing
+## Fifth island — The clearing
 
 When the boy reaches column 304 in the western passage within 35 pixels of row −175, stop walking. Leave him on his approach row and ease the view right by 24 pixels over about 1.4 seconds, centring it at (328,−174). A tiny girl with brown hair and a white dress steps out of the doorway, crosses the porch and walks around the left wall to face him at x=338 on the same row. Keep the girl’s entrance and the entire player-controlled approach silent, even if the boy pauses or backs away.
 
@@ -108,7 +108,7 @@ On the first frame the halves form a whole heart (scene 89), start looping patte
 
 Set *Halvhjerte* in white [Jacquarda Bastarda 9](https://fonts.google.com/specimen/Jacquarda+Bastarda+9) by Sarah Cadigan-Fried. Render the regular face at 13 pixels and trim the empty left column. Store the resulting 64×13 lettering as two rows of eight inline PICO-8 glyphs at (32,48) and (32,56), padding the bottom with three blank rows. Centre Kafka Coppercorn below at (32,72) in light grey PICO-8 capitals.
 
-### PICO-8 data storage
+## PICO-8 data storage
 
 Store the first three islands’ 148 patches in five bytes each in map rows 0–6, 22 per row starting at column 16 beside the sea texture. The fifth byte holds the colour and the high bits of the two coordinates. Repack from `tools/islands/landscapes.lua` with `tools/landscapes.py`. Run `python3 tools/islands/render.py` to refresh the five labelled maps in `design/islands/` from the current cartridge. The coast profiles and remaining islands’ patches live in `src/terrain.lua`. Each contour row pairs wave periods with amplitudes. A negative period selects cosine. The first eight rows describe the north and south coasts and their grass margins for the two island shapes. The last four adjust patch centres and radii. Apply the patch phase to the first wave only.
 
