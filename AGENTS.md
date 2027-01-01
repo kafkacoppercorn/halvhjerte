@@ -57,6 +57,7 @@ Start with the game title as a level-one heading, followed by exactly three leve
 Use the repository skills in `.agents/skills/`. If automatic discovery is unavailable, read the corresponding `SKILL.md` directly.
 
 - Use `pico-8-setup` when starting a new game. An invitation to brainstorm is enough to begin the conversation.
+- Use `pico-8-budget` after every numbered prototype.
 - Use `pico-8-release` when the director declares the game finished and asks to prepare it for release, or requests an update to a published release.
 - Use `pico-8-publish` only when the director explicitly approves publishing the reviewed release.
 

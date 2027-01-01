@@ -11,11 +11,20 @@ The default workflow saves a complete local report per numbered Git prototype in
 
 Review warnings against the most recent earlier prototype with a matching report in Git history. The first report establishes a baseline. Investigate missing measurements before drawing conclusions.
 
-- Keep routine results private. Flag material trends or capacity risks briefly. Verify estimates near a limit with the original cartridge’s INFO display before making tradeoffs.
+## Communication
+
+- Run checks silently. Skip skill announcements, progress updates about checks and routine results.
+- Use 80% as an early warning threshold. Alert the director only when usage or its trend poses a concern.
+- Keep alerts brief. Identify the affected resource, what is consuming it and why it matters.
+- Label estimates and mark unavailable readings as unmeasured. Verify estimates near a limit with the original cartridge’s INFO display before making tradeoffs.
+- Discuss options with the director before changing the game to recover capacity.
+
+## Measurement details
+
 - All 8,192 tokens are available to the game. The script measures an isolated INFO prefix, then subtracts its cost from the native total. If the combined copy exceeds the limit, PICO-8 prints the count before execution. Near the character limit the token-only copy may shorten comments and string contents. The original source stays intact.
 - A separate headless export of the uninstrumented cartridge supplies character count, stored code bytes and saved assets. Older reports included diagnostic code in compressed size, so allow for a one-time change. If the ROM cannot fit, treat missing readings as unmeasured.
 - Asset counts estimate occupancy from saved and sampled memory. Review blank reservations, dynamic writes and custom layouts in changed code. The shared bank defaults to graphics. Pass `--shared-map` if used for map rows 32–63. For mixed layouts, review the shared allocation manually.
-- Keep game-specific setup in the scene file. Sample peaks describe those scenes only. Follow project instructions for announcements and commits.
+- Keep game-specific setup in the scene file. Sample peaks describe those scenes only. Follow project instructions for commits.
 
 ## Reusing the skill
 
