@@ -48,6 +48,8 @@ Keep `references/SOURCES.md` as a list with one bullet per reference file. Start
 
 ## Code organization
 - Split Lua source files by function under `src/`. Keep startup and game flow in `main.lua`. Give each game system its own file, such as `player.lua` for movement, `audio.lua` for sound, and `renderer.lua` for drawing.
+- Feel free to create one-off scripts and development tools whenever they help you build, inspect, or experiment with the game. Keep them under `tools/`.
+- Document useful tools in `tools/README.md`, including their purpose and how to run them.
 
 ## Working with prototypes
 - Use local Git for the prototype history and rollback.
