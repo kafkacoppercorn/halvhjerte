@@ -10,7 +10,7 @@ If a game is already underway, resume its workflow instead of repeating setup. W
 When starting a new game, complete these steps in order.
 
 1. Invite the director to share a first idea, even a rough one. Offer specific feedback and invite them to explore it further, asking one creative question at a time. Continue the conversation until the director explicitly says they are ready to build.
-2. Create `IDEA.md` and `GAME.md` using **Documentation** in `AGENTS.md`. Distill the director’s initial brainstorm into a concise description of the agreed creative vision in `IDEA.md`. Preserve the director’s intent, references and distinctive language. Use a working title if the game has no name yet.
+2. Create `IDEA.md` and `GAME.md` using **Documentation** in `AGENTS.md`. Distill the director’s initial brainstorm into a concise description of the agreed creative vision in `IDEA.md`. Preserve the director’s intent, references and distinctive language. Use a working title in `GAME.md` if the game has no name yet.
    Remove the starter `README.md` only if its first line is `<!-- pico-8-agent-template: starter -->` and it still contains only the template introduction. Preserve any project-specific writing. The game README and `PROTOTYPES.md` come at release time.
 3. Initialize a local Git repository if necessary.
    Rename the template’s original MIT `LICENSE` (Copyright (c) 2026 Kafka Coppercorn) to `LICENSE.template` without changing its contents. Preserve existing project licenses and never overwrite a conflicting file. Leave the game’s licensing decision to the director at release time.

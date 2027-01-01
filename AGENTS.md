@@ -18,7 +18,7 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 - Git commit bodies — Why we made those decisions.
 
 ### IDEA.md
-Start with the game title as a level-one heading. Follow it directly with the creative vision agreed upon at the end of brainstorming. Keep this file unchanged once development begins.
+Write the creative vision agreed upon at the end of brainstorming as plain paragraphs without a title or headings. Keep this file unchanged once development begins.
 
 ### GAME.md
 - Start with the game title as a level-one heading.
