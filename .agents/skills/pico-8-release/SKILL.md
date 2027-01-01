@@ -27,7 +27,7 @@ description: Prepare a finished PICO-8 game for local review when the director r
 
 6. **Build release** — Commit the approved source assets and documents locally without a prototype number. From the project root run `.agents/skills/pico-8-release/scripts/finalize --notes <file>` with the reviewed Markdown body. Confirm the printed prototype matches the one reviewed. If needed, set `PICO8` to the executable path. The script applies the approved cover to the latest numbered prototype on HEAD. It derives the lowercase filename from the game title and the revision number from the prototype commit. It preserves any previous release under `build/previous-*/` and creates four outputs in `build/release/`.
    - `gh-pages/` contains the styled title and iframe in `index.html`, the player in `game.html` and `game.js`, the external font and the licenses. Omit the prototype picker and descriptions.
-   - `<title>-r<number>.p8.png` is the playable PICO-8 cartridge with the approved label.
+   - `<title>-r<number>.p8.png` is the playable PICO-8 cartridge with the approved label. For the PNG export only, the builder inserts two Lua comments in the temporary cartridge. The first line holds the game title from `GAME.md`. The second reads `By Kafka Coppercorn (r<number>)` using the selected prototype number. Leave the source cartridge and web exports unchanged.
    - `<title>-r<number>.zip` contains only the unmodified PICO-8 export at the archive root. Preserve both filenames, `game.html` and `game.js`.
    - `CHANGELOG.md` is the release description for GitHub. Keep it alongside the downloads, outside the ZIP and Pages folder.
 

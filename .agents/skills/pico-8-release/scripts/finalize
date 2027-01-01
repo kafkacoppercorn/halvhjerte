@@ -82,7 +82,7 @@ def approved_label(path):
   return b'__label__\n' + match[1] + b'\n'
 
 
-def export(player, revision, label, style, release, basename):
+def export(player, revision, label, style, release, basename, name):
   # Export the committed game without touching the working cartridge.
   with tempfile.TemporaryDirectory() as folder:
     work = Path(folder)
@@ -100,6 +100,15 @@ def export(player, revision, label, style, release, basename):
     page, js = work / 'game.html', work / 'game.js'
     png = work / (basename + '.p8.png')
     for output, files in ((page, [page, js]), (png, [png])):
+      if output == png:
+        # PICO-8 prints the first two Lua comments below the cover.
+        tag = basename.rsplit('-', 1)[1]
+        caption = f'-- {name.lower()}\n-- by kafka coppercorn ({tag})\n'.encode('utf-8')
+        data = cart.read_bytes()
+        lua = re.search(rb'^__lua__\r?\n', data, re.M)
+        if not lua:
+          raise ValueError(f'Missing __lua__ section in {cart.name}.')
+        cart.write_bytes(data[:lua.end()] + caption + data[lua.end():])
       result = subprocess.run([player, cart.name, '-export', output.name], cwd=work,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
       if result.returncode or not all(p.is_file() and p.stat().st_size for p in files):
@@ -147,7 +156,7 @@ def build(name, revision, basename, player, label, stage):
       shutil.copyfile(ROOT / notice, site / notice)
   template = (TEMPLATES / 'release.html').read_text(encoding='utf-8')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
-  export(player, revision, label, style, release, basename)
+  export(player, revision, label, style, release, basename, name)
   page = template.replace('@FONT_URL@', copy_font(site)).replace('@GAME@', html.escape(name))
   (site / 'index.html').write_text(page, encoding='utf-8')
   return release
