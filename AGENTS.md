@@ -15,7 +15,7 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 - `GAME.md` — What we are building.
 - `README.md` — How we introduce the game to the world.
 - `references/` — What inspired the game.
-- `design/` — How we designed the game.
+- `design/` — A collection of design artifacts.
 - Git commit bodies — Why we made those decisions.
 
 ### IDEA.md
