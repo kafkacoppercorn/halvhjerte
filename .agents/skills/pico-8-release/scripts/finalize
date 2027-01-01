@@ -76,7 +76,7 @@ def export(player, revision, label, style, release, basename):
 
     # Package the native player before applying the Pages-specific layout.
     with ZipFile(release / (basename + '.zip'), 'w', compression=ZIP_DEFLATED) as web:
-      web.write(page, 'index.html')
+      web.write(page, page.name)
       web.write(js, js.name)
 
     destination = release / 'gh-pages'
