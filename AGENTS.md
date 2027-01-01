@@ -15,6 +15,7 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 - `GAME.md` — What we are building.
 - `README.md` — How we introduce the game to the world.
 - `references/` — What inspired the game.
+- `design/` — How we designed the game.
 - Git commit bodies — Why we made those decisions.
 
 ### IDEA.md
@@ -30,6 +31,10 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 
 ### References
 Keep `references/SOURCES.md` as a list with one bullet per reference file. Start each bullet with the filename in inline code, followed by a spaced em dash (—) and a description of the file.
+
+### Design
+- Create `design/` as needed to preserve design documents, diagrams, maps, mockups and other visual representations of the game's design.
+- Group related materials into descriptive subdirectories, such as `design/islands/`.
 
 ## Workflow
 1. Choose one change together.
