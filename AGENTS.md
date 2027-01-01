@@ -17,11 +17,10 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 - Git commit bodies — Why we made those decisions.
 
 ### GAME.md
-Start with the game title as a level-one heading, followed by exactly three level-two headings in this order.
+Start with the game title as a level-one heading, followed by exactly two level-two headings in this order.
 
 - **Where we started** — Preserve the original creative vision agreed upon during the initial brainstorm. Keep this section unchanged once development begins.
 - **Where we are** — Maintain a self-contained description of the current game. Record significant creative and technical decisions, including mechanics, controls, atmosphere, visual design, sound, timing and implementation techniques. Aim for enough detail that another agent could reconstruct a closely resembling game from this section alone. Revise outdated information as the game evolves.
-- **Where we went** — Maintain a brief retrospective of the most recent session. Capture the significant decisions, discoveries and changes made during that session. Keep it concise enough to read in a few seconds. Replace the previous contents each time.
 
 ### References
 Keep `references/SOURCES.md` as a list with one bullet per reference file. Start each bullet with the filename in inline code, followed by a spaced em dash (—) and a description of the file.
@@ -38,8 +37,6 @@ Keep `references/SOURCES.md` as a list with one bullet per reference file. Start
 - After launching a prototype, briefly describe what changed and leave the director to playtest. Wait for feedback before starting another prototype.
 - Keep replies brief and ask one creative question at a time.
 - At the start of a new conversation, read **Where we are** in `GAME.md`.
-- Update **Where we went** only when the director explicitly asks. When the director says “Write down where we went today,” summarize the current session in one short paragraph, focusing on the decisions the director made and what changed as a result.
-- When the director asks “Where did we go last time?”, read the **Where we went** section of `GAME.md` and quote it verbatim.
 - Skip automated tests.
 - Launch the game after every numbered prototype commit. Skip launches for all other commits.
 
