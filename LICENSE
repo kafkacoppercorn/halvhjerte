@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Scope
-
-This license covers Halvhjerte, including its source code and all original
-game assets, whether stored separately or embedded in the code or cartridge.
-This includes the artwork, animation, maps, music, sound effects and cover.
-
-The project template retains its MIT notice in LICENSE.template.
-Jacquarda Bastarda 9 is licensed separately under the SIL Open Font
-License 1.1 in assets/fonts/OFL.txt. Third-party reference materials
-are excluded from this grant. See references/SOURCES.md for credits.

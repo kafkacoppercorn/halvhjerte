@@ -151,9 +151,14 @@ def build(name, revision, basename, player, label, stage):
   release = stage / 'release'
   site = release / 'gh-pages'
   site.mkdir(parents=True)
-  for notice in ('LICENSE.template', 'LICENSE'):
-    if (ROOT / notice).is_file():
-      shutil.copyfile(ROOT / notice, site / notice)
+  # Prefer LICENSE when the template has the same terms and copyright notice.
+  seen = set()
+  for notice in (ROOT / 'LICENSE', ROOT / 'LICENSE.template'):
+    if notice.is_file():
+      words = tuple(notice.read_bytes().split())
+      if words not in seen:
+        shutil.copyfile(notice, site / notice.name)
+        seen.add(words)
   template = (TEMPLATES / 'release.html').read_text(encoding='utf-8')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
   export(player, revision, label, style, release, basename, name)
