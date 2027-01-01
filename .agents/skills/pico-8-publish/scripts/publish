@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish an approved build/release to a public GitHub repository.
+"""Publish an approved build/release/gh-pages to a public GitHub repository.
 
 Requires Git push access to origin. In Settings > Pages, select Deploy from
 a branch, gh-pages, / (root). On first use the branch may need to be pushed
@@ -18,7 +18,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[4]
-RELEASE = ROOT / 'build/release'
+RELEASE = ROOT / 'build/release/gh-pages'
 REF = 'refs/heads/gh-pages'
 
 
@@ -37,8 +37,8 @@ def repository():
 
 
 def release_files():
-  if RELEASE.is_symlink() or not (RELEASE / 'index.html').is_file():
-    raise ValueError('Expected an approved build/release/index.html.')
+  if RELEASE.parent.is_symlink() or RELEASE.is_symlink() or not (RELEASE / 'index.html').is_file():
+    raise ValueError('Expected an approved build/release/gh-pages/index.html.')
   files = []
   for path in RELEASE.rglob('*'):
     if path.is_symlink() or path.name.lower() == '.git':
@@ -50,7 +50,7 @@ def release_files():
     raise ValueError('Expected index.html and one PICO-8 export (game.html and game.js).')
   if not any(p.parent == Path('fonts') and p.suffix.lower() in ('.ttf', '.otf', '.woff', '.woff2')
              for p in files):
-    raise ValueError('Missing title font in build/release/fonts.')
+    raise ValueError('Missing title font in build/release/gh-pages/fonts.')
   return files
 
 

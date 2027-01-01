@@ -1,6 +1,6 @@
 ---
 name: pico-8-release
-description: Prepare a finished PICO-8 game for local review when the director requests release preparation. Covers artwork, fonts, licensing, README and a local web release of the latest game.
+description: Prepare a finished PICO-8 game for local review when the director requests release preparation. Covers artwork, fonts, licensing, README and web and cartridge exports of the latest game.
 ---
 
 # Prepare for release
@@ -20,8 +20,11 @@ description: Prepare a finished PICO-8 game for local review when the director r
 
 4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Explain the director’s licensing choice and distinguish it from the template license. Present the README to the director and iterate based on their feedback until explicitly approved.
 
-5. **Build release** — Commit the approved source assets and documents locally without a prototype number. From the project root run `.agents/skills/pico-8-release/scripts/finalize`. Export only the latest numbered prototype on HEAD. The script applies the approved cartridge label and keeps the PICO-8 export as separate `game.html` and `game.js` files in `build/release/`. Use a minimal `index.html` with the styled title and an iframe pointing to `game.html`. Load the external font from `fonts/` and include the license files. Keep the release folder together. Omit the prototype picker and descriptions. Previous builds are preserved under `build/previous-*/`. If needed, set `PICO8` to the executable path.
+5. **Build release** — Commit the approved source assets and documents locally without a prototype number. From the project root run `.agents/skills/pico-8-release/scripts/finalize`. If needed, set `PICO8` to the executable path. The script applies the approved cover to the latest numbered prototype on HEAD. It derives the lowercase filename from the game title and the revision number from the prototype commit. It preserves any previous release under `build/previous-*/` and creates three outputs in `build/release/`.
+   - `gh-pages/` contains the styled title and iframe in `index.html`, the player in `game.html` and `game.js`, the external font and the licenses. Omit the prototype picker and descriptions.
+   - `<title>-r<number>.p8.png` is the playable PICO-8 cartridge with the approved label.
+   - `<title>-r<number>.zip` contains only PICO-8’s original web player as `index.html` and `game.js` at the archive root.
 
-6. **Present release** — Share `build/release/index.html` with the director. Iterate based on their feedback and rebuild the release as necessary until the director explicitly approves publication.
+6. **Present release** — Share `build/release/gh-pages/index.html`, the cartridge and the ZIP with the director. Iterate based on their feedback and rebuild as necessary until the director explicitly approves publication.
 
 Stop at local review. Once publication is explicitly authorized, hand the approved build to `pico-8-publish`. Never push during release preparation.

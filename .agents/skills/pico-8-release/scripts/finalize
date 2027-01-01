@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 from urllib.parse import quote
+from zipfile import ZIP_DEFLATED, ZipFile
 
 SKILL = Path(__file__).resolve().parents[1]
 ROOT = SKILL.parents[2]
@@ -34,7 +35,11 @@ def latest_game():
     raise ValueError('No numbered prototype found on HEAD.')
   revision, subject = commit.split(' ', 1)
   print(f'{subject} ({revision[:10]})', flush=True)
-  return name, revision
+  number = subject.split(':', 1)[0].split()[1]
+  slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+  if not slug:
+    raise ValueError('Game title needs a filename-safe letter or digit.')
+  return name, revision, f'{slug}-r{number}'
 
 
 def approved_label(path):
@@ -45,7 +50,7 @@ def approved_label(path):
   return b'__label__\n' + match[1] + b'\n'
 
 
-def export(player, revision, label, style, destination):
+def export(player, revision, label, style, release, basename):
   # Export the committed game without touching the working cartridge.
   with tempfile.TemporaryDirectory() as folder:
     work = Path(folder)
@@ -60,11 +65,21 @@ def export(player, revision, label, style, destination):
     source = cart.read_bytes()
     old = re.compile(rb'^__label__\r?\n.*?(?=^__[a-z]+__\r?$|\Z)', re.M | re.S)
     cart.write_bytes(old.sub(label, source) if old.search(source) else source + b'\n' + label)
-    result = subprocess.run([player, cart.name, '-export', 'game.html'], cwd=work,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
     page, js = work / 'game.html', work / 'game.js'
-    if result.returncode or not all(p.is_file() and p.stat().st_size for p in (page, js)):
-      raise ValueError(f'Export failed at {revision[:10]}: {result.stdout.decode(errors="replace")}')
+    png = work / (basename + '.p8.png')
+    for output, files in ((page, [page, js]), (png, [png])):
+      result = subprocess.run([player, cart.name, '-export', output.name], cwd=work,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
+      if result.returncode or not all(p.is_file() and p.stat().st_size for p in files):
+        raise ValueError(f'Export failed for {output.name}: {result.stdout.decode(errors="replace")}')
+    shutil.copyfile(png, release / png.name)
+
+    # Package the native player before applying the Pages-specific layout.
+    with ZipFile(release / (basename + '.zip'), 'w', compression=ZIP_DEFLATED) as web:
+      web.write(page, 'index.html')
+      web.write(js, js.name)
+
+    destination = release / 'gh-pages'
     content = page.read_text(encoding='utf-8')
     if '</head>' not in content or content.count('"game.js"') != 1:
       raise ValueError(f'Unexpected PICO-8 HTML at {revision[:10]}.')
@@ -91,17 +106,18 @@ def copy_font(release):
   return 'fonts/' + quote(font.name)
 
 
-def build(name, revision, player, label, stage):
+def build(name, revision, basename, player, label, stage):
   release = stage / 'release'
-  release.mkdir()
+  site = release / 'gh-pages'
+  site.mkdir(parents=True)
   for notice in ('LICENSE.template', 'LICENSE'):
     if (ROOT / notice).is_file():
-      shutil.copyfile(ROOT / notice, release / notice)
+      shutil.copyfile(ROOT / notice, site / notice)
   template = (TEMPLATES / 'release.html').read_text(encoding='utf-8')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
-  export(player, revision, label, style, release)
-  page = template.replace('@FONT_URL@', copy_font(release)).replace('@GAME@', html.escape(name))
-  (release / 'index.html').write_text(page, encoding='utf-8')
+  export(player, revision, label, style, release, basename)
+  page = template.replace('@FONT_URL@', copy_font(site)).replace('@GAME@', html.escape(name))
+  (site / 'index.html').write_text(page, encoding='utf-8')
   return release
 
 
@@ -110,14 +126,14 @@ def main():
   parser.add_argument('--pico8', default=os.getenv('PICO8') or shutil.which('pico8') or DEFAULT_PLAYER,
                       help='Path to the PICO-8 executable')
   args = parser.parse_args()
-  name, revision = latest_game()
+  name, revision, basename = latest_game()
   label = approved_label(ROOT / 'assets/cover.p8')
   player = Path(args.pico8).expanduser().resolve()
   if not player.is_file():
     parser.error('Set --pico8 to the PICO-8 executable.')
   BUILD.mkdir(exist_ok=True)
   with tempfile.TemporaryDirectory(dir=BUILD) as folder:
-    release = build(name, revision, player, label, Path(folder))
+    release = build(name, revision, basename, player, label, Path(folder))
     target = BUILD / 'release'
     backup = None
     if target.exists():
@@ -131,7 +147,9 @@ def main():
       raise
     if backup:
       print('Previous release:', backup)
-    print(target / 'index.html')
+    print(target / 'gh-pages/index.html')
+    print(target / (basename + '.p8.png'))
+    print(target / (basename + '.zip'))
 
 
 if __name__ == '__main__':
