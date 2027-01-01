@@ -1,6 +1,6 @@
 ---
 name: pico-8-release
-description: Prepare a finished PICO-8 game for local review when the director requests release preparation. Covers artwork, fonts, licensing, README and web and cartridge exports of the latest game.
+description: Prepare a finished PICO-8 game for local review when the director requests release preparation. Covers artwork, fonts, licensing, README, changelog and web and cartridge exports of the latest game.
 ---
 
 # Prepare for release
@@ -20,11 +20,17 @@ description: Prepare a finished PICO-8 game for local review when the director r
 
 4. **README** — Create `README.md` for the public repository. Give visitors a compelling introduction to the game, written in a voice that reflects its character. Avoid unnecessary spoilers. Explain the director’s licensing choice and distinguish it from the template license. Present the README to the director and iterate based on their feedback until explicitly approved.
 
-5. **Build release** — Commit the approved source assets and documents locally without a prototype number. From the project root run `.agents/skills/pico-8-release/scripts/finalize`. If needed, set `PICO8` to the executable path. The script applies the approved cover to the latest numbered prototype on HEAD. It derives the lowercase filename from the game title and the revision number from the prototype commit. It preserves any previous release under `build/previous-*/` and creates three outputs in `build/release/`.
+5. **Changelog** — Prepare notes only for the release under review. Keep normal prototyping free of changelog work.
+   - Before preparing an update, fetch release tags from the game remote with `git fetch origin --tags`. Never force a conflicting tag. Run `.agents/skills/pico-8-release/scripts/finalize --changes` to identify the exact prototype and the highest earlier numbered release tag on its ancestry. For a first release with no prior tag, write a brief introduction without spoilers. If an earlier release is known but its tag is missing, resolve that gap before writing notes.
+   - For an update, review the commit messages and actual changes in the reported range with `git log --reverse -p <previous>..<source>`. Compare the endpoints with `git diff <previous> <source>`. Cover the net player-visible changes, including fixes. Omit reverted experiments, development tools and internal refactors unless they affect play. Avoid spoilers and unsupported claims.
+   - Write the concise Markdown body in a temporary file outside the release folder. Group related changes under short headings where useful. The builder supplies the title and records the source commit and baseline in a hidden Markdown comment. Present the notes for approval and revise them with the director. Never create or move a tag during preparation.
+
+6. **Build release** — Commit the approved source assets and documents locally without a prototype number. From the project root run `.agents/skills/pico-8-release/scripts/finalize --notes <file>` with the reviewed Markdown body. Confirm the printed prototype matches the one reviewed. If needed, set `PICO8` to the executable path. The script applies the approved cover to the latest numbered prototype on HEAD. It derives the lowercase filename from the game title and the revision number from the prototype commit. It preserves any previous release under `build/previous-*/` and creates four outputs in `build/release/`.
    - `gh-pages/` contains the styled title and iframe in `index.html`, the player in `game.html` and `game.js`, the external font and the licenses. Omit the prototype picker and descriptions.
    - `<title>-r<number>.p8.png` is the playable PICO-8 cartridge with the approved label.
    - `<title>-r<number>.zip` contains only the unmodified PICO-8 export at the archive root. Preserve both filenames, `game.html` and `game.js`.
+   - `CHANGELOG.md` is the release description for GitHub. Keep it alongside the downloads, outside the ZIP and Pages folder.
 
-6. **Present release** — Share `build/release/gh-pages/index.html`, the cartridge and the ZIP with the director. Iterate based on their feedback and rebuild as necessary until the director explicitly approves publication.
+7. **Present release** — Share `build/release/gh-pages/index.html`, the cartridge, the ZIP and the changelog with the director. Iterate based on their feedback and rebuild as necessary until the director explicitly approves publication.
 
 Stop at local review. Once publication is explicitly authorized, hand the approved build to `pico-8-publish`. Never push during release preparation.

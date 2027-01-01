@@ -42,6 +42,38 @@ def latest_game():
   return name, revision, f'{slug}-r{number}'
 
 
+def previous_release(revision, tag):
+  # Ignore the target tag when rebuilding a published release.
+  tags = subprocess.check_output(
+    ['git', 'tag', '--merged', revision, '--list', 'r[0-9]*'], cwd=ROOT, text=True)
+  releases = [t for t in tags.splitlines() if re.fullmatch(r'r[0-9]+', t) and t != tag]
+  return max(releases, key=lambda t: int(t[1:]), default=None)
+
+
+def changes(previous, revision):
+  if not previous:
+    print('Initial release. Describe the game without recounting its prototype history.')
+    return
+  commits = f'{previous}..{revision}'
+  print(f'Changes since {previous}: {commits}', flush=True)
+  subprocess.run(['git', 'log', '--reverse', '--format=%h %B', commits], cwd=ROOT, check=True)
+  subprocess.run(['git', 'diff', '--stat', previous, revision], cwd=ROOT, check=True)
+
+
+def changelog(name, tag, revision, previous, notes):
+  if notes:
+    body = notes.read_text(encoding='utf-8').strip()
+    if not body:
+      raise ValueError('The changelog body is empty.')
+  elif previous:
+    raise ValueError(f'Run finalize --changes and supply player-facing notes since {previous} with --notes FILE.')
+  else:
+    body = 'Initial release.'
+  # This invisible marker pins the reviewed build even if HEAD moves before publication.
+  marker = f'<!-- source {revision} previous {previous or "none"} -->'
+  return f'# {name} — {tag}\n\n{body}\n\n{marker}\n'
+
+
 def approved_label(path):
   data = path.read_bytes().replace(b'\r\n', b'\n')
   match = re.search(rb'^__label__\n((?:[0-9a-v]{128}\n){127}[0-9a-v]{128})$', data, re.M)
@@ -125,8 +157,16 @@ def main():
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument('--pico8', default=os.getenv('PICO8') or shutil.which('pico8') or DEFAULT_PLAYER,
                       help='Path to the PICO-8 executable')
+  parser.add_argument('--changes', action='store_true', help='Show the release range without building')
+  parser.add_argument('--notes', type=Path, help='Markdown body for the player-facing changelog')
   args = parser.parse_args()
   name, revision, basename = latest_game()
+  tag = basename.rsplit('-', 1)[1]
+  previous = previous_release(revision, tag)
+  if args.changes:
+    changes(previous, revision)
+    return
+  notes = changelog(name, tag, revision, previous, args.notes)
   label = approved_label(ROOT / 'assets/cover.p8')
   player = Path(args.pico8).expanduser().resolve()
   if not player.is_file():
@@ -134,6 +174,7 @@ def main():
   BUILD.mkdir(exist_ok=True)
   with tempfile.TemporaryDirectory(dir=BUILD) as folder:
     release = build(name, revision, basename, player, label, Path(folder))
+    (release / 'CHANGELOG.md').write_text(notes, encoding='utf-8')
     target = BUILD / 'release'
     backup = None
     if target.exists():
@@ -150,6 +191,7 @@ def main():
     print(target / 'gh-pages/index.html')
     print(target / (basename + '.p8.png'))
     print(target / (basename + '.zip'))
+    print(target / 'CHANGELOG.md')
 
 
 if __name__ == '__main__':

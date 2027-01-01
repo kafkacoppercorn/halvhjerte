@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish an approved build/release/gh-pages to a public GitHub repository.
+"""Publish reviewed Pages files and tag their exact game commit.
 
 Requires Git push access to origin. In Settings > Pages, select Deploy from
 a branch, gh-pages, / (root). On first use the branch may need to be pushed
@@ -52,6 +52,59 @@ def release_files():
              for p in files):
     raise ValueError('Missing title font in build/release/gh-pages/fonts.')
   return files
+
+
+def release_info():
+  folder = RELEASE.parent
+  notes = folder / 'CHANGELOG.md'
+  if notes.is_symlink() or not notes.is_file():
+    raise ValueError('Missing reviewed CHANGELOG.md.')
+  text = notes.read_text(encoding='utf-8').strip()
+  header = re.fullmatch(r'# (.+) — (r[0-9]+)', text.split('\n')[0])
+  marker = re.search(r'\n<!-- source ([0-9a-f]{40}) previous (none|r[0-9]+) -->$', text)
+  if not header or not marker or not text[header.end():marker.start()].strip():
+    raise ValueError('Expected release heading, notes and source marker in CHANGELOG.md.')
+  name, tag = header.groups()
+  source, previous = marker.groups()
+  if not git('show', '-s', '--format=%s', source).startswith(f'Prototype {tag[1:]}: '):
+    raise ValueError(f'{source} does not match {tag}.')
+  slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+  for suffix in ('.p8.png', '.zip'):
+    path = folder / f'{slug}-{tag}{suffix}'
+    if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+      raise ValueError(f'Missing reviewed download: {path}')
+
+  # Never expose unpushed development history by pushing a tag.
+  git('fetch', '--no-tags', 'origin', 'refs/heads/main')
+  if subprocess.run(['git', 'merge-base', '--is-ancestor', source, 'FETCH_HEAD'], cwd=ROOT).returncode:
+    raise ValueError('The reviewed prototype must be on origin/main before publication.')
+  remote = {}
+  for row in git('ls-remote', '--tags', 'origin', 'refs/tags/r*').splitlines():
+    sha, ref = row.split()
+    match = re.fullmatch(r'refs/tags/(r[0-9]+)(\^\{\})?', ref)
+    if match:
+      # Prefer the peeled commit of an annotated tag.
+      key = match[1]
+      if match[2] or key not in remote:
+        remote[key] = sha
+  if tag in remote and remote[tag] != source:
+    raise ValueError(f'Published {tag} points elsewhere. Never move a release tag.')
+  if tag in git('tag', '--list', tag).splitlines() and git('rev-list', '-1', tag) != source:
+    raise ValueError(f'Local {tag} points elsewhere.')
+  last = max((key for key in remote if key != tag), key=lambda key: int(key[1:]), default='none')
+  if last != previous or last != 'none' and int(last[1:]) >= int(tag[1:]):
+    raise ValueError(f'Release baseline changed to {last}. Refresh tags and review the changelog.')
+  if last != 'none' and git('rev-list', '-1', last) != remote[last]:
+    raise ValueError(f'Local {last} differs from GitHub.')
+  return name, tag, source, tag in remote
+
+
+def publish_tag(name, tag, source, published):
+  if not published:
+    if not git('tag', '--list', tag):
+      git('tag', '-a', tag, source, '-m', f'{name} {tag}')
+    git('push', '--no-follow-tags', 'origin', f'refs/tags/{tag}:refs/tags/{tag}')
+  print(f'Release tag {tag} at {source[:12]}.', flush=True)
 
 
 def publish(files):
@@ -132,13 +185,20 @@ def verify(repo, revision):
 
 
 def main():
-  argparse.ArgumentParser(description=__doc__).parse_args()
+  parser = argparse.ArgumentParser(description=__doc__)
+  parser.add_argument('--check', action='store_true', help='Verify inputs and remote tags without publishing')
+  args = parser.parse_args()
   files = release_files()
   repo = repository()
+  info = release_info()
+  if args.check:
+    print(f'{repo}: {info[1]} at {info[2]}, {len(files)} Pages files')
+    return
   print(f'Publishing {len(files)} files to {repo} on gh-pages.', flush=True)
   revision = publish(files)
   print('Checking GitHub Pages. On first use, select gh-pages / (root) in Settings > Pages.', flush=True)
   verify(repo, revision)
+  publish_tag(*info)
 
 
 if __name__ == '__main__':
