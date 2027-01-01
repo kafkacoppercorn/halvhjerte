@@ -1,7 +1,5 @@
 # Halvhjerte
 
-## Where we are
-
 The long crossings and activities with no finish line explore loneliness, impatience and boredom. The player decides when they have played enough fetch, spent enough time with the ghost, caught enough fish or planted enough flowers to sail again.
 
 ### After the storm
