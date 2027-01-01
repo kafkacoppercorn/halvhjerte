@@ -21,7 +21,11 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 Start with the game title as a level-one heading. Under **Where we started**, record the creative vision agreed upon at the end of brainstorming. Keep this file unchanged once development begins.
 
 ### GAME.md
-Start with the game title as a level-one heading. Follow it directly with a self-contained description of the current game. Record significant creative and technical decisions, including mechanics, controls, atmosphere, visual design, sound, timing and implementation techniques. Aim for enough detail that another agent could reconstruct a closely resembling game from this section alone. Revise outdated information as the game evolves.
+- Start with the game title as a level-one heading.
+- Follow it directly with a self-contained description of the current game.
+- Record significant creative and technical decisions, including mechanics, controls, atmosphere, visual design, sound, timing and implementation techniques.
+- Aim for enough detail that another agent could reconstruct a closely resembling game from this file alone.
+- Revise outdated information as the game evolves.
 
 ### References
 Keep `references/SOURCES.md` as a list with one bullet per reference file. Start each bullet with the filename in inline code, followed by a spaced em dash (—) and a description of the file.
