@@ -9,7 +9,7 @@ description: Prepare a finished PICO-8 game for local review when the director r
 
 **Subsequent releases** — When preparing an update to an already published game, preserve previously approved artwork, typography, licensing and documentation unless changes are necessary or requested. Update the README where applicable. Rebuild the release and present it to the director for approval before publishing.
 
-1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork as a PICO-8 cartridge label in `assets/cover.p8`.
+1. **Cover art** — Create and present the cover art to the director. Iterate based on their feedback until they explicitly approve it. Save the approved artwork in `design/cover/`. Keep the source PNG as `cover.png` and the PICO-8 cartridge label in `design/cover/cover.p8`.
 
 2. **Title font** — Ask the director whether they want to choose a font from [Google Fonts](https://fonts.google.com/) or provide their own font file. Wait for their choice before continuing.
    - If they choose Google Fonts, download the selected font and its license from the [official Google Fonts repository](https://github.com/google/fonts).

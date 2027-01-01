@@ -181,7 +181,7 @@ def main():
     changes(previous, revision)
     return
   notes = changelog(name, tag, revision, previous, args.notes)
-  label = approved_label(ROOT / 'assets/cover.p8')
+  label = approved_label(ROOT / 'design/cover/cover.p8')
   player = Path(args.pico8).expanduser().resolve()
   if not player.is_file():
     parser.error('Set --pico8 to the PICO-8 executable.')

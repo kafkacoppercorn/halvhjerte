@@ -38,7 +38,7 @@ one you need and review the cartridge diff afterward.
     python3 tools/cover.py
 
 [cover.py](cover.py) uses FFmpeg to read the original 384×384 glitched
-river frame in [assets/cover.png](../assets/cover.png). It writes the
-128×128 release label to [assets/cover.p8](../assets/cover.p8). Each 3×3
+river frame in [design/cover/cover.png](../design/cover/cover.png). It writes the
+128×128 release label to [design/cover/cover.p8](../design/cover/cover.p8). Each 3×3
 block contributes its most common colour. Ties favour the centre pixel,
 then the first tied colour in reading order.

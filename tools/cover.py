@@ -3,7 +3,7 @@ from collections import Counter
 from pathlib import Path
 import subprocess
 
-ASSETS = Path(__file__).resolve().parents[1] / 'assets'
+COVER_DIR = Path(__file__).resolve().parents[1] / 'design' / 'cover'
 HEADER = 'pico-8 cartridge // http://www.pico-8.com\nversion 42\n__lua__\n__label__\n'
 
 # The shore palette in display order. Extended colours use letters in a label.
@@ -17,13 +17,13 @@ COLOURS = dict(zip(map(bytes.fromhex, SHORE.split()), '01rs456789nqcejf'))
 def read_cover():
   try:
     image = subprocess.check_output([
-      'ffmpeg', '-v', 'error', '-i', ASSETS / 'cover.png',
+      'ffmpeg', '-v', 'error', '-i', COVER_DIR / 'cover.png',
       '-frames:v', '1', '-f', 'image2pipe', '-c:v', 'ppm', '-pix_fmt', 'rgb24', '-'
     ])
   except FileNotFoundError:
     raise SystemExit('Install FFmpeg and put ffmpeg on PATH.')
   except subprocess.CalledProcessError:
-    raise SystemExit('Could not decode assets/cover.png.')
+    raise SystemExit('Could not decode design/cover/cover.png.')
 
   header, size, depth, pixels = image.split(b'\n', 3)
   if (header, size, depth) != (b'P6', b'384 384', b'255') or len(pixels) != 384 * 384 * 3:
@@ -46,7 +46,7 @@ def label_pixel(pixels, x, y):
 def main():
   pixels = read_cover()
   rows = [''.join(label_pixel(pixels, x, y) for x in range(128)) for y in range(128)]
-  (ASSETS / 'cover.p8').write_text(HEADER + '\n'.join(rows) + '\n', encoding='ascii')
+  (COVER_DIR / 'cover.p8').write_text(HEADER + '\n'.join(rows) + '\n', encoding='ascii')
 
 
 if __name__ == '__main__':
