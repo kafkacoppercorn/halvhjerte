@@ -12,7 +12,6 @@ Offer creative ideas when invited. Otherwise, let the next playtest guide the co
 ## Documentation
 - `AGENTS.md` — How we work.
 - `GAME.md` — What we are building.
-- `PROTOTYPES.md` — How we got here. Created during release preparation.
 - `README.md` — How we introduce the game to the world.
 - `references/` — What inspired the game.
 - Git commit bodies — Why we made those decisions.
