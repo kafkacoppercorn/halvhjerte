@@ -8,7 +8,6 @@ import re
 import shutil
 import subprocess
 import tempfile
-from urllib.parse import quote
 from zipfile import ZIP_DEFLATED, ZipFile
 
 SKILL = Path(__file__).resolve().parents[1]
@@ -129,7 +128,7 @@ def export(player, revision, label, style, release, basename, name):
     shutil.copyfile(js, destination / js.name)
 
 
-def copy_font(release):
+def title_svg(name):
   folder = ROOT / 'assets/fonts'
   if not folder.is_dir():
     raise ValueError('Place the title font and its license in assets/fonts/ before building.')
@@ -140,11 +139,12 @@ def copy_font(release):
   font = fonts[0]
   if not font.stat().st_size:
     raise ValueError(f'Empty font file: {font}')
-  destination = release / 'fonts'
-  destination.mkdir()
-  for path in files:
-    shutil.copyfile(path, destination / path.name)
-  return 'fonts/' + quote(font.name)
+  swift = shutil.which('swift')
+  if not swift:
+    raise ValueError('Title outlines require Swift and Core Text on macOS.')
+  return subprocess.check_output([
+    swift, SKILL / 'scripts/title.swift', font, name
+  ], cwd=ROOT, text=True, timeout=90).strip()
 
 
 def build(name, revision, basename, player, label, stage):
@@ -161,8 +161,8 @@ def build(name, revision, basename, player, label, stage):
         seen.add(words)
   template = (TEMPLATES / 'release.html').read_text(encoding='utf-8')
   style = (TEMPLATES / 'player.css').read_text(encoding='utf-8')
+  page = template.replace('@TITLE_SVG@', title_svg(name)).replace('@GAME@', html.escape(name))
   export(player, revision, label, style, release, basename, name)
-  page = template.replace('@FONT_URL@', copy_font(site)).replace('@GAME@', html.escape(name))
   (site / 'index.html').write_text(page, encoding='utf-8')
   return release
 
