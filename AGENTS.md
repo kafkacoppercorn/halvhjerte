@@ -1,7 +1,5 @@
 # Halvhjerte
 
-If `AGENTS.local.md` exists in the project root, read it and apply its project-specific instructions alongside these instructions.
-
 ## Creative collaboration
 The director shapes the game by playing it. Your job is to turn each idea into something they can try while the idea is still fresh.
 
@@ -55,6 +53,13 @@ Keep `references/SOURCES.md` as a list with one bullet per reference file. Start
 - Tell the story of how the director came to a decision and what changed as a result.
 - Draw only on what the director said about their experience, including any doubts they shared. Never invent motives, infer feelings or ask for justification.
 - Omit the body when there is nothing meaningful to add.
+
+## Automatic commits
+- Commit requested project changes to local Git as part of completing each request. Do not wait for a separate commit request.
+- Include documentation, instructions and other small edits.
+- Aim to leave the working directory clean after every commit.
+- If any modified, deleted or untracked files remain after committing, briefly alert the director and identify the files.
+- Follow the prototype numbering and launch rules in AGENTS.md. Use an unnumbered commit and skip the launch when the game is unchanged.
 
 ## Skills
 Use the repository skills in `.agents/skills/`. If automatic discovery is unavailable, read the corresponding `SKILL.md` directly.
